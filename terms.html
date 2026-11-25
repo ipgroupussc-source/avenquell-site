@@ -29,6 +29,56 @@
   <meta property="og:title" content="Terms of Use — Avenquell Studio" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://avenquell.com/terms.html" />
+  <!-- Разметка для ИИ-агентов и поиска. Правовые страницы индексируются и их
+       цитируют в ответах («какие у них условия», «что с данными»), поэтому
+       им нужен тот же WebPage-узел, что и остальным 14 страницам.
+       dateModified держать в соответствии с реальной правкой файла. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://avenquell.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Terms & Conditions",
+          "item": "https://avenquell.com/terms.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://avenquell.com/terms.html#webpage",
+      "url": "https://avenquell.com/terms.html",
+      "name": "Terms & Conditions",
+      "description": "Terms of use for the Avenquell Studio website: intellectual property, services, and limitation of liability.",
+      "dateModified": "2026-11-20",
+      "isPartOf": {
+        "@id": "https://avenquell.com/#website"
+      },
+      "publisher": {
+        "@id": "https://avenquell.com/#organization"
+      },
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Iryna Prakapenia",
+        "jobTitle": "Founder & Creative Director",
+        "worksFor": {
+          "@id": "https://avenquell.com/#organization"
+        }
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body style="max-width:800px;margin:60px auto;font-family:Arial;line-height:1.6;">
 
