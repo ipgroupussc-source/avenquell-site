@@ -174,6 +174,9 @@
     .price-row:last-child{border-bottom:1px solid var(--line)}
     .price-row .nm{margin:0; font-weight:600}
     .price-row .vl{margin:0; color:var(--muted); font-size:14px; text-align:right}
+    .afterword{margin-top:40px; border-left:3px solid var(--accent); padding:4px 0 4px 22px; max-width:72ch}
+    .afterword h3{margin:0 0 10px; font-size:clamp(18px,2.1vw,23px); font-weight:600}
+    .afterword p{margin:0; color:var(--muted)}
     .group-label{margin:34px 0 12px; font-size:12px; letter-spacing:.17em; text-transform:uppercase; color:var(--accent)}
 
     /* подвал */
@@ -487,6 +490,19 @@
     <div class="price-row"><p class="nm">Content Plan</p><p class="vl">From $5,000/mo</p></div>
     <div class="price-row"><p class="nm">Monthly Report</p><p class="vl">$2,500/mo</p></div>
     <div class="price-row"><p class="nm">Full System</p><p class="vl">$12,500/mo &mdash; one segment<br>$18,000/mo &mdash; two to three segments</p></div>
+
+    <!-- ⚠️⚠️ НОВЫЙ ТЕКСТ, ЖДЁТ ОДОБРЕНИЯ ОСНОВАТЕЛЯ ⚠️⚠️
+         Решение 12.29: после диагностики клиент может купить отдельный
+         пункт из отчёта маленьким чеком. ⛔ Суммы здесь НЕТ намеренно:
+         цены живут только в config/pricing.json, а этой строки там пока
+         нет. Вилку называет основатель, потом она идёт в pricing.json. -->
+    <div class="afterword">
+      <h3>After the diagnosis, one finding at a time.</h3>
+      <p>The report ranks what to fix first. You do not have to take the whole list.
+         Single findings can be bought on their own &mdash; a review system that is leaking,
+         one channel that stopped working, a page that does not convert &mdash; each scoped
+         and priced on its own, after the report names it.</p>
+    </div>
   </div>
 </section>
 
