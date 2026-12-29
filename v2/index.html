@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Avenquell Studio &mdash; Creative &amp; Marketing Diagnostics</title>
+
+  <!-- ⛔ ТЕСТОВАЯ ВЕРСИЯ. noindex стоит НАМЕРЕННО: пока идёт сравнение, эта
+       страница не должна попасть в поиск и начать конкурировать с настоящей
+       главной за один и тот же запрос. Снять строку только тогда, когда эта
+       версия становится основной. -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <meta name="description" content="Know what is broken before you pay to produce more. Avenquell Studio names the cause in writing for a fixed fee in three to five business days &mdash; every price published." />
+
+  <link rel="icon" type="image/x-icon" href="/assets/favicon-black.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-black-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-black.png">
+  <meta name="theme-color" content="#0b0a08" />
+
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
+    /* Шаг 01/02/03 — разметка перенесена с нынешней главной без изменений,
+       чтобы тестовая версия отличалась ТОЛЬКО составом и порядком блоков,
+       а не оформлением. Иначе сравнение покажет разницу шрифтов, а не смысла. */
+    .home-steps-section { border-top: 1px solid rgba(184,135,93,.16); border-bottom: 1px solid rgba(184,135,93,.16); }
+    .home-steps-header { max-width: 760px; margin-bottom: 34px; }
+    .home-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(24px,4vw,54px); }
+    .home-step-card { display:flex; flex-direction:column; padding-top:20px; border-top:1px solid rgba(184,135,93,.35); }
+    .home-step-num { display:block; font-size:30px; line-height:1; color:var(--gold); margin-bottom:14px; }
+    .home-step-card h3 { margin:0 0 12px; }
+    .home-step-card p { margin:0 0 18px; }
+    .home-step-meta { font-size:13px; letter-spacing:.04em; color:var(--muted); margin:auto 0 18px !important; }
+    .home-step-link { display:inline-block; text-decoration:none; }
+    .home-closing { text-align:center; }
+    .home-closing .lead { max-width:720px; margin-left:auto; margin-right:auto; }
+    .home-closing .section-actions { justify-content:center; }
+
+    /* Прайс одной полосой: на нынешнем сайте он занимает отдельную страницу
+       в 26 тысяч знаков. Здесь остаётся только имя услуги и цена — то, ради
+       чего страницу открывают. */
+    .price-group { margin-top: 38px; }
+    .price-group > h3 { margin: 0 0 18px; }
+    .price-rows { display: grid; gap: 0; }
+    .price-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 18px;
+      align-items: baseline; padding: 14px 0;
+      border-bottom: 1px solid rgba(184,135,93,.18);
+    }
+    .price-row:first-child { border-top: 1px solid rgba(184,135,93,.35); }
+    .price-row .price-name { margin: 0; font-weight: 500; }
+    .price-row .price-value { margin: 0; color: var(--muted); font-size: 14px; text-align: right; white-space: nowrap; }
+    @media (max-width: 620px) {
+      .price-row { grid-template-columns: 1fr; gap: 4px; }
+      .price-row .price-value { text-align: left; white-space: normal; }
+    }
+
+    /* Доказательство. Логотипов клиентов здесь нет и не будет: ставить чужой
+       логотип значит заявить о сотрудничестве. Вместо него — наш собственный
+       концепт-разбор, помеченный как спекулятивный. */
+    .proof-section { border-top: 1px solid rgba(184,135,93,.16); }
+    .proof-card {
+      margin-top: 30px; padding: 26px;
+      border: 1px solid rgba(184,135,93,.28);
+      background: rgba(255,252,247,.55);
+    }
+    .proof-label {
+      display:inline-block; font-size:10px; letter-spacing:.18em;
+      text-transform:uppercase; color:#B8875D; margin-bottom:12px;
+    }
+    .proof-card h3 { margin: 0 0 6px; }
+    .proof-card .proof-sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .niche-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding: 0; list-style: none; }
+    .niche-list li {
+      padding: 7px 14px; font-size: 13px; letter-spacing: .03em;
+      border: 1px solid rgba(184,135,93,.3);
+    }
+
+    @media (max-width: 860px) {
+      .home-steps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J06XENM876"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied',
+      ad_personalization: 'denied', analytics_storage: 'denied'
+    });
+    gtag('config', 'G-J06XENM876');
+  </script>
+  <script src="/cookie-banner/consent-init.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/v2/" class="brand">
+        <img class="brand-mark" src="/assets/logo.png" alt="Avenquell Studio logo" />
+        <div class="brand-copy"><span class="brand-title">Avenquell Studio</span></div>
+      </a>
+
+      <!-- Меню из двух пунктов. На нынешнем сайте их семь: Services, Shop,
+           Work, Method, Answers, About, Start Inquiry — и именно в них
+           теряются. Здесь всё содержимое на одной странице, уходить некуда. -->
+      <nav class="nav-links-desktop">
+        <a href="/v2/work.html">Work</a>
+        <a class="nav-cta" href="/contact/">Start Inquiry</a>
+      </nav>
+
+      <div class="mobile-menu-wrap">
+        <button class="menu-button" id="menuButton" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu" type="button">
+          <span>Menu</span>
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div class="nav-menu" id="navMenu">
+          <nav class="nav-links-mobile">
+            <a href="/v2/work.html">Work</a>
+            <a href="/contact/">Start Inquiry</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 01 · HERO — дословно с нынешней главной -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Diagnosis before spend</span>
+
+          <h1>Know what is broken before you pay to produce more.</h1>
+
+          <div class="finder-entry finder-entry-hero" id="start">
+            <span class="finder-part">Start here &middot; seven questions, about ninety seconds, no email</span>
+            <h2 class="finder-question">What is actually in front of you right now?</h2>
+
+            <div class="finder-options">
+              <a class="finder-option" href="/start/?start=visual">Our material does not work, or no longer looks like us</a>
+              <a class="finder-option" href="/start/?start=ads">Ads are running. Results are not following</a>
+              <a class="finder-option" href="/start/?start=buyer">We are not sure who the buyer really is</a>
+              <a class="finder-option" href="/start/?start=launch">Something is launching, and it is close</a>
+              <a class="finder-option" href="/start/?start=volume">We publish constantly and it is eating the team</a>
+            </div>
+
+            <p class="finder-entry-foot">
+              Would you rather see all seven questions first? <a href="/start/">Open the whole path</a>.
+              Every price is <a href="#prices">on this page</a>.
+            </p>
+          </div>
+
+          <p class="lead hero-lead-under">
+            Most brands answer a quiet quarter by changing the agency, making more material, or
+            cutting the price &mdash; and the numbers rarely move, because nobody named the cause
+            first. We name it in writing, for a fixed fee, in three to five business days.
+          </p>
+
+          <div class="trust-strip">
+            <div class="trust-item">
+              <strong>From $1,500 &middot; 3 business days</strong>
+              <span>What the first diagnostic costs, and how long it takes.</span>
+            </div>
+            <div class="trust-item">
+              <strong>Named cause, or refunded</strong>
+              <span>The guarantee on the Ad Diagnostic, when the required upload is complete.</span>
+            </div>
+            <div class="trust-item">
+              <strong>Every price published</strong>
+              <span>Each service shows its price, or the price it starts from. No quote needed to see it.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-shell">
+          <div class="hero-visual">
+            <img src="/assets/avenquell-hero.png" alt="Campaign-ready visual direction by Avenquell Studio" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · ТРИ ШАГА — дословно, ссылки переведены на этой же странице -->
+    <section id="how-we-work" class="section home-steps-section">
+      <div class="container">
+        <div class="home-steps-header">
+          <h2>Three things you can buy, in the order they work</h2>
+        </div>
+
+        <div class="home-steps-grid">
+          <article class="home-step-card">
+            <span class="home-step-num">01</span>
+            <h3>Know what is wrong</h3>
+            <p>A paid answer in writing about your material, your ad spend, or your own customer data &mdash; before you produce anything else.</p>
+            <p class="home-step-meta">One-time &middot; 3&ndash;5 business days</p>
+            <a class="home-step-link" href="#prices">See the diagnostics &rarr;</a>
+          </article>
+
+          <article class="home-step-card">
+            <span class="home-step-num">02</span>
+            <h3>Decide what to say</h3>
+            <p>Who the buyer is, what you say to them, and what you stop saying &mdash; written down, so it survives a change of contractor.</p>
+            <p class="home-step-meta">One-time &middot; 2&ndash;4 weeks</p>
+            <a class="home-step-link" href="#prices">See the decisions &rarr;</a>
+          </article>
+
+          <article class="home-step-card">
+            <span class="home-step-num">03</span>
+            <h3>Have it made</h3>
+            <p>The work itself, scoped after the diagnosis, with the price locked before production starts.</p>
+            <p class="home-step-meta">One project, or month to month</p>
+            <a class="home-step-link" href="#prices">See production &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · ЦЕНЫ. Свёрнуты со страницы услуг: имена и суммы дословно оттуда,
+         описания сняты. Кто захочет подробностей — спросит в заявке. -->
+    <section id="prices" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Prices</span>
+          <h2>Every service, with its price, on one page.</h2>
+        </div>
+
+        <div class="price-group">
+          <h3>Paid answers in writing, before you spend more.</h3>
+          <div class="price-rows">
+            <div class="price-row">
+              <p class="price-name">Visual Diagnosis</p>
+              <p class="price-value">$1,500 &mdash; visual review<br>$2,500 &mdash; plus performance read</p>
+            </div>
+            <div class="price-row">
+              <p class="price-name">Ad Diagnostic</p>
+              <p class="price-value">$3,500</p>
+            </div>
+            <div class="price-row">
+              <p class="price-name">Customer Analysis</p>
+              <p class="price-value">From $5,000 &middot; one-time</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="price-group">
+          <h3>Decisions you keep, and brief people from.</h3>
+          <div class="price-rows">
+            <div class="price-row">
+              <p class="price-name">Buyer Research</p>
+              <p class="price-value">$7,500 &middot; 2 weeks<br>$12,500 &middot; 4 weeks</p>
+            </div>
+            <div class="price-row">
+              <p class="price-name">Positioning</p>
+              <p class="price-value">From $5,000</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="price-group">
+          <h3>The work itself &mdash; one project, or month after month.</h3>
+          <div class="price-rows">
+            <div class="price-row">
+              <p class="price-name">Launch Package</p>
+              <p class="price-value">From $6,500</p>
+            </div>
+            <div class="price-row">
+              <p class="price-name">Monthly Content</p>
+              <p class="price-value">From $9,500/mo</p>
+            </div>
+            <div class="price-row">
+              <p class="price-name">Content Plan</p>
+              <p class="price-value">From $5,000/mo</p>
+            </div>
+            <div class="price-row">
+              <p class="price-name">Monthly Report</p>
+              <p class="price-value">$2,500/mo</p>
+            </div>
+            <div class="price-row">
+              <p class="price-name">Full System</p>
+              <p class="price-value">$12,500/mo &mdash; one segment and channel<br>$18,000/mo &mdash; two to three segments</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · ПОЛКА — дословно с нынешней главной -->
+    <section id="buy-today" class="section">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Buy Today</span>
+          <h2>Two of these need no conversation at all.</h2>
+        </div>
+        <div class="panel">
+          <p>Ideas for running a sale, worked through with examples from brands that have already done it &mdash; a PDF that opens the moment you pay, $29 an edition or $49 for both.</p>
+          <p>And One Photo, One Day: send one photograph of your product, get three finished frames back inside one business day, from $240. What you paid for an edition comes off that in full.</p>
+          <p><a class="btn btn-primary" href="/shop/">See what is on the shelf &rarr;</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · ДОКАЗАТЕЛЬСТВО.
+         Заголовок и абзац — дословно со страницы /work/, они уже одобрены.
+         ⚠️ НОВЫЙ, НЕ ОДОБРЕННЫЙ ТЕКСТ — только блок ниш ниже (Experience).
+         Он помечен здесь и вынесен основателю отдельным списком. -->
+    <section id="proof" class="section proof-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Why Concept Studies</span>
+          <h2>Proof of direction, not fake client claims.</h2>
+          <p class="lead">
+            Avenquell concept studies are speculative, clearly labeled, and created to demonstrate how our
+            method works: direction first, production second, review before delivery, and every asset mapped
+            to a real use case. They are not presented as client campaigns.
+          </p>
+        </div>
+
+        <article class="proof-card">
+          <span class="proof-label">Speculative Concept Study / Not Client Work</span>
+          <h3>Home Fragrance Launch</h3>
+          <p class="proof-sub">Quiet Ritual / Architectural Warmth &middot; Beauty / Fragrance</p>
+          <p>
+            A direction-led launch built as a controlled visual system across hero, ad, email,
+            and web touchpoints. Demonstrates use-case mapping, visual system structure,
+            and campaign-ready delivery.
+          </p>
+          <p><a class="btn btn-primary" href="/work/cs01/">View Concept Study &rarr;</a></p>
+        </article>
+
+        <!-- ⚠️⚠️ НОВЫЙ ТЕКСТ, ЖДЁТ ОДОБРЕНИЯ ОСНОВАТЕЛЯ ⚠️⚠️
+             Ни названий компаний, ни цифр результата: названия российские и
+             американскому читателю ничего не говорят, а цифры в кейсах ничем
+             не подтверждены. Остаются только ниши. -->
+        <div class="price-group" id="experience">
+          <h3>Industries our team has worked in.</h3>
+          <ul class="niche-list">
+            <li>Retail chains</li>
+            <li>Restaurants and hospitality</li>
+            <li>Manufacturing</li>
+            <li>Dealer networks</li>
+            <li>Home goods</li>
+            <li>Beauty and fragrance</li>
+            <li>Employer brand</li>
+          </ul>
+        </div>
+        <!-- ⚠️⚠️ конец нового текста ⚠️⚠️ -->
+      </div>
+    </section>
+
+    <!-- 06 · ВОПРОСЫ. Из семи оставлены четыре: три снятых либо повторяют
+         прайс, либо уводят на внутренние страницы. -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Questions</span>
+          <h2>What people ask before they start.</h2>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>Where should I start?</h3>
+            <p>Most engagements start with a diagnostic. If the question is about visuals and direction, that&#x27;s the Visual Diagnosis. If ad spend is running but results aren&#x27;t following, that&#x27;s the Ad Diagnostic. If there&#x27;s no data history yet, that&#x27;s Buyer Research.</p>
+          </article>
+          <article class="faq-item">
+            <h3>How fast is a diagnostic?</h3>
+            <p>Three business days for the Visual Diagnosis and five for the Ad Diagnostic &mdash; counted from the point we have everything we need from you, not from the day you pay.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Is there a long-term contract?</h3>
+            <p>No annual contract and no prepayment for the year. The Monthly Content runs on a two-month minimum; other monthly services run on three months. Either ends with 30 days notice, by email.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Can I see your work?</h3>
+            <p>What&#x27;s published are concept studies, labelled as speculative. They show how the method works &mdash; direction, production logic, asset systems &mdash; rather than claiming campaigns we didn&#x27;t run.</p>
+          </article>
+        </div>
+        <p class="faq-more"><a href="/answers/">More questions answered, including the ones that argue against hiring us &rarr;</a></p>
+      </div>
+    </section>
+
+    <!-- 07 · ЗАКЛЮЧИТЕЛЬНЫЙ ПРИЗЫВ — дословно -->
+    <section id="contact-preview" class="section contact-preview-section home-closing">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Start the Conversation</span>
+          <h2>Have a launch, campaign, or visual direction in mind?</h2>
+          <p class="lead">Tell us what you are building. We will help you identify the clearest creative starting point.</p>
+        </div>
+        <div class="section-actions">
+          <a class="btn btn-primary" href="/contact/">Start an Inquiry</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-block">
+        <h2 class="footer-logo-text">AVENQUELL</h2>
+        <p class="footer-positioning">
+          Avenquell Studio names what is broken in a brand&#x27;s visuals, ads and measurement before anyone spends more on production. We work with premium consumer brands &mdash; fashion, beauty, hospitality, wellness, technology and real estate.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <span class="footer-heading">Connect</span>
+        <a href="https://www.instagram.com/avenquell.studio/" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a>
+        <a href="https://www.linkedin.com/company/avenquell-studio/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+        <a href="/contact/">Contact form</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Avenquell Studio. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navMenu = document.getElementById('navMenu');
+    const mobileLinks = navMenu.querySelectorAll('a');
+    function closeMenu(){ navMenu.classList.remove('open'); menuButton.classList.remove('active'); menuButton.setAttribute('aria-expanded','false'); }
+    function openMenu(){ navMenu.classList.add('open'); menuButton.classList.add('active'); menuButton.setAttribute('aria-expanded','true'); }
+    menuButton.addEventListener('click', function(){ navMenu.classList.contains('open') ? closeMenu() : openMenu(); });
+    mobileLinks.forEach(function(l){ l.addEventListener('click', closeMenu); });
+    document.addEventListener('click', function(e){ if(!navMenu.contains(e.target) && !menuButton.contains(e.target)) closeMenu(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+    window.addEventListener('resize', function(){ if(window.innerWidth > 860) closeMenu(); });
+  </script>
+</body>
+</html>
