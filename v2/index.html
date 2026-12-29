@@ -72,6 +72,21 @@
     .btn-ghost{background:transparent; color:var(--ink)}
     .btn-ghost:hover{background:var(--ink); color:#fff}
 
+
+    /* Бесплатный вход: семь вопросов на /start/. Это уже работающий продукт,
+       а не новый — он просто жил на внутренней странице, куда никто не доходил.
+       На первом экране он и есть «бесплатная выжимка, ведущая к продаже». */
+    .finder{margin:26px 0 28px; border-top:2px solid var(--accent); padding-top:20px}
+    .finder .cap{display:block; font-size:11px; letter-spacing:.17em; text-transform:uppercase; color:var(--accent); margin-bottom:12px}
+    .finder .q{margin:0 0 14px; font-size:clamp(17px,2vw,21px); font-weight:600}
+    .finder-opts{display:grid; gap:8px}
+    .finder-opts a{
+      display:block; padding:12px 16px; border:1px solid var(--line);
+      text-decoration:none; font-size:14.5px; line-height:1.4; transition:border-color .15s,background .15s;
+    }
+    .finder-opts a:hover{border-color:var(--accent); background:#fff}
+    .finder .foot{margin:14px 0 0; font-size:13px; color:var(--muted)}
+
     /* 02 · О СТУДИИ */
     .about-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(28px,5vw,64px); align-items:center}
     .about-shot{aspect-ratio:4/3; overflow:hidden; background:var(--paper-2)}
@@ -194,6 +209,20 @@
     <div>
       <h1>Know what is broken<span class="hl">before you pay</span>to produce more.</h1>
       <p class="sub">Diagnosis before spend. We name the cause in writing, for a fixed fee, in three to five business days.</p>
+
+      <div class="finder">
+        <span class="cap">Start here &middot; seven questions, about ninety seconds, no email</span>
+        <p class="q">What is actually in front of you right now?</p>
+        <div class="finder-opts">
+          <a href="/start/?start=visual">Our material does not work, or no longer looks like us</a>
+          <a href="/start/?start=ads">Ads are running. Results are not following</a>
+          <a href="/start/?start=buyer">We are not sure who the buyer really is</a>
+          <a href="/start/?start=launch">Something is launching, and it is close</a>
+          <a href="/start/?start=volume">We publish constantly and it is eating the team</a>
+        </div>
+        <p class="foot">At the end we name one starting point, what it costs, and how long it takes.</p>
+      </div>
+
       <a class="btn" href="#inquiry">Start an Inquiry</a>
     </div>
     <div class="hero-shot"><img src="/assets/avenquell-hero.png" alt="Campaign-ready visual direction by Avenquell Studio" /></div>
@@ -270,14 +299,6 @@
         </div>
         <span class="num-meta">Project or monthly</span>
       </div>
-      <div class="num-item">
-        <span class="num">04</span>
-        <div>
-          <h3>Buy today, with no conversation</h3>
-          <p>Ideas for running a sale, worked through with examples from brands that have already done it &mdash; a PDF that opens the moment you pay, $29 an edition or $49 for both. And One Photo, One Day: send one photograph of your product, get three finished frames back inside one business day, from $240.</p>
-        </div>
-        <span class="num-meta">Instant</span>
-      </div>
     </div>
   </div>
 </section>
@@ -344,12 +365,12 @@
     </div>
     <div class="team">
       <div class="person">
-        <div class="ph empty"></div>
+        <div class="ph"><img src="/assets/team/iryna_portrait.jpg" alt="Iryna, Founder &amp; Creative Director" /></div>
         <h3>Iryna</h3>
         <p>Founder &amp; Creative Director</p>
       </div>
       <div class="person">
-        <div class="ph empty"></div>
+        <div class="ph"><img src="/assets/team/evgeniia_portrait.jpg" alt="Evgeniia, Marketing &amp; Strategy" /></div>
         <h3>Evgeniia</h3>
         <p>Marketing &amp; Strategy</p>
       </div>
