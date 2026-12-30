@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Avenquell Studio &mdash; Creative &amp; Marketing Diagnostics</title>
+  <title>Brand and Ad Audit Before You Spend &mdash; Avenquell Studio</title>
 
   <!-- ⛔ ТЕСТОВАЯ ВЕРСИЯ. noindex намеренно: пока идёт сравнение, страница не
        должна конкурировать с настоящей главной за те же запросы. -->
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="Know what is broken before you pay to produce more. Avenquell Studio names the cause in writing for a fixed fee in three to five business days." />
+  <meta name="description" content="Know what is broken before you pay to produce more. A written brand and ad audit, fixed fee, three to five business days." />
 
   <link rel="icon" type="image/x-icon" href="/assets/favicon-black.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-black.png">
@@ -29,6 +29,42 @@
       --line:rgba(26,23,20,.14);
       --paper:#ffffff;
       --paper-2:#f4f1ec;
+      /* Винное поле для ОДНОЙ врезки противоположного тона (приём 4 в
+         knowledge/production/web_layout_devices.md). Взят не #b00000:
+         чистый акцент большой площадью читается пластиком — это уже
+         записано в memory/no-kolkhoz-look. Здесь тёмная сторона той же
+         шерстяной нити, что в вышивке: rgb(90,16,20). */
+      --wine:#5a1014;
+      /* На винном поле красный акцент не виден вовсе. Пара «кремовый +
+         золото на тёмном» уже закреплена: memory/title-pair-cormorant-cream-gold. */
+      --cream:#e8cfa6;
+    }
+    /* ⛔ ШРИФТ ПОД ЗАДАЧУ НЕ ПОДБИРАЕТСЯ. Канон пар — в
+       knowledge/production/poster_layout_devices.md §«ПАРА ШРИФТОВ»:
+       Inter + Bickham Script · Helvetica + Playfair Italic · Bebas + Bella.
+       Сайт уже набран Helvetica, поэтому взята вторая пара целиком.
+       Playfair лежит у нас локально: запроса к шрифтам Google из браузера
+       посетителя нет, 38 КБ, насыщенность переменная 400–900. */
+    /* ⛔ ДИСПЛЕЙ НАБИРАЕТСЯ СЕРИФОМ, А НЕ ЖИРНЫМ ГРОТЕСКОМ.
+       Её слово 12.30.2026: «мне не надо эта жирнющая херота на весь сайт».
+       И это ровно то, что записано в web_layout_devices §9: в четырёх из
+       девяти её референсов (Harvard, MORPHOS, COUTURE, Rauph) дисплей —
+       сериф, а гротеск оставлен мелкому тексту. Я сделал наоборот. */
+    @font-face{
+      font-family:'Playfair Display';
+      font-style:normal; font-weight:400 900; font-display:swap;
+      src:url('/assets/fonts/playfair-display-latin.woff2') format('woff2');
+      unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+                    U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,
+                    U+2215,U+FEFF,U+FFFD;
+    }
+    @font-face{
+      font-family:'Playfair Display';
+      font-style:italic; font-weight:400 900; font-display:swap;
+      src:url('/assets/fonts/playfair-display-italic-latin.woff2') format('woff2');
+      unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+                    U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,
+                    U+2215,U+FEFF,U+FFFD;
     }
     *{box-sizing:border-box}
     body{
@@ -36,32 +72,191 @@
       font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
       font-size:16px; line-height:1.62; -webkit-font-smoothing:antialiased;
     }
+    /* Дисплейная половина пары. Применяется ТОЛЬКО к крупному: в мелком
+       кегле сериф с таким контрастом штриха разваливается. */
+    .disp{
+      font-family:'Playfair Display',Georgia,'Times New Roman',serif;
+      font-style:italic; font-weight:500; text-transform:none;
+      letter-spacing:0;
+    }
     img{max-width:100%; display:block}
     a{color:inherit}
     .wrap{max-width:1180px; margin:0 auto; padding:0 24px}
-    section{padding:clamp(56px,8vw,104px) 0}
-    .alt{background:var(--paper-2)}
+    /* Воздух между блоками. 12.29.2026, вечер: на телефоне было 56 сверху и
+       56 снизу, то есть 112 px между любыми двумя блоками — её слово
+       «расстояния везде большие». Замерено на stripe.com при 390 px: там
+       секции идут по 48–56, но у них блоки плотные, а у нас соседние блоки
+       ещё и разного цвета, поэтому воздух читается как пустота.
+       Нижняя граница снижена до 40: между блоками становится 80.
+       Верхняя — со 104 до 88: на большом экране ритм и так совпадал
+       с замеренными сайтами, но у нас блоки ещё и разного цвета. */
+    section{padding:clamp(40px,7vw,88px) 0}
+    /* ⛔ ПОЛОСАМИ БЛОКИ НЕ РАЗДЕЛЯЮТСЯ. Её слово 12.29.2026: «можно не
+       полосками разделять блоки — изучи ещё раз примеры».
+       Проверено по её девяти референсам: ни в одном фон не меняется, чтобы
+       отметить новый блок. Harvard и Digital Media идут одним кремовым полем
+       сверху донизу; kozyuk — одним тёмно-винным; GAZU — одним светлым.
+       Цвет там появляется только там, где блок и правда другой ПРЕДМЕТ:
+       карточка, панель, полоса с плитками. Разделяют же: скачок кегля,
+       мелкий прописной ярлык над блоком, тонкая линейка и смена ФОРМЫ блока.
+       Поэтому класс остаётся на своих семи секциях, но фон больше не красит. */
+    .alt{background:transparent}
 
-    /* Заголовок блока: ярлык справа, как у образца */
-    .block-head{display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:clamp(28px,4vw,48px)}
+    /* Заголовок блока. 12.29.2026: ярлык переехал СНИЗУ-СПРАВА НАВЕРХ.
+       Раньше он стоял у правого края и на экране 1180 оказывался в девятистах
+       пикселях от заголовка, который называет, — подпись без подписываемого.
+       В её референсах мелкая прописная метка всегда стоит вплотную к тому,
+       что метит: Harvard — «SUBJECTS», «HARVARD NEWS» прямо над блоком.
+       order:-1 поднимает ярлык, не трогая порядок в разметке: для читалки
+       с экрана и для поиска заголовок остаётся первым. */
+    .block-head{
+      display:grid; grid-template-columns:clamp(116px,13vw,200px) 1fr;
+      gap:0 clamp(16px,3vw,40px); align-items:start;
+      margin-bottom:clamp(28px,4vw,48px);
+      padding-top:clamp(14px,1.8vw,22px); border-top:1px solid var(--line);
+      position:relative;
+    }
+    /* Размещение задано явно, поэтому в разметке заголовок остаётся ПЕРВЫМ:
+       читалка с экрана и поиск видят h2 раньше ярлыка. */
+    .block-head h2{grid-column:2; grid-row:1}
+    .block-head .tag{grid-column:1; grid-row:1; padding-top:.45em}
+    /* Крестик на пересечении линейки и левого поля — приём Rauph
+       (web_layout_devices §8): страница показывает, что она построена
+       по сетке, а не разложена на глаз. Чистая графика, без текста. */
+    .block-head::before{
+      content:""; position:absolute; left:-5px; top:-5px; width:11px; height:11px;
+      background:
+        linear-gradient(var(--accent),var(--accent)) center/11px 1px no-repeat,
+        linear-gradient(var(--accent),var(--accent)) center/1px 11px no-repeat;
+      opacity:.65;
+    }
+    /* Шкала. Замерено по её референсам: высота прописной дисплея там
+       10–18 % ширины макета, мелкий текст 0,7–0,9 % — разница в 12–20 раз.
+       У нас было 52 против 16, то есть втрое. Верхняя ступень поднята. */
     h2{
-      margin:0; font-size:clamp(28px,4.6vw,52px); line-height:1.06;
-      letter-spacing:.005em; text-transform:uppercase; font-weight:700; max-width:16ch;
+      margin:0;
+      font-family:'Playfair Display',Georgia,'Times New Roman',serif;
+      font-size:clamp(30px,5.4vw,64px); line-height:1.04;
+      letter-spacing:-.012em; text-transform:none; font-weight:500; max-width:22ch;
+      text-wrap:balance;
     }
-    h2 .hl{color:var(--accent); display:block}
-    .tag{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); white-space:nowrap; padding-top:10px}
+    /* Вторая строка заголовка — серифом в курсиве, как у Harvard и MORPHOS:
+       «The HISTORICAL Highlights», где внутри одной фразы меняется и начертание,
+       и регистр. ⚠️ Слова не меняются, меняется только набор. */
+    /* Вторая строка — тот же сериф КУРСИВОМ. Пара различается начертанием
+       и цветом, а не гарнитурой: это и есть «пара собирается внахлёст»
+       из poster_layout_devices, а не два разных шрифта в два этажа. */
+    h2 .hl{
+      color:var(--accent); display:block;
+      font-style:italic; font-weight:500;
+      letter-spacing:-.016em; font-size:1.06em; line-height:1.0;
+    }
+    .tag{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); white-space:nowrap}
 
-    /* 01 · ПЕРВЫЙ ЭКРАН */
-    .hero{padding-top:clamp(40px,6vw,80px)}
-    .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(28px,5vw,64px); align-items:center}
-    .hero h1{
-      margin:0 0 18px; font-size:clamp(34px,6.2vw,76px); line-height:1.03;
-      text-transform:uppercase; font-weight:700; letter-spacing:.004em;
+    /* 00 · ШАПКА СО ЗНАКОМ
+       Её слово 12.30.2026: «у них везде написано крупным шрифтом название
+       бренда наверху. А что если написать заглавными буквами, вытянутыми
+       наверх, avenquell, а букву Q посередине сделать как глаз, который
+       моргает. Когда Q — вот эта их полосочка внизу — это типа как глаз
+       закрытый, а потом глаз открывается, полосочка наверх перемещается,
+       а там красивый глаз.»
+       Q стоит ровно пятой из девяти букв, то есть в середине слова.
+       Знак собирается скриптом в SVG: ширина меряется по живым буквам,
+       поэтому на любом шрифте подстановки раскладка не разъезжается.
+       Высота следует за шириной колонки — отдельного кегля для телефона
+       не нужно, «AVENQUELL» в край влезает на любой ширине. */
+    .mast{padding:clamp(16px,2.2vw,28px) 0 0}
+    .mast-nav{
+      display:flex; justify-content:flex-end; gap:clamp(14px,2vw,28px);
+      font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+      margin-bottom:clamp(10px,1.4vw,16px);
     }
-    .hero h1 .hl{color:var(--accent); display:block}
-    .hero p.sub{margin:0 0 26px; font-size:clamp(16px,1.6vw,19px); color:var(--muted); max-width:46ch}
-    .hero-shot{aspect-ratio:4/3; overflow:hidden; background:var(--paper-2)}
-    .hero-shot img{width:100%; height:100%; object-fit:cover}
+    .mast-nav a{color:var(--muted); text-decoration:none}
+    .mast-nav a:hover{color:var(--accent)}
+    /* Знак лежит в разметке КРИВЫМИ, а не текстом: шрифт для него не
+       грузится вовсе, начертание не зависит от подстановки на чужой машине,
+       и ручной кернинг никуда не денется. currentColor — чтобы знак
+       перекрашивался вместе с текстом, когда он попадёт на тёмное поле. */
+    .mast-mark{display:block; width:100%; height:auto; color:var(--ink)}
+
+    /* 01 · ПЕРВЫЙ ЭКРАН
+       Перестроен 12.29.2026 по замеру четырёх эталонов (stripe, linear,
+       pentagram, intercom). Там заголовок занимает 25–35 % высоты, картинка идёт
+       во всю ширину или за край, а под заголовком одно-два действия. Прежняя
+       схема «текст слева + коробка справа» давала пустую половину экрана. */
+    .hero{padding-top:clamp(22px,3vw,44px); position:relative; isolation:isolate}
+    /* Поле крестиков по сетке — приём 8 (Rauph: тонкие линии с «+» на
+       пересечениях). Отдельным слоем, с затуханием книзу: под вышивкой
+       сетки быть не должно, иначе стежки читаются на клетчатой бумаге.
+       ⛔ Контурного «призрачного» текста фоном здесь нет намеренно: в
+          web_layout_devices он помечен ⛔ — под ним не читается абзац. */
+    .hero::before{
+      content:""; position:absolute; inset:0 0 38% 0; z-index:0; pointer-events:none;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='104' height='104'><path d='M52 45v14M45 52h14' stroke='rgba(26,23,20,0.17)' stroke-width='1'/></svg>");
+      -webkit-mask-image:linear-gradient(#000 55%,transparent 100%);
+      mask-image:linear-gradient(#000 55%,transparent 100%);
+    }
+    .hero > *{position:relative; z-index:1}
+    .hero-center{max-width:1000px; margin:0 auto; text-align:center}
+    .hero h1{
+      margin:0 auto 20px; max-width:1100px;
+      /* ⚠️ Кегль СНИЖЕН с 78 до 52 — и это не откат, а следствие знака.
+         Верхняя ступень шкалы теперь имя бренда (≈170 px на экране 1440,
+         это 15 % ширины макета — ровно полоса 10–18 %, замеренная по её
+         референсам). Заголовок стал СРЕДНЕЙ ступенью, как у GAZU и Rauph,
+         где крупное — имя, а продающая строка скромная.
+         Если вернуть заголовку 78, двух верхних ступеней станет две и
+         ни одна не прочтётся как верхняя. */
+      font-family:'Playfair Display',Georgia,'Times New Roman',serif;
+      font-size:clamp(28px,3.9vw,58px); line-height:1.08;
+      text-transform:none; font-weight:500; letter-spacing:-.014em;
+    }
+    /* Внутри одной фразы меняется начертание и регистр — приём kozyuk
+       («WE HELP AMBITIOUS / TURN BOLD IDEAS…» со сменой веса и цвета внутри
+       предложения) и Harvard. ⚠️ Слова не трогаются, меняется только набор. */
+    .hero h1 .hl{
+      color:var(--accent);
+      font-style:italic; font-weight:500;
+      letter-spacing:-.018em;
+    }
+    .hero p.sub{margin:0 auto 28px; font-size:clamp(16px,1.5vw,18px); color:var(--muted); max-width:66ch; line-height:1.6}
+    .hero-cta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+    /* Знак под заголовком. 12.29.2026, четвёртая правка — и первая, где это
+       не картинка.
+       Было: широкая фотография во всю ширину. Отклонена дважды: «не нравится
+       эта фотография», «выглядит как фото». Дальше её слова:
+       «на белом фоне. Не каракули. Не надо мне по всей длине. Просто под
+        заголовком. Вместо обычной красной полоски небольшой рисунок.
+        Абстрактный. Крестиком.»
+       Поэтому здесь вышитый крестиком мотив, который мышь вытягивает из
+       ткани и возвращает обратно. Он работает как та красная черта под
+       заголовком, только её можно распустить.
+       Рисунок выбран основателем 12.29: россыпь между двумя засечками.
+       ⛔ Я считала эту россыпь шумом и предложила вместо неё дорожку с
+          внятной структурой. Её слово: «верни ту россыпь, которую ты
+          сделал изначально, она меня устроила». Решение принято ею —
+          не менять.
+       ⛔ Запасные рисунки и переключатель — в v2/band-prototype.html.
+          Там же вся история правок. Сюда их не тащить. */
+    .hero-mark{
+      position:relative; width:100%;
+      height:clamp(150px,12vw,176px);
+      margin-top:clamp(18px,2.6vw,34px);
+      cursor:grab; touch-action:pan-y;
+    }
+    .hero-mark:active{cursor:grabbing}
+    .hero-mark canvas{display:block; width:100%; height:100%}
+    /* Подпись сидит вплотную под мотивом, а не у низа блока: низ блока —
+       это место, куда свисает вытянутая нить, и на покое он пуст. Точное
+       значение top ставит скрипт, потому что высота мотива зависит от
+       размера клетки, а он — от ширины окна. */
+    .hero-mark .hint{
+      position:absolute; left:50%; top:0; transform:translateX(-50%);
+      font-size:10px; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--muted); opacity:.5; pointer-events:none; transition:opacity .45s;
+    }
+    .hero-mark.touched .hint{opacity:0}
+    .hero{padding-bottom:clamp(14px,2.2vw,28px)}
 
     .btn{
       display:inline-block; padding:15px 30px; background:var(--ink); color:#fff;
@@ -76,10 +271,20 @@
     /* Бесплатный вход: семь вопросов на /start/. Это уже работающий продукт,
        а не новый — он просто жил на внутренней странице, куда никто не доходил.
        На первом экране он и есть «бесплатная выжимка, ведущая к продаже». */
-    .finder{margin:26px 0 28px; border-top:2px solid var(--accent); padding-top:20px}
+    /* ⛔ Красной черты сверху здесь больше нет. Её слово 12.29.2026:
+       «красная линия, которая вообще там не нужна, её надо убрать».
+       Черта осталась только в .afterword, где она отделяет приписку
+       от основного текста и несёт работу. */
+    .finder{max-width:860px; margin:0 auto}
     .finder .cap{display:block; font-size:11px; letter-spacing:.17em; text-transform:uppercase; color:var(--accent); margin-bottom:12px}
-    .finder .q{margin:0 0 14px; font-size:clamp(17px,2vw,21px); font-weight:600}
-    .finder-opts{display:grid; gap:8px}
+    /* Этот блок — единственный без h2, и без полос он повисал: глазу не
+       за что было зацепиться на его начале. Кегль поднят, чтобы вопрос
+       работал как верхняя ступень блока, но остался меньше заголовков. */
+    .finder .q{margin:0 0 18px; font-family:'Playfair Display',Georgia,serif;
+      font-size:clamp(23px,3.1vw,38px); font-weight:500; line-height:1.14; letter-spacing:-.012em}
+    .finder-opts{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+    .finder-opts a:first-child{grid-column:1 / -1}
+    @media (max-width:640px){ .finder-opts{grid-template-columns:1fr} .finder-opts a:first-child{grid-column:auto} }
     .finder-opts a{
       display:block; padding:12px 16px; border:1px solid var(--line);
       text-decoration:none; font-size:14.5px; line-height:1.4; transition:border-color .15s,background .15s;
@@ -105,17 +310,41 @@
 
     /* 04 · КОМПЕТЕНЦИИ */
     .num-list{display:grid; gap:0}
-    .num-item{display:grid; grid-template-columns:72px 1fr auto; gap:20px; align-items:baseline; padding:22px 0; border-top:1px solid var(--line)}
+    /* 12.30: число выросло из подписи в изображение — приём 7
+       (web_layout_devices): Harvard ставит ряд годов крупной строкой,
+       Rauph — одну цифру в треть экрана. Было 13 px, то есть нумерация.
+       align-items с baseline переведён на start: базовая линия числа
+       в 52 px и подзаголовка в 26 px не совпадает ни при каком отступе. */
+    .num-item{display:grid; grid-template-columns:clamp(72px,8vw,128px) 1fr auto; gap:20px; align-items:start; padding:clamp(22px,2.6vw,32px) 0; border-top:1px solid var(--line)}
     .num-item:last-child{border-bottom:1px solid var(--line)}
-    .num{color:var(--accent); font-size:13px; letter-spacing:.14em}
-    .num-item h3{margin:0 0 6px; font-size:clamp(19px,2.2vw,26px); font-weight:600}
+    .num{
+      color:var(--accent); font-family:'Playfair Display',Georgia,serif;
+      font-weight:500; font-style:italic;
+      font-size:clamp(32px,4vw,58px); line-height:.80;
+      letter-spacing:-.02em; display:block; margin-top:-.02em;
+    }
+    .num-item h3{margin:0 0 6px; font-family:'Playfair Display',Georgia,serif;
+      font-size:clamp(20px,2.4vw,29px); font-weight:500; letter-spacing:-.008em}
     .num-item p{margin:0; color:var(--muted); max-width:62ch}
     .num-meta{font-size:12px; letter-spacing:.08em; color:var(--muted); text-transform:uppercase; white-space:nowrap}
 
     /* 05 · ПОДХОД — две колонки, как у образца */
     .two{display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,56px)}
-    .two h3{margin:0 0 10px; font-size:clamp(20px,2.4vw,28px); text-transform:uppercase; font-weight:700}
-    .two h3 .n{color:var(--accent); margin-right:10px; font-size:13px; letter-spacing:.14em; vertical-align:middle}
+    /* Колонка стала системой координат для числа: оно ложится ПОВЕРХ
+       фотографии, а не строкой над ней — приём 5 (COUTURE, CREATE, GAZU:
+       дисплейное слово и кадр занимают одно место, а не два этажа).
+       ⚠️ Поверх кадра кладётся только ЧИСЛО. Абзац поверх фотографии
+       в web_layout_devices помечен ⛔: контраст проваливается. */
+    .two > div{position:relative}
+    .two h3{margin:0 0 10px; font-family:'Playfair Display',Georgia,serif;
+      font-size:clamp(21px,2.6vw,31px); text-transform:none; font-weight:500; letter-spacing:-.01em}
+    .two h3 .n{
+      position:absolute; left:0; top:-.06em; z-index:2;
+      font-size:clamp(54px,7vw,104px); line-height:.8; font-weight:700;
+      letter-spacing:-.04em; color:#fff; margin:0;
+      text-shadow:0 2px 22px rgba(0,0,0,.5), 0 0 2px rgba(0,0,0,.3);
+      pointer-events:none;
+    }
     .two p{margin:0 0 12px; color:var(--muted)}
     .two .shot{aspect-ratio:16/10; background:var(--paper-2); margin-bottom:18px; overflow:hidden}
     .two .shot img{width:100%;height:100%;object-fit:cover}
@@ -128,10 +357,13 @@
     summary::after{content:"+"; color:var(--accent); font-weight:400}
     details[open] summary::after{content:"–"}
     details p{margin:14px 0 0; color:var(--muted); max-width:78ch}
+    .faq-more{margin:22px 0 0; font-size:14px}
+    .faq-more a{color:var(--accent); text-decoration:none; border-bottom:1px solid var(--line)}
 
     /* 07 · КОМАНДА */
     .team{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,40px); max-width:760px}
-    .person .ph{aspect-ratio:4/5; overflow:hidden; background:var(--paper-2); border:1px solid var(--line); position:relative}
+    /* 860x1387 — кадр опущен так, чтобы одежда читалась у обеих (её слово 12.29.2026) */
+    .person .ph{aspect-ratio:860/1387; overflow:hidden; background:var(--paper-2); border:1px solid var(--line); position:relative}
     .person .ph img{width:100%;height:100%;object-fit:cover}
     .person .ph.empty::after{
       content:"Add portrait"; position:absolute; left:16px; bottom:14px;
@@ -146,25 +378,71 @@
        обещает и не продаёт — строка «ниша → что в ней делалось» обещает. */
     .exp-grid{display:grid; grid-template-columns:.72fr 1.28fr; gap:clamp(28px,5vw,64px); align-items:start}
     .exp-fact{border-left:3px solid var(--accent); padding-left:22px}
-    .exp-fact .big{display:block; font-size:clamp(40px,5.4vw,68px); line-height:1; font-weight:700; letter-spacing:-.01em}
+    .exp-fact .big{display:block; font-family:'Playfair Display',Georgia,serif;
+      font-size:clamp(42px,5.6vw,72px); line-height:1; font-weight:500; letter-spacing:-.02em}
     .exp-fact .cap{display:block; margin-top:10px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
     .exp-fact p{margin:20px 0 0; color:var(--muted); font-size:15px}
+    .crew{max-width:760px; margin-top:clamp(36px,5vw,60px); padding-top:clamp(26px,4vw,38px); border-top:1px solid var(--line)}
+    .crew h3{margin:0 0 8px; font-size:18px; text-transform:uppercase; letter-spacing:.06em}
+    .crew > p{margin:0; color:var(--muted); font-size:15px; line-height:1.7}
     .niches{display:grid; grid-template-columns:1fr 1fr; gap:0 clamp(24px,4vw,56px); padding:0; margin:0; list-style:none}
     .niches li{padding:15px 0; border-top:1px solid var(--line)}
     .niches b{display:block; font-size:16px; font-weight:600; margin-bottom:3px}
     .niches span{display:block; font-size:14px; color:var(--muted); line-height:1.5}
     @media (max-width:760px){ .exp-grid, .niches{grid-template-columns:1fr} }
 
-    /* 10 · ПОЧЕМУ НАС ВЫБИРАЮТ */
-    .three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(22px,3.5vw,52px)}
-    .three .n{color:var(--accent); font-size:13px; letter-spacing:.14em; display:block; margin-bottom:12px}
+    /* 10 · ПОЧЕМУ НАС ВЫБИРАЮТ — ЕДИНСТВЕННАЯ ВРЕЗКА ДРУГОГО ТОНА
+       Приёмы 3 и 4 (web_layout_devices): страница идёт одним полем, и
+       ОДИН раз в неё врезается полоса противоположного тона — светлая
+       панель в тёмной странице у kozyuk, чёрная полоса в светлой у GAZU.
+       Она и делит страницу, и держит внимание, чего чередование
+       «белый / почти белый» не делало никогда.
+       ⚠️ Врезка на странице ровно одна. Если таких полос станет две,
+          приём превратится обратно в «разделение полосками», которое
+          основатель запретила 12.29. Второй блок красить НЕЛЬЗЯ. */
+    .band{background:var(--wine); color:#fff; padding:clamp(56px,8vw,112px) 0; position:relative; isolation:isolate}
+    .band .tag{color:rgba(255,255,255,.62)}
+    .band .block-head{border-top-color:rgba(255,255,255,.26)}
+    .band .block-head::before{
+      background:
+        linear-gradient(var(--cream),var(--cream)) center/11px 1px no-repeat,
+        linear-gradient(var(--cream),var(--cream)) center/1px 11px no-repeat;
+      opacity:.5;
+    }
+    .band h2 .hl{color:var(--cream)}
+    /* ⚠️ специфичность: .three p / .two p идут ниже по файлу и перебивали
+       одноклассовое .band p — текст оставался серым на винном и не читался. */
+    .band .wrap p{color:rgba(255,255,255,.78)}
+    .band .wrap h3{color:#fff}
+    .band .wrap .n{-webkit-text-stroke-color:rgba(232,207,166,.55); color:transparent}
+    /* Поле крестиков по сетке — приём 8, тот же, что на первом экране,
+       только светлый. Лежит отдельным слоем под содержимым. */
+    .band::before{
+      content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='104' height='104'><path d='M52 45v14M45 52h14' stroke='rgba(255,255,255,0.17)' stroke-width='1'/></svg>");
+    }
+    .band > .wrap{position:relative; z-index:1}
+    .three{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(20px,2.6vw,38px)}
+    @media (max-width:980px){ .three{grid-template-columns:repeat(2,minmax(0,1fr))} }
+    @media (max-width:620px){ .three{grid-template-columns:1fr; gap:26px} }
+    /* Число контуром, в треть высоты пункта — приём 7. Контур, а не
+       заливка: заливкой кремовым четыре числа перебили бы подзаголовки,
+       которые и несут смысл. ⚠️ Это графика: смысл держит h3 под ней. */
+    .three .n{
+      display:block; margin-bottom:10px;
+      font-family:'Playfair Display',Georgia,serif; font-weight:500; font-style:italic;
+      font-size:clamp(48px,5.6vw,82px); line-height:.9; letter-spacing:-.03em;
+      color:transparent; -webkit-text-stroke:1px rgba(232,207,166,.68);
+    }
     .three h3{margin:0 0 8px; font-size:clamp(17px,1.9vw,21px); font-weight:600}
     .three p{margin:0; color:var(--muted); font-size:15px}
 
     /* 11 · ПРАВИЛА */
     .rules{display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,56px)}
-    .rule-card{background:var(--paper); border:1px solid var(--line); padding:clamp(22px,3vw,34px)}
-    .alt .rule-card{background:var(--paper)}
+    /* Карточка — это ПРЕДМЕТ, поэтому у неё есть собственный тон.
+       Страница при этом остаётся одним полем: цвет держится на предмете,
+       а не на полосе между блоками. */
+    .rule-card{background:var(--paper-2); border:1px solid var(--line); padding:clamp(22px,3vw,34px)}
     .rule-card h3{margin:0 0 14px; font-size:18px; font-weight:600}
     .rule-card ul{margin:0; padding-left:18px; color:var(--muted)}
     .rule-card li{margin-bottom:10px}
@@ -173,11 +451,30 @@
     .price-row{display:grid; grid-template-columns:1fr auto; gap:18px; align-items:baseline; padding:15px 0; border-top:1px solid var(--line)}
     .price-row:last-child{border-bottom:1px solid var(--line)}
     .price-row .nm{margin:0; font-weight:600}
-    .price-row .vl{margin:0; color:var(--muted); font-size:14px; text-align:right}
-    .afterword{margin-top:40px; border-left:3px solid var(--accent); padding:4px 0 4px 22px; max-width:72ch}
-    .afterword h3{margin:0 0 10px; font-size:clamp(18px,2.1vw,23px); font-weight:600}
+    /* Рыночное пояснение под названием услуги: «audit» набирают в поиске,
+       «diagnostics» — нет. Само название не переименовано: в нём отличие. */
+    .price-row .nm span{display:block; font-weight:400; font-size:13px; color:var(--muted); margin-top:3px}
+    /* Значение перестало быть серой сноской: в таблице Digital Media
+       (приём 2, роль 4) правая колонка — такой же материал, как левая.
+       Цена здесь и есть то, за чем на этот блок приходят. */
+    .price-row .vl{margin:0; color:var(--ink); font-size:15px; text-align:right; line-height:1.45}
+    /* 12.29: висела узкой колонкой с красной полоской слева, правая половина
+       пустая — та же болезнь, что была на первом экране. Теперь это полоса во
+       всю ширину прайса, заголовок слева, текст справа, в ритме строк цены. */
+    .afterword{
+      margin-top:48px; display:grid; grid-template-columns:minmax(220px,1fr) 2fr;
+      gap:clamp(18px,3vw,48px); align-items:start;
+      border-top:2px solid var(--accent); padding-top:26px;
+    }
+    .afterword h3{margin:0; font-size:clamp(18px,2.1vw,23px); font-weight:600; line-height:1.3}
     .afterword p{margin:0; color:var(--muted)}
-    .group-label{margin:34px 0 12px; font-size:12px; letter-spacing:.17em; text-transform:uppercase; color:var(--accent)}
+    @media (max-width:720px){ .afterword{grid-template-columns:1fr; gap:12px} }
+    /* Нумерация групп — приём 2, роль 3 («01 — BRAND IDENTITY» у kozyuk
+       и Digital Media). Считает CSS, в разметке ни одного нового слова:
+       число — не текст, утверждать у основателя нечего. */
+    #services{counter-reset:grp}
+    .group-label{margin:clamp(34px,4vw,52px) 0 12px; font-size:12px; letter-spacing:.17em; text-transform:uppercase; color:var(--accent); counter-increment:grp}
+    .group-label::before{content:counter(grp,decimal-leading-zero) " \2014 "; opacity:.55}
 
     /* подвал */
     footer{background:var(--ink); color:#fff; padding:clamp(44px,6vw,72px) 0 28px}
@@ -196,39 +493,105 @@
       .form-row{grid-template-columns:1fr}
       .num-item{grid-template-columns:52px 1fr; }
       .num-meta{grid-column:2; white-space:normal}
-      .block-head{flex-direction:column; gap:10px}
-      .tag{padding-top:0}
+      /* На узком экране левого поля под ярлык нет — он возвращается
+         строкой над заголовком, вплотную к нему. */
+      .block-head{grid-template-columns:1fr; gap:8px}
+      .block-head h2{grid-column:1; grid-row:2}
+      .block-head .tag{grid-column:1; grid-row:1; padding-top:0}
       h2{max-width:none}
     }
     @media (max-width:560px){ .team{grid-template-columns:1fr} }
+
+    /* ═══ ТЕЛЕФОН ═══ 12.29.2026. Её слово: «плашки слишком большие
+       касательно экрана телефона, надо чуть-чуть поменьше» и «расстояния
+       везде большие».
+       ⚠️ Высота кнопки не опускается ниже 44 px и ширина не ниже 44 px:
+          это нижний предел попадания пальцем (Apple HIG). Меньше — и
+          кнопка становится красивее, но в неё перестают попадать. */
+    @media (max-width:640px){
+      .btn{padding:14px 15px; font-size:11px; letter-spacing:.09em}
+      .hero-cta{gap:8px}
+      /* Блоку знака столько воздуха снизу нужно только на большом экране,
+         где нить тянут мышью. На телефоне он просто съедал полэкрана. */
+      .hero-mark{height:124px; margin-top:18px}
+      .hero{padding-bottom:14px}
+
+      /* Доска направления сделана под большой экран: 1672 px в ширину,
+         с палитрами и четырьмя колонками мелких подписей. На 390 px она
+         ужимается в четыре раза, подписи становятся по 3–4 px и блок
+         заполняется кашей. Поэтому на телефоне показываем ровно ту часть,
+         которая читается за секунду: ряд кадров. Проценты, а не пиксели,
+         чтобы кадрирование держалось на любой ширине телефона.
+         ⚠️ На большом экране доска остаётся целой — там она читается. */
+      /* Число поверх кадра на телефоне мельче: колонка одна, и в 104 px
+         оно закрывало бы треть фотографии. */
+      .two h3 .n{font-size:46px}
+      .about-shot{aspect-ratio:2.27; overflow:hidden}
+      .about-shot img{
+        width:174%; height:auto; max-width:none; object-fit:fill;
+        margin-left:-3.1%; margin-top:-26.9%;
+      }
+    }
   </style>
 </head>
 
 <body>
 
+<!-- ═══ 00 · ШАПКА ═══ крупное имя бренда наверху — приём, общий для всех
+     девяти её референсов (GAZU, MORPHOS, Rauph, kozyuk, COUTURE).
+     ⚠️ Ссылки в строке навигации НЕ НОВЫЕ СЛОВА: «Work» и «Contact» взяты
+        из подвала этой же страницы, «Services» — ярлык блока услуг.
+        На странице до сегодня вообще не было навигации. ═══ -->
+<header class="mast">
+  <div class="wrap">
+    <nav class="mast-nav">
+      <a href="/v2/work.html">Work</a>
+      <a href="#services">Services</a>
+      <a href="#inquiry">Contact</a>
+    </nav>
+    <svg class="mast-mark" id="mastMark" role="img" aria-label="Avenquell" viewBox="-30 -752 6805 970"><g fill="currentColor"><g transform="translate(1196.5,0)"><path d="M338.00091552734375 711.9999389648438 581.6008911132812 84Q596.40087890625 46.800048828125 614.8008422851562 33.9000244140625Q633.2008056640625 21 648.6007690429688 20V0Q625.4005737304688 2 592.600341796875 2.5Q559.8001098632812 3 526.599853515625 3Q485.19970703125 3 448.99957275390625 2.5Q412.7994384765625 2 390.599365234375 0V20Q441.599365234375 22 455.4993591308594 37.5Q469.39935302734375 53 449.39935302734375 104L268.59967041015625 590.1993408203125L285.39971923828125 607.599609375L118.60015869140625 174.20074462890625Q100.800048828125 129.200439453125 97.30001831054688 99.30029296875Q93.79998779296875 69.400146484375 102.60000610351562 52.40008544921875Q111.4000244140625 35.4000244140625 132.20004272460938 28.20001220703125Q153.00006103515625 21 183.800048828125 20V0Q153.99993896484375 2 123.699951171875 2.5Q93.39996337890625 3 65.599853515625 3Q41.7999267578125 3 23.4998779296875 2.5Q5.1998291015625 2 -9.8001708984375 0V20Q10.79986572265625 24.79998779296875 32.099884033203125 44.7000732421875Q53.39990234375 64.60015869140625 71.79998779296875 113.0003662109375L304.1998291015625 711.9999389648438Q312.2000732421875 711.5999145507812 321.1003723144531 711.5999145507812Q330.00067138671875 711.5999145507812 338.00091552734375 711.9999389648438ZM442.599853515625 288V268H144.599853515625L154.599853515625 288Z" transform="translate(0.0,0) scale(1,-1)"/><path d="M650.600830078125 708V688Q630.80078125 682.5999145507812 608.2007141113281 660.8997497558594Q585.6006469726562 639.1995849609375 567.4005737304688 590.3993530273438L340.40106201171875 -3.99993896484375Q336.40093994140625 -3.7999267578125 332.1007995605469 -3.699920654296875Q327.8006591796875 -3.59991455078125 323.4005126953125 -3.59991455078125Q319.20037841796875 -3.59991455078125 314.9002380371094 -3.699920654296875Q310.60009765625 -3.7999267578125 306.5999755859375 -3.99993896484375L58.999755859375 624Q44.19976806640625 661.3999633789062 25.899810791015625 674.1999816894531Q7.599853515625 687 -8.0001220703125 688V708Q15.2000732421875 707 48.50030517578125 706.0Q81.800537109375 705 114.00079345703125 705Q155.40093994140625 705 191.60107421875 706.0Q227.80120849609375 707 250.00128173828125 708V688Q216.601318359375 687 199.00131225585938 680.2000122070312Q181.40130615234375 673.4000244140625 179.7012939453125 655.9000244140625Q178.00128173828125 638.4000244140625 191.2012939453125 604L376.001220703125 121.0006103515625L358.401123046875 101.200439453125L520.400390625 526.798828125Q543.4005126953125 587.5992431640625 543.0005493164062 622.2994995117188Q542.6005859375 656.999755859375 520.6005859375 671.9998779296875Q498.6005859375 687 457.0006103515625 688V708Q487.80072021484375 707 517.7007141113281 706.0Q547.6007080078125 705 575.2008056640625 705Q600.000732421875 705 617.80078125 706.0Q635.600830078125 707 650.600830078125 708Z" transform="translate(538.0,0) scale(1,-1)"/><path d="M550.2005615234375 708Q546.2005615234375 669.9998168945312 544.7005615234375 634.2996520996094Q543.2005615234375 598.5994873046875 543.2005615234375 579.9993896484375Q543.2005615234375 561.418709047379 544.2005615234375 544.3864184964089Q545.2005615234375 527.3541279454386 546.2005615234375 515.999267578125H523.2005615234375Q516.00048828125 579.799560546875 501.60028076171875 616.8997192382812Q487.2000732421875 653.9998779296875 458.49993896484375 669.4999389648438Q429.7998046875 685 379.199951171875 685H310.2008056640625Q277.876270238904 685 261.2386417112489 679.7000122070312Q244.60101318359375 674.4000244140625 238.90103149414062 657.7750778198242Q233.2010498046875 641.1501312255859 233.2010498046875 606.000244140625V101.999755859375Q233.2010498046875 67.79986572265625 238.90103149414062 50.699920654296875Q244.60101318359375 33.5999755859375 261.2386417112489 28.29998779296875Q277.876270238904 23 310.2008056640625 23H375.2003173828125Q432.199951171875 23 465.5 40.900054931640625Q498.800048828125 58.80010986328125 516.6002502441406 100.00027465820312Q534.4004516601562 141.200439453125 543.2005615234375 212.000732421875H566.2005615234375Q563.2005615234375 183.20062255859375 563.2005615234375 136.00048828125Q563.2005615234375 115.81819390190972 564.6005554199219 78.10917019314236Q566.0005493164062 40.400146484375 570.2005615234375 0Q519.2005615234375 2 455.2005615234375 2.5Q391.2005615234375 3 341.2005615234375 3Q318.2787661345109 3 282.3332233655123 3.0Q246.38768059651372 3 204.7116889802835 2.5Q163.03569736405325 2 120.31780595741725 1.5Q77.59991455078125 1 39.1998291015625 0V20Q72.59979248046875 22 89.5784840685256 28.0Q106.55717565658244 34 112.37844134391622 52.0Q118.19970703125 70 118.19970703125 106V602Q118.19970703125 639 112.3529078706782 656.5Q106.50610871010639 674 89.45294449177194 680.5Q72.3997802734375 687 39.1998291015625 688V708Q77.69235716747636 707 120.34623961889443 706.5Q163.0001220703125 706 204.68443539268094 705.5Q246.36874871504935 705 282.32146895559214 705.0Q318.2741891961349 705 341.2005615234375 705Q387.2005615234375 705 445.7005615234375 705.5Q504.2005615234375 706 550.2005615234375 708ZM383.60089111328125 366Q383.60089111328125 366 383.60089111328125 356.0Q383.60089111328125 346 383.60089111328125 346H203.2010498046875Q203.2010498046875 346 203.2010498046875 356.0Q203.2010498046875 366 203.2010498046875 366ZM412.60089111328125 498Q408.60089111328125 441 409.10089111328125 411.0Q409.60089111328125 381 409.60089111328125 356Q409.60089111328125 331 410.60089111328125 301.0Q411.60089111328125 271 415.60089111328125 214H392.60089111328125Q388.20086669921875 247.00006103515625 380.1007080078125 277.4000549316406Q372.00054931640625 307.800048828125 351.4004211425781 326.9000244140625Q330.80029296875 346 288.0003662109375 346V366Q320.00030517578125 366 338.6003723144531 379.1999816894531Q357.200439453125 392.39996337890625 367.1005554199219 413.199951171875Q377.00067138671875 433.99993896484375 381.7007751464844 456.5999450683594Q386.40087890625 479.199951171875 389.60089111328125 498Z" transform="translate(1125.0,0) scale(1,-1)"/><path d="M677.6004638671875 708V688Q644.4005126953125 685.9999389648438 627.300537109375 675.7998657226562Q610.2005615234375 665.5997924804688 604.4005737304688 643.2996520996094Q598.6005859375 620.99951171875 598.6005859375 579.999267578125V-3.99993896484375Q590.8004760742188 -3.59991455078125 582.9003295898438 -3.59991455078125Q575.0001831054688 -3.59991455078125 566.2000122070312 -3.99993896484375L141.5997314453125 611.998046875V132.0009765625Q141.5997314453125 89.80059814453125 147.89971923828125 66.3004150390625Q154.19970703125 42.80023193359375 174.0997314453125 32.900146484375Q193.999755859375 23.00006103515625 234.599853515625 20V0Q216.1998291015625 2 186.59979248046875 2.5Q156.999755859375 3 130.5997314453125 3Q106.19976806640625 3 81.19979858398438 2.5Q56.1998291015625 2 39.599853515625 0V20Q72.99981689453125 23.00006103515625 89.99978637695312 32.70013427734375Q106.999755859375 42.40020751953125 112.79974365234375 65.20034790039062Q118.5997314453125 88.00048828125 118.5997314453125 128.000732421875V602Q118.5997314453125 639 112.79974365234375 656.5Q106.999755859375 674 89.8997802734375 680.5Q72.7998046875 687 39.599853515625 688V708Q56.1998291015625 707 81.19979858398438 706.0Q106.19976806640625 705 130.5997314453125 705Q153.19976806640625 705 173.99981689453125 706.0Q194.79986572265625 707 211.39990234375 708L575.6005859375 186.4013671875V575.9990234375Q575.6005859375 618.9993896484375 569.3005981445312 642.0995788574219Q563.0006103515625 665.1997680664062 543.2005920410156 675.599853515625Q523.4005737304688 685.9999389648438 482.6004638671875 688V708Q501.00048828125 707 531.0005187988281 706.0Q561.0005493164062 705 586.6005859375 705Q612.0005493164062 705 636.9005126953125 706.0Q661.8004760742188 707 677.6004638671875 708Z" transform="translate(1728.0,0) scale(1,-1)"/><path d="M753.4003295898438 -11.19927978515625 769.2003784179688 -16.999267578125Q758.6004638671875 -62.59954833984375 742.6004333496094 -94.19979858398438Q726.6004028320312 -125.800048828125 704.2002563476562 -145.0001220703125Q684.6002197265625 -162.0001220703125 651.8002014160156 -175.00006103515625Q619.0001831054688 -188 571.2003784179688 -188Q517.600341796875 -188 467.10028076171875 -170.70001220703125Q416.6002197265625 -153.4000244140625 363.3002014160156 -128.50003051757812Q310.00018310546875 -103.60003662109375 247.26223196110254 -82.0521770974864Q240.4002685546875 -80 234.20025634765625 -77.89999389648438Q228.000244140625 -75.79998779296875 223.20025634765625 -75Q204.20025634765625 -82.800048828125 182.14787219819567 -87.40008544921875Q160.09548804873512 -92.0001220703125 140.04786609468005 -92.0001220703125Q120.000244140625 -92.0001220703125 106.90023803710938 -86.60009765625Q93.80023193359375 -81.2000732421875 93.80023193359375 -70Q93.80023193359375 -46.9998779296875 147.92158765471385 -46.9998779296875Q183.000244140625 -46.9998779296875 223.20025634765625 -57Q259.593722984439 -47 285.87789333322655 -34.5Q312.16206368201415 -22 339.962628474001 -11.0Q367.76319326598787 0 407.1894487891692 3L408.20037841796875 -13Q377.7949482685811 -16 355.49763282569677 -24.5Q333.2003173828125 -33 310.90300193992823 -43.0Q288.6056864970439 -53 258.20025634765625 -62Q315.40069580078125 -70.39990234375 375.1007385253906 -79.49978637695312Q434.80078125 -88.59967041015625 488.7007141113281 -94.3995361328125Q542.6006469726562 -100.19940185546875 582.8007202148438 -98.3992919921875Q651.4005126953125 -95.9991455078125 691.1004028320312 -75.399169921875Q730.80029296875 -54.7991943359375 753.4003295898438 -11.19927978515625ZM379.611316927903 722Q478.19966542635035 722 552.4003698225501 679.0Q626.60107421875 636 667.6011657714844 555.5Q708.6012573242188 475 708.6012573242188 360Q708.6012573242188 248 666.5714877011965 164.0Q624.5417180781742 80 549.8221276372457 33.0Q475.10253719631714 -14 378.5897328767845 -14Q280.00138437833715 -14 205.80067998213732 29.0Q131.5999755859375 72 90.59988403320312 153.0Q49.59979248046875 234 49.59979248046875 348Q49.59979248046875 460 92.1484481482197 544.0Q134.69710381597065 628 208.8978082121705 675.0Q283.09851260837036 722 379.611316927903 722ZM375.5296544352854 704Q313.6007080078125 704 267.80084228515625 659.0Q222.0009765625 614 196.80105590820312 535.0Q171.60113525390625 456 171.60113525390625 352Q171.60113525390625 246 199.75733596242534 167.5Q227.91353667094444 89 276.11313449400257 46.5Q324.3127323170607 4 382.53402869738835 4Q444.57311500429483 4 490.38659412324114 49.0Q536.2000732421875 94 561.3999938964844 173.5Q586.5999145507812 253 586.5999145507812 356Q586.5999145507812 463 558.3987359580753 541.0Q530.1975573653694 619 482.3989495811222 661.5Q434.600341796875 704 375.5296544352854 704Z" transform="translate(2413.0,0) scale(1,-1)"/><path d="M660.2003173828125 708V688Q627.0003662109375 685.9999389648438 609.900390625 675.7998657226562Q592.8004150390625 665.5997924804688 587.0004272460938 643.2996520996094Q581.200439453125 620.99951171875 581.200439453125 579.999267578125V291Q581.200439453125 222.60009765625 572.3004455566406 170.00006103515625Q563.4004516601562 117.4000244140625 540.200439453125 79Q515.0004272460938 36.79998779296875 466.3003845214844 11.399993896484375Q417.600341796875 -14 350.800048828125 -14Q303.2000732421875 -14 258.1999816894531 -2.800018310546875Q213.19989013671875 8.39996337890625 178.7998046875 38.7999267578125Q148.79974365234375 66.19989013671875 131.99972534179688 98.199951171875Q115.19970703125 130.20001220703125 109.19970703125 175.800048828125Q103.19970703125 221.40008544921875 103.19970703125 288V602Q103.19970703125 639 97.39971923828125 656.5Q91.5997314453125 674 74.59976196289062 680.5Q57.59979248046875 687 24.1998291015625 688V708Q46.7999267578125 707 83.50009155273438 706.0Q120.20025634765625 705 161.8004150390625 705Q200.20062255859375 705 237.40078735351562 706.0Q274.6009521484375 707 299.2010498046875 708V688Q265.2010498046875 687 247.7010498046875 680.5Q230.2010498046875 674 224.2010498046875 656.5Q218.2010498046875 639 218.2010498046875 602V255.59906005859375Q218.2010498046875 204.99908447265625 223.80108642578125 161.89923095703125Q229.401123046875 118.79937744140625 244.901123046875 87.19955444335938Q260.401123046875 55.5997314453125 290.7010192871094 38.29986572265625Q321.00091552734375 21 369.60064697265625 21Q443.800537109375 21 484.6004943847656 54.29998779296875Q525.4004516601562 87.5999755859375 541.8004455566406 146.49996948242188Q558.200439453125 205.39996337890625 558.200439453125 280V575.9990234375Q558.200439453125 618.9993896484375 550.3004760742188 642.0995788574219Q542.4005126953125 665.1997680664062 522.2005004882812 675.599853515625Q502.00048828125 685.9999389648438 465.2003173828125 688V708Q483.600341796875 707 513.6003723144531 706.0Q543.6004028320312 705 569.200439453125 705Q594.6004028320312 705 619.5003662109375 706.0Q644.4003295898438 707 660.2003173828125 708Z" transform="translate(3141.0,0) scale(1,-1)"/><path d="M550.2005615234375 708Q546.2005615234375 669.9998168945312 544.7005615234375 634.2996520996094Q543.2005615234375 598.5994873046875 543.2005615234375 579.9993896484375Q543.2005615234375 561.418709047379 544.2005615234375 544.3864184964089Q545.2005615234375 527.3541279454386 546.2005615234375 515.999267578125H523.2005615234375Q516.00048828125 579.799560546875 501.60028076171875 616.8997192382812Q487.2000732421875 653.9998779296875 458.49993896484375 669.4999389648438Q429.7998046875 685 379.199951171875 685H310.2008056640625Q277.876270238904 685 261.2386417112489 679.7000122070312Q244.60101318359375 674.4000244140625 238.90103149414062 657.7750778198242Q233.2010498046875 641.1501312255859 233.2010498046875 606.000244140625V101.999755859375Q233.2010498046875 67.79986572265625 238.90103149414062 50.699920654296875Q244.60101318359375 33.5999755859375 261.2386417112489 28.29998779296875Q277.876270238904 23 310.2008056640625 23H375.2003173828125Q432.199951171875 23 465.5 40.900054931640625Q498.800048828125 58.80010986328125 516.6002502441406 100.00027465820312Q534.4004516601562 141.200439453125 543.2005615234375 212.000732421875H566.2005615234375Q563.2005615234375 183.20062255859375 563.2005615234375 136.00048828125Q563.2005615234375 115.81819390190972 564.6005554199219 78.10917019314236Q566.0005493164062 40.400146484375 570.2005615234375 0Q519.2005615234375 2 455.2005615234375 2.5Q391.2005615234375 3 341.2005615234375 3Q318.2787661345109 3 282.3332233655123 3.0Q246.38768059651372 3 204.7116889802835 2.5Q163.03569736405325 2 120.31780595741725 1.5Q77.59991455078125 1 39.1998291015625 0V20Q72.59979248046875 22 89.5784840685256 28.0Q106.55717565658244 34 112.37844134391622 52.0Q118.19970703125 70 118.19970703125 106V602Q118.19970703125 639 112.3529078706782 656.5Q106.50610871010639 674 89.45294449177194 680.5Q72.3997802734375 687 39.1998291015625 688V708Q77.69235716747636 707 120.34623961889443 706.5Q163.0001220703125 706 204.68443539268094 705.5Q246.36874871504935 705 282.32146895559214 705.0Q318.2741891961349 705 341.2005615234375 705Q387.2005615234375 705 445.7005615234375 705.5Q504.2005615234375 706 550.2005615234375 708ZM383.60089111328125 366Q383.60089111328125 366 383.60089111328125 356.0Q383.60089111328125 346 383.60089111328125 346H203.2010498046875Q203.2010498046875 346 203.2010498046875 356.0Q203.2010498046875 366 203.2010498046875 366ZM412.60089111328125 498Q408.60089111328125 441 409.10089111328125 411.0Q409.60089111328125 381 409.60089111328125 356Q409.60089111328125 331 410.60089111328125 301.0Q411.60089111328125 271 415.60089111328125 214H392.60089111328125Q388.20086669921875 247.00006103515625 380.1007080078125 277.4000549316406Q372.00054931640625 307.800048828125 351.4004211425781 326.9000244140625Q330.80029296875 346 288.0003662109375 346V366Q320.00030517578125 366 338.6003723144531 379.1999816894531Q357.200439453125 392.39996337890625 367.1005554199219 413.199951171875Q377.00067138671875 433.99993896484375 381.7007751464844 456.5999450683594Q386.40087890625 479.199951171875 389.60089111328125 498Z" transform="translate(3807.0,0) scale(1,-1)"/><path d="M314.2010498046875 708V688Q280.2010498046875 687 262.7010498046875 680.5Q245.2010498046875 674 239.2010498046875 656.5Q233.2010498046875 639 233.2010498046875 602V101.999755859375Q233.2010498046875 67.79986572265625 238.801025390625 50.699920654296875Q244.4010009765625 33.5999755859375 260.6009216308594 28.29998779296875Q276.80084228515625 23 308.20068359375 23H373.2001953125Q415.99993896484375 23 445.5999450683594 35.0001220703125Q475.199951171875 47.000244140625 494.90008544921875 71.20040893554688Q514.6002197265625 95.40057373046875 526.0003662109375 133.10067749023438Q537.4005126953125 170.80078125 543.2005615234375 222.000732421875H566.2005615234375Q563.2005615234375 190.00067138671875 563.2005615234375 138.0006103515625Q563.2005615234375 117.60052490234375 564.6005554199219 79.30035400390625Q566.0005493164062 41.00018310546875 570.2005615234375 0Q519.2005615234375 2 455.2005615234375 2.5Q391.2005615234375 3 341.2005615234375 3Q318.20050048828125 3 282.3004150390625 3.0Q246.40032958984375 3 204.70022583007812 2.5Q163.0001220703125 2 120.30001831054688 1.5Q77.59991455078125 1 39.1998291015625 0V20Q72.59979248046875 22 89.59976196289062 28.0Q106.5997314453125 34 112.39971923828125 52.0Q118.19970703125 70 118.19970703125 106V602Q118.19970703125 639 112.39971923828125 656.5Q106.5997314453125 674 89.499755859375 680.5Q72.3997802734375 687 39.1998291015625 688V708Q61.7999267578125 707 98.50009155273438 706.0Q135.20025634765625 705 177.200439453125 705Q215.20062255859375 705 252.40078735351562 706.0Q289.6009521484375 707 314.2010498046875 708Z" transform="translate(4408.0,0) scale(1,-1)"/><path d="M314.2010498046875 708V688Q280.2010498046875 687 262.7010498046875 680.5Q245.2010498046875 674 239.2010498046875 656.5Q233.2010498046875 639 233.2010498046875 602V101.999755859375Q233.2010498046875 67.79986572265625 238.801025390625 50.699920654296875Q244.4010009765625 33.5999755859375 260.6009216308594 28.29998779296875Q276.80084228515625 23 308.20068359375 23H373.2001953125Q415.99993896484375 23 445.5999450683594 35.0001220703125Q475.199951171875 47.000244140625 494.90008544921875 71.20040893554688Q514.6002197265625 95.40057373046875 526.0003662109375 133.10067749023438Q537.4005126953125 170.80078125 543.2005615234375 222.000732421875H566.2005615234375Q563.2005615234375 190.00067138671875 563.2005615234375 138.0006103515625Q563.2005615234375 117.60052490234375 564.6005554199219 79.30035400390625Q566.0005493164062 41.00018310546875 570.2005615234375 0Q519.2005615234375 2 455.2005615234375 2.5Q391.2005615234375 3 341.2005615234375 3Q318.20050048828125 3 282.3004150390625 3.0Q246.40032958984375 3 204.70022583007812 2.5Q163.0001220703125 2 120.30001831054688 1.5Q77.59991455078125 1 39.1998291015625 0V20Q72.59979248046875 22 89.59976196289062 28.0Q106.5997314453125 34 112.39971923828125 52.0Q118.19970703125 70 118.19970703125 106V602Q118.19970703125 639 112.39971923828125 656.5Q106.5997314453125 674 89.499755859375 680.5Q72.3997802734375 687 39.1998291015625 688V708Q61.7999267578125 707 98.50009155273438 706.0Q135.20025634765625 705 177.200439453125 705Q215.20062255859375 705 252.40078735351562 706.0Q289.6009521484375 707 314.2010498046875 708Z" transform="translate(4952.0,0) scale(1,-1)"/></g><g transform="translate(24.6,-536.3) scale(0.37660) translate(1269,447.25) rotate(-12) translate(-1269,-447.25) translate(-107.5,-307.0)"><path d="M 1394.0 1201.5 C 1379.7 1202.3 1364.0 1201.8 1350.0 1200.5 C 1336.0 1199.2 1328.0 1199.0 1310.0 1193.5 C 1292.0 1188.0 1256.4 1174.1 1242.0 1167.5 C 1227.6 1160.9 1226.8 1157.2 1223.5 1154.0 C 1220.2 1150.8 1221.8 1150.8 1222.5 1148.0 C 1223.2 1145.2 1220.5 1147.8 1227.5 1137.0 C 1234.5 1126.2 1255.1 1097.8 1264.5 1083.0 C 1273.9 1068.2 1276.7 1048.0 1284.0 1048.5 C 1291.3 1049.0 1308.1 1088.2 1308.5 1086.0 C 1308.9 1083.8 1292.2 1051.0 1286.5 1035.0 C 1280.8 1019.0 1277.7 1007.8 1274.5 990.0 C 1271.3 972.2 1268.2 946.2 1267.5 928.0 C 1266.8 909.8 1270.5 884.7 1270.0 880.5 C 1269.5 876.3 1266.1 893.6 1264.5 903.0 C 1262.9 912.4 1261.2 926.8 1260.5 937.0 C 1259.8 947.2 1259.8 954.1 1260.5 964.0 C 1261.2 973.9 1271.1 995.6 1265.0 996.5 C 1258.9 997.4 1232.8 975.9 1224.0 969.5 C 1215.2 963.1 1216.2 962.5 1212.5 958.0 C 1208.8 953.5 1207.8 945.9 1202.0 942.5 C 1196.2 939.1 1190.8 941.3 1178.0 937.5 C 1165.2 933.7 1147.5 928.3 1125.0 919.5 C 1102.5 910.7 1069.8 897.2 1043.0 884.5 C 1016.2 871.8 992.7 859.5 964.0 843.5 C 935.3 827.5 893.8 801.5 871.0 788.5 C 848.2 775.5 841.0 771.5 827.0 765.5 C 813.0 759.5 795.5 756.2 787.0 752.5 C 778.5 748.8 781.0 745.3 776.0 743.5 C 771.0 741.7 763.5 743.0 757.0 741.5 C 750.5 740.0 742.4 737.4 737.0 734.5 C 731.6 731.6 727.2 727.0 724.5 724.0 C 721.8 721.0 726.4 719.2 721.0 716.5 C 715.6 713.8 702.0 711.5 692.0 707.5 C 682.0 703.5 667.2 696.2 661.0 692.5 C 654.8 688.8 655.2 687.5 654.5 685.0 C 653.8 682.5 668.8 680.9 657.0 677.5 C 645.2 674.1 606.5 669.8 584.0 664.5 C 561.5 659.2 535.3 650.3 522.0 645.5 C 508.7 640.7 508.1 638.2 504.0 635.5 C 499.9 632.8 498.4 631.1 497.5 629.0 C 496.6 626.9 497.6 624.6 498.5 623.0 C 499.4 621.4 510.6 622.4 503.0 619.5 C 495.4 616.6 466.8 610.0 453.0 605.5 C 439.2 601.0 428.8 596.5 420.0 592.5 C 411.2 588.5 404.2 584.2 400.0 581.5 C 395.8 578.8 395.4 577.6 394.5 576.0 C 393.6 574.4 392.6 573.9 394.5 572.0 C 396.4 570.1 414.6 569.2 406.0 564.5 C 397.4 559.8 361.0 550.5 343.0 543.5 C 325.0 536.5 308.2 527.8 298.0 522.5 C 287.8 517.2 285.4 514.8 282.0 511.5 C 278.6 508.2 277.5 505.0 277.5 503.0 C 277.5 501.0 279.2 500.2 282.0 499.5 C 284.8 498.8 292.2 499.0 294.0 498.5 C 295.8 498.0 300.3 500.5 293.0 496.5 C 285.7 492.5 264.2 482.5 250.0 474.5 C 235.8 466.5 218.6 456.1 208.0 448.5 C 197.4 440.9 189.8 432.8 186.5 429.0 C 183.2 425.2 185.2 426.2 188.0 425.5 C 190.8 424.8 209.2 430.7 203.5 425.0 C 197.8 419.3 167.3 401.8 154.0 391.5 C 140.7 381.2 129.2 368.8 123.5 363.0 C 117.8 357.2 118.9 357.4 120.0 356.5 C 121.1 355.6 121.2 354.8 130.0 357.5 C 138.8 360.2 174.6 378.9 172.5 373.0 C 170.4 367.1 128.3 333.0 117.5 322.0 C 106.7 311.0 107.2 308.8 107.5 307.0 C 107.8 305.2 102.6 302.1 119.0 311.5 C 135.4 320.9 179.5 348.8 206.0 363.5 C 232.5 378.2 252.7 387.8 278.0 399.5 C 303.3 411.2 334.2 424.0 358.0 433.5 C 381.8 443.0 392.8 447.3 421.0 456.5 C 449.2 465.7 477.8 475.2 527.0 488.5 C 576.2 501.8 685.9 531.8 716.0 536.5 C 746.1 541.2 708.8 521.2 707.5 517.0 C 706.2 512.8 702.8 508.8 708.0 511.5 C 713.2 514.2 727.8 527.0 739.0 533.5 C 750.2 540.0 750.3 542.0 775.0 550.5 C 799.7 559.0 855.7 571.8 887.0 584.5 C 918.3 597.2 908.3 594.5 963.0 626.5 C 1017.7 658.5 1168.0 749.3 1215.0 776.5 C 1262.0 803.7 1235.3 786.3 1245.0 789.5 C 1254.7 792.7 1265.2 794.5 1273.0 795.5 C 1280.8 796.5 1286.8 796.5 1292.0 795.5 C 1297.2 794.5 1300.8 792.2 1304.0 789.5 C 1307.2 786.8 1309.4 784.2 1311.5 779.0 C 1313.6 773.8 1313.8 764.8 1316.5 758.0 C 1319.2 751.2 1322.9 743.2 1327.5 738.0 C 1332.1 732.8 1336.8 729.4 1344.0 726.5 C 1351.2 723.6 1362.0 721.2 1371.0 720.5 C 1380.0 719.8 1389.8 720.5 1398.0 722.5 C 1406.2 724.5 1414.9 729.4 1420.0 732.5 C 1425.1 735.6 1425.9 737.4 1428.5 741.0 C 1431.1 744.6 1432.8 746.8 1435.5 754.0 C 1438.2 761.2 1440.8 777.2 1444.5 784.0 C 1448.2 790.8 1451.9 792.6 1458.0 794.5 C 1464.1 796.4 1472.0 796.5 1481.0 795.5 C 1490.0 794.5 1499.0 793.7 1512.0 788.5 C 1525.0 783.3 1505.5 795.7 1559.0 764.5 C 1612.5 733.3 1780.5 632.0 1833.0 601.5 C 1885.5 571.0 1856.5 587.7 1874.0 581.5 C 1891.5 575.3 1919.3 570.2 1938.0 564.5 C 1956.7 558.8 1973.5 552.5 1986.0 547.5 C 1998.5 542.5 2003.0 540.5 2013.0 534.5 C 2023.0 528.5 2040.6 514.1 2046.0 511.5 C 2051.4 508.9 2046.8 514.8 2045.5 519.0 C 2044.2 523.2 2006.6 541.9 2038.0 536.5 C 2069.4 531.1 2181.2 501.2 2234.0 486.5 C 2286.8 471.8 2323.2 459.3 2355.0 448.5 C 2386.8 437.7 2403.5 430.3 2425.0 421.5 C 2446.5 412.7 2461.2 406.5 2484.0 395.5 C 2506.8 384.5 2535.1 370.2 2562.0 355.5 C 2588.9 340.8 2632.9 312.9 2645.5 307.0 C 2658.1 301.1 2648.3 309.0 2637.5 320.0 C 2626.7 331.0 2581.1 367.1 2580.5 373.0 C 2579.9 378.9 2626.3 356.5 2634.0 355.5 C 2641.7 354.5 2632.0 361.2 2626.5 367.0 C 2621.0 372.8 2613.7 380.8 2601.0 390.5 C 2588.3 400.2 2557.2 419.3 2550.5 425.0 C 2543.8 430.7 2558.2 424.2 2561.0 424.5 C 2563.8 424.8 2569.2 423.7 2567.5 427.0 C 2565.8 430.3 2558.8 438.2 2551.0 444.5 C 2543.2 450.8 2536.2 455.8 2521.0 464.5 C 2505.8 473.2 2468.3 490.7 2460.0 496.5 C 2451.7 502.3 2468.2 498.2 2471.0 499.5 C 2473.8 500.8 2476.2 502.2 2476.5 504.0 C 2476.8 505.8 2476.6 507.4 2473.0 510.5 C 2469.4 513.6 2463.2 518.0 2455.0 522.5 C 2446.8 527.0 2436.3 532.2 2424.0 537.5 C 2411.7 542.8 2393.7 550.0 2381.0 554.5 C 2368.3 559.0 2351.6 561.6 2348.0 564.5 C 2344.4 567.4 2357.6 570.2 2359.5 572.0 C 2361.4 573.8 2361.1 573.1 2359.5 575.0 C 2357.9 576.9 2358.9 578.8 2350.0 583.5 C 2341.1 588.2 2322.5 597.5 2306.0 603.5 C 2289.5 609.5 2259.2 615.9 2251.0 619.5 C 2242.8 623.1 2255.6 623.6 2256.5 625.0 C 2257.4 626.4 2257.9 626.1 2256.5 628.0 C 2255.1 629.9 2252.2 633.6 2248.0 636.5 C 2243.8 639.4 2238.8 642.2 2231.0 645.5 C 2223.2 648.8 2211.8 653.2 2201.0 656.5 C 2190.2 659.8 2183.5 662.0 2166.0 665.5 C 2148.5 669.0 2107.2 673.9 2096.0 677.5 C 2084.8 681.1 2099.0 684.5 2098.5 687.0 C 2098.0 689.5 2099.6 688.9 2093.0 692.5 C 2086.4 696.1 2069.0 704.5 2059.0 708.5 C 2049.0 712.5 2038.1 713.8 2033.0 716.5 C 2027.9 719.2 2030.7 722.3 2028.5 725.0 C 2026.3 727.7 2023.9 730.1 2020.0 732.5 C 2016.1 734.9 2011.8 737.7 2005.0 739.5 C 1998.2 741.3 1986.2 741.0 1979.0 743.5 C 1971.8 746.0 1969.7 751.3 1962.0 754.5 C 1954.3 757.7 1973.2 741.7 1933.0 762.5 C 1892.8 783.3 1772.2 853.2 1721.0 879.5 C 1669.8 905.8 1650.8 910.7 1626.0 920.5 C 1601.2 930.3 1584.3 934.8 1572.0 938.5 C 1559.7 942.2 1556.8 939.8 1552.0 942.5 C 1547.2 945.2 1547.7 950.2 1543.5 955.0 C 1539.3 959.8 1536.2 964.4 1527.0 971.5 C 1517.8 978.6 1493.8 998.1 1488.0 997.5 C 1482.2 996.9 1491.8 978.9 1492.5 968.0 C 1493.2 957.1 1494.1 946.6 1492.5 932.0 C 1490.9 917.4 1484.2 878.8 1483.0 880.5 C 1481.8 882.2 1486.1 924.1 1485.5 942.0 C 1484.9 959.9 1483.2 971.0 1479.5 988.0 C 1475.8 1005.0 1469.2 1027.8 1463.5 1044.0 C 1457.8 1060.2 1444.6 1084.2 1445.5 1085.0 C 1446.4 1085.8 1461.0 1047.7 1469.0 1048.5 C 1477.0 1049.3 1484.1 1075.4 1493.5 1090.0 C 1502.9 1104.6 1519.3 1126.7 1525.5 1136.0 C 1531.7 1145.3 1529.7 1143.2 1530.5 1146.0 C 1531.3 1148.8 1532.8 1149.9 1530.5 1153.0 C 1528.2 1156.1 1527.8 1158.9 1517.0 1164.5 C 1506.2 1170.1 1479.5 1181.3 1466.0 1186.5 C 1452.5 1191.7 1448.0 1193.0 1436.0 1195.5 C 1424.0 1198.0 1408.3 1200.7 1394.0 1201.5 Z"/></g></g></svg>
+  </div>
+</header>
+
 <!-- ═══ 01 · ПЕРВЫЙ ЭКРАН ═══ образец: «ЗДЕСЬ ТВОРИТСЯ МАРКЕТИНГ» ═══ -->
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Know what is broken<span class="hl">before you pay</span>to produce more.</h1>
-      <p class="sub">Diagnosis before spend. We name the cause in writing, for a fixed fee, in three to five business days.</p>
-
-      <div class="finder">
-        <span class="cap">Start here &middot; seven questions, about ninety seconds, no email</span>
-        <p class="q">What is actually in front of you right now?</p>
-        <div class="finder-opts">
-          <a href="/start/?start=visual">Our material does not work, or no longer looks like us</a>
-          <a href="/start/?start=ads">Ads are running. Results are not following</a>
-          <a href="/start/?start=buyer">We are not sure who the buyer really is</a>
-          <a href="/start/?start=launch">Something is launching, and it is close</a>
-          <a href="/start/?start=volume">We publish constantly and it is eating the team</a>
-        </div>
-        <p class="foot">At the end we name one starting point, what it costs, and how long it takes.</p>
-      </div>
-
+  <div class="wrap hero-center">
+    <h1>Know what is broken <span class="hl">before you pay</span> to produce more.</h1>
+    <p class="sub">Diagnosis before spend. We name the cause in writing, for a fixed fee, in three to five business days.</p>
+    <div class="hero-cta">
       <a class="btn" href="#inquiry">Start an Inquiry</a>
+      <a class="btn btn-ghost" href="#services">See the services</a>
     </div>
-    <div class="hero-shot"><img src="/assets/avenquell-hero.png" alt="Campaign-ready visual direction by Avenquell Studio" /></div>
+  </div>
+  <!-- Вышитый крестиком знак вместо отклонённой фотографии. 12.29.2026.
+       Стоит ниже кнопок, а не сразу под заголовком: вытянутая нить свисает
+       вниз на две сотни пикселей и под заголовком легла бы на подзаголовок
+       и на кнопки. Если понадобится выше — поднимать вместе с высотой блока. -->
+  <div class="hero-mark" id="heroMark" aria-hidden="true">
+    <canvas id="heroMarkCv"></canvas>
+    <!-- ⚠️ ЖДЁТ ОДОБРЕНИЯ ОСНОВАТЕЛЯ: это мои слова, не её. Подпись нужна,
+         иначе про знак никто не догадается, но текст она не утверждала. -->
+    <div class="hint">pull the thread</div>
+  </div>
+</section>
+
+<!-- ═══ 01б · ВЫБОР ТОЧКИ ВХОДА ═══ съехал сюда с первого экрана 12.29.2026:
+     у всех четырёх замеренных эталонов под заголовком одно-два действия,
+     а не список из пяти. Сам механизм основатель просила сохранить. ═══ -->
+<section class="alt">
+  <div class="wrap">
+    <div class="finder">
+      <span class="cap">Start here &middot; seven questions, about ninety seconds, no email</span>
+      <p class="q">What is actually in front of you right now?</p>
+      <div class="finder-opts">
+        <a href="/start/?start=visual">Our material does not work, or no longer looks like us</a>
+        <a href="/start/?start=ads">Ads are running. Results are not following</a>
+        <a href="/start/?start=buyer">We are not sure who the buyer really is</a>
+        <a href="/start/?start=launch">Something is launching, and it is close</a>
+        <a href="/start/?start=volume">We publish constantly and it is eating the team</a>
+      </div>
+      <p class="foot">At the end we name one starting point, what it costs, and how long it takes.</p>
+    </div>
   </div>
 </section>
 
@@ -249,26 +612,10 @@
   </div>
 </section>
 
-<!-- ═══ 03 · ФОРМА #1 ═══ образец: форма сразу после вступления ═══ -->
-<section>
-  <div class="wrap">
-    <div class="block-head">
-      <h2>Tell us what you<span class="hl">are preparing for</span></h2>
-      <span class="tag">Inquiry</span>
-    </div>
-    <form class="lead-form" action="https://links.avenquell.com/site-inquiry" method="POST">
-      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <div class="form-row">
-        <input type="text" name="name" placeholder="Your Name" required />
-        <input type="email" name="email" placeholder="Your Email" required />
-        <input type="text" name="brand" placeholder="Brand / Company" />
-      </div>
-      <textarea name="message" placeholder="Tell us a bit about what you&#x2019;re working on." required></textarea>
-      <button class="btn" type="submit">Send Inquiry</button>
-      <p class="form-note">We will help you identify the clearest creative starting point.</p>
-    </form>
-  </div>
-</section>
+<!-- ═══ 03 · ФОРМА #1 СНЯТА 12.30.2026 ═══ страница просила почту
+     раньше, чем показала, что можно купить. Это порядок блоков донора,
+     а не наш. Закрывающая форма «Get in touch» стоит после списка
+     услуг и остаётся единственной — путь покупателя не разорван. ═══ -->
 
 <!-- ═══ 04 · КОМПЕТЕНЦИИ ═══ образец: «Наши КОМПЕТЕНЦИИ», нумерация 01-04 ═══ -->
 <section class="alt">
@@ -345,14 +692,26 @@
       <summary>Do you need access to my ad accounts?</summary>
       <p>No. Diagnostics work from exports and screenshots you send us. The report states plainly which findings cannot be verified without live access, so you know exactly what we read and what we didn&#x27;t.</p>
     </details>
+    <!-- ⚠️ Два вопроса ВЕРНУЛИСЬ с живой главной avenquell.com (разметка
+         FAQPage) — это её одобренный текст, не сочинённый здесь. Там же
+         восстановлен отрезанный хвост у «Can I see your work?». -->
+    <details>
+      <summary>How fast is a diagnostic?</summary>
+      <p>Three business days for the Visual Diagnosis and five for the Ad Diagnostic &mdash; counted from the point we have everything we need from you, not from the day you pay.</p>
+    </details>
     <details>
       <summary>Is there a long-term contract?</summary>
       <p>No annual contract and no prepayment for the year. The Monthly Content runs on a two-month minimum; other monthly services run on three months. Either ends with 30 days notice, by email.</p>
     </details>
     <details>
-      <summary>Can I see your work?</summary>
-      <p>What&#x27;s published are concept studies, labelled as speculative. They show how the method works &mdash; direction, production logic, asset systems.</p>
+      <summary>What if the diagnostic doesn&#x27;t find anything?</summary>
+      <p>On the Ad Diagnostic we name the cause or refund the fee. The things we can&#x27;t verify without account access are listed before you pay, and they&#x27;re excluded from that guarantee &mdash; so the promise covers what we can actually establish.</p>
     </details>
+    <details>
+      <summary>Can I see your work?</summary>
+      <p>What&#x27;s published are concept studies, labelled as speculative. They show how the method works &mdash; direction, production logic, asset systems &mdash; rather than claiming campaigns we didn&#x27;t run.</p>
+    </details>
+    <p class="faq-more"><a href="/answers/">More questions answered, including the ones that argue against hiring us &rarr;</a></p>
   </div>
 </section>
 
@@ -377,6 +736,15 @@
         <h3>Evgeniia</h3>
         <p>Marketing &amp; Strategy</p>
       </div>
+    </div>
+
+    <!-- ⚠️⚠️ НОВЫЙ ТЕКСТ, ЖДЁТ ОДОБРЕНИЯ ОСНОВАТЕЛЯ ⚠️⚠️
+         ⛔ Её слово 12.29.2026: «их фотки отдельно и имена мы пока не будем
+         предоставлять». Портреты и имена сюда НЕ добавлять без её отдельного
+         слова именно про этих людей. -->
+    <div class="crew">
+      <h3>Also on the team</h3>
+      <p>Photographers &middot; Models &middot; Web developers &middot; Automation and AI engineers &middot; Retouch and post</p>
     </div>
   </div>
 </section>
@@ -411,28 +779,45 @@
   </div>
 </section>
 
-<!-- ═══ 09 · ПОЧЕМУ НАС ВЫБИРАЮТ ═══ образец: «ПОЧЕМУ НАС ВЫБИРАЮТ», три пункта ═══ -->
-<section>
+<!-- ═══ 09 · ПОЧЕМУ НАС ВЫБИРАЮТ ═══ образец: «ПОЧЕМУ НАС ВЫБИРАЮТ», три пункта.
+     ⚠️ ЕДИНСТВЕННЫЙ блок с собственным полем. Класс band не добавлять больше
+        никуда: две такие полосы — это снова «разделение полосками». ═══ -->
+<section class="band">
   <div class="wrap">
     <div class="block-head">
       <h2>Why brands<span class="hl">choose us</span></h2>
       <span class="tag">Our rules</span>
     </div>
     <div class="three">
+      <!-- ⚠️⚠️ НОВЫЙ ТЕКСТ, ЖДЁТ ОДОБРЕНИЯ ОСНОВАТЕЛЯ ⚠️⚠️
+           Вынесено сюда 12.29 по её слову: это было десятой строкой в правилах,
+           а для студии, продающей AI-производство, это главное отличие.
+           ⛔ Обещаний результата нет и быть не должно. -->
       <div>
         <span class="n">01</span>
-        <h3>From $1,500 &middot; 3 business days</h3>
-        <p>What the first diagnostic costs, and how long it takes.</p>
+        <h3>People do the thinking</h3>
+        <p>The strategy, the cause we name and the creative idea are decided by a person. AI is how the work gets made, never what decides it &mdash; and a person checks every frame before it leaves us.</p>
       </div>
       <div>
         <span class="n">02</span>
+        <!-- ⚠️ ЖДЁТ ОДОБРЕНИЯ: сумма снята её решением 12.30.2026
+             («цены на сайте мы не указываем»). Срок — её же слова
+             с первого экрана, слово в слово. -->
+        <h3>Three to five business days</h3>
+        <p>How long the first diagnostic takes, named before you start.</p>
+      </div>
+      <div>
+        <span class="n">03</span>
         <h3>Named cause, or refunded</h3>
         <p>The guarantee on the Ad Diagnostic, when the required upload is complete.</p>
       </div>
       <div>
-        <span class="n">03</span>
-        <h3>Every price published</h3>
-        <p>Each service shows its price, or the price it starts from. No quote needed to see it.</p>
+        <span class="n">04</span>
+        <!-- ⚠️ ЖДЁТ ОДОБРЕНИЯ: карточка «Every price published» снята —
+             с её решением 12.30.2026 она стала неправдой. На замену взята
+             строка, уже стоящая на этой же странице в блоке «The work itself». -->
+        <h3>The price is locked before production</h3>
+        <p>The work itself is scoped after the diagnosis, with the price locked before production starts.</p>
       </div>
     </div>
   </div>
@@ -449,9 +834,18 @@
       <div class="rule-card">
         <h3>1. How we work</h3>
         <ul>
-          <li>Direction is decided by people before anything is produced, and every asset is reviewed by a person against the approved direction before it ships.</li>
+          <!-- ⚠️⚠️ ПЕРЕПИСАНО 12.29, ЖДЁТ ОДОБРЕНИЯ ⚠️⚠️
+               Было: «Direction is decided by people before anything is produced».
+               Основатель спросила, что это значит — значит, строка не читается.
+               Переписано на человеческий язык. -->
+          <li>A person decides what gets made before anything is made, and a person checks every frame against that decision before it leaves us.</li>
           <li>Diagnostics work from exports and screenshots you send us. No logins, no account access, nothing to hand over.</li>
           <li>Turnaround is counted from the point we have everything we need from you, not from the day you pay.</li>
+          <!-- ⚠️⚠️ НОВОЕ 12.29, ЖДЁТ ОДОБРЕНИЯ ⚠️⚠️ У неё на сайте NDA назван
+               прямо, у нас не был назван вовсе. Для покупателя в нашей вилке
+               это рядовой вопрос. -->
+          <li>We can sign an NDA if your business requires one. It is not a condition of working with us either way.</li>
+          <li>If the material will not carry what you are trying to sell, we say so and tell you why, instead of producing around it.</li>
         </ul>
       </div>
       <div class="rule-card">
@@ -460,36 +854,72 @@
           <li>No annual contract and no prepayment for the year.</li>
           <li>The Monthly Content runs on a two-month minimum; other monthly services run on three months. Either ends with 30 days notice, by email.</li>
           <li>One round of revisions is included at variation level. A change to the approved concept is new work, at the same published rate.</li>
+          <!-- ⚠️⚠️ НОВОЕ 12.29, ЖДЁТ ОДОБРЕНИЯ ⚠️⚠️ У неё это названо прямо
+               («Все дополнительные работы оплачиваются отдельно»), у нас
+               покрывало только правку концепта. ⛔ Сумм здесь нет намеренно —
+               цены живут в config/pricing.json. -->
+          <li>Anything outside the agreed scope &mdash; an extra channel, a rush deadline, a session with your team &mdash; is quoted and billed on its own, never absorbed quietly.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ 11 · ЦЕНЫ ═══ образец: «И ещё немного» — перечень услуг.
-     У неё цен нет вовсе; у нас они опубликованы и это наше преимущество. ═══ -->
-<section>
+<!-- ═══ 11 · УСЛУГИ ═══ образец: «И ещё немного» — перечень услуг.
+     ⛔ СУММ ЗДЕСЬ НЕТ. Её решение 12.30.2026: «цены на сайте мы не
+        указываем». Раньше опубликованный прайс был нашим главным
+        отличием от её лендинга; теперь отличие снято сознательно,
+        и карточка «Every price published» в полосе выше тоже снята.
+        Сами суммы никуда не делись — они живут в config/pricing.json
+        и называются в ответе на заявку.
+     ⚠️ Описания услуг ниже — НЕ суммы, а то, что в прежних строках
+        стояло рядом с суммой: формат, срок, объём. Её слова, из них
+        вынуты только деньги. ═══ -->
+<section id="services">
   <div class="wrap">
     <div class="block-head">
-      <h2>Every service,<span class="hl">with its price</span></h2>
-      <span class="tag">Price list</span>
+      <!-- ⚠️ ЖДЁТ ОДОБРЕНИЯ: заголовок и ярлык переписаны, потому что
+           прежние («Every service, with its price» / «Price list»)
+           после снятия сумм стали неправдой. -->
+      <h2>Everything we do,<span class="hl">in one list</span></h2>
+      <span class="tag">Services</span>
     </div>
 
     <p class="group-label">Paid answers in writing</p>
-    <div class="price-row"><p class="nm">Visual Diagnosis</p><p class="vl">$1,500 &mdash; visual review<br>$2,500 &mdash; plus performance read</p></div>
-    <div class="price-row"><p class="nm">Ad Diagnostic</p><p class="vl">$3,500</p></div>
-    <div class="price-row"><p class="nm">Customer Analysis</p><p class="vl">From $5,000 &middot; one-time</p></div>
+    <div class="price-row"><p class="nm">Visual Diagnosis<span>brand and creative audit</span></p><p class="vl">Visual review, or plus performance read</p></div>
+    <div class="price-row"><p class="nm">Ad Diagnostic<span>paid ads audit</span></p><p class="vl">Named cause, or refunded</p></div>
+    <div class="price-row"><p class="nm">Customer Analysis</p><p class="vl">One&#8209;time</p></div>
 
     <p class="group-label">Decisions you keep</p>
-    <div class="price-row"><p class="nm">Buyer Research</p><p class="vl">$7,500 &middot; 2 weeks<br>$12,500 &middot; 4 weeks</p></div>
-    <div class="price-row"><p class="nm">Positioning</p><p class="vl">From $5,000</p></div>
+    <div class="price-row"><p class="nm">Buyer Research</p><p class="vl">Two weeks, or four</p></div>
+    <div class="price-row"><p class="nm">Positioning</p><p class="vl">One&#8209;time</p></div>
 
     <p class="group-label">The work itself</p>
-    <div class="price-row"><p class="nm">Launch Package</p><p class="vl">From $6,500</p></div>
-    <div class="price-row"><p class="nm">Monthly Content</p><p class="vl">From $9,500/mo</p></div>
-    <div class="price-row"><p class="nm">Content Plan</p><p class="vl">From $5,000/mo</p></div>
-    <div class="price-row"><p class="nm">Monthly Report</p><p class="vl">$2,500/mo</p></div>
-    <div class="price-row"><p class="nm">Full System</p><p class="vl">$12,500/mo &mdash; one segment<br>$18,000/mo &mdash; two to three segments</p></div>
+    <div class="price-row"><p class="nm">Launch Package</p><p class="vl">One project</p></div>
+    <div class="price-row"><p class="nm">Monthly Content</p><p class="vl">Month to month</p></div>
+    <div class="price-row"><p class="nm">Content Plan</p><p class="vl">Month to month</p></div>
+    <div class="price-row"><p class="nm">Monthly Report</p><p class="vl">Month to month</p></div>
+    <div class="price-row"><p class="nm">Full System</p><p class="vl">One segment, or two to three</p></div>
+
+    <!-- ⚠️⚠️ ВЕСЬ БЛОК НИЖЕ — НОВЫЕ АНГЛИЙСКИЕ СЛОВА, ЖДУТ ОДОБРЕНИЯ ⚠️⚠️
+         Её решение 12.30.2026: «добавляем её список услуг, который у нас
+         пока был под вопросом». Семь строк взяты из разбора её лендинга
+         (clients/avenquell/data/marketer_evgeniia_2026-12-29.md, раздел
+         «Только у неё — у нас этого НЕТ») и переложены на английский мной.
+         ⚠️ Это не перевод для чтения, а заявление: раз строка стоит на
+            нашей странице, мы это продаём. Состав каждой строки взят
+            с её лендинга, формулировка — моя, и ждёт её слова.
+         ⛔ География не упоминается: ни страны, ни офиса, ни «US clients».
+         ⛔ Сумм здесь нет и не будет, пока вилки не появятся
+            в config/pricing.json. -->
+    <p class="group-label">Operations, with Evgeniia</p>
+    <div class="price-row"><p class="nm">Sales and Service Processes<span>sales teams, complaints, support, loyalty</span></p><p class="vl">One project</p></div>
+    <div class="price-row"><p class="nm">Team Documents<span>rules, checklists, role descriptions, creator and partner agreements</span></p><p class="vl">One project</p></div>
+    <div class="price-row"><p class="nm">Franchise and Dealer Networks<span>packaging a franchise, processes for dealers</span></p><p class="vl">One project</p></div>
+    <div class="price-row"><p class="nm">System Rollout<span>CRM, telephony, accounting, loyalty programmes</span></p><p class="vl">One project</p></div>
+    <div class="price-row"><p class="nm">Owner Consulting</p><p class="vl">Month to month</p></div>
+    <div class="price-row"><p class="nm">Events and Openings</p><p class="vl">One project</p></div>
+    <div class="price-row"><p class="nm">Websites</p><p class="vl">One project</p></div>
 
     <!-- ⚠️⚠️ НОВЫЙ ТЕКСТ, ЖДЁТ ОДОБРЕНИЯ ОСНОВАТЕЛЯ ⚠️⚠️
          Решение 12.29: после диагностики клиент может купить отдельный
@@ -510,8 +940,12 @@
 <section class="alt" id="inquiry">
   <div class="wrap">
     <div class="block-head">
-      <h2>Let&#x27;s<span class="hl">get acquainted</span></h2>
-      <span class="tag">Shall we start?</span>
+      <!-- 12.29: было «Let's get acquainted» — книжный перевод, так на
+           американских сайтах не пишут. Замерено на живых студиях:
+           Instrument — заголовок «Get in touch», кнопки «Contact» и
+           «Start a Project»; ustwo — «Contact us»; Pentagram — «Contact». -->
+      <h2>Get in<span class="hl">touch</span></h2>
+      <span class="tag">Contact</span>
     </div>
     <form class="lead-form" action="https://links.avenquell.com/site-inquiry" method="POST">
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -522,6 +956,7 @@
       </div>
       <textarea name="message" placeholder="Have a launch, campaign, or visual direction in mind? Tell us what you are building." required></textarea>
       <button class="btn" type="submit">Send Inquiry</button>
+      <p class="form-note">Tell us what you are preparing for. You get one starting point back, with its price and how long it takes.</p>
     </form>
   </div>
 </section>
@@ -546,6 +981,341 @@
     </div>
   </div>
 </footer>
+
+<!-- ═══ ЗНАК ПОД ЗАГОЛОВКОМ ═══ вышивка крестиком, которую мышь вытягивает
+     из ткани. Перенесено из v2/band-prototype.html 12.29.2026 после четырёх
+     правок основателя. Там же остались запасные рисунки и вся история: если
+     понадобится другой мотив, менять надо там и переносить сюда готовым.
+
+     Четыре правила, на которых всё держится, — каждое из её замечания:
+      1. ПОРЯДОК КОЛОНКАМИ слева направо. Вышивают рядами, но тогда первыми
+         исчезают нижние ряды и это читается как «отвалился низ».
+      2. МЕДЛЕННО. Полный роспуск — длинное движение рукой, не рывок.
+      3. ПЛОТНО и МЕЛКО, нить толстая относительно клетки.
+      4. КОНТАКТНАЯ ТЕНЬ под каждым штрихом в тон фона плюс ямка на концах:
+         без неё стежки лежат на белом, а не воткнуты в него.           ═══ -->
+<script>
+(() => {
+  const mark=document.getElementById('heroMark');
+  const cv=document.getElementById('heroMarkCv');
+  if (!mark || !cv) return;
+  const ctx=cv.getContext('2d');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let W=0,H=0,DPR=1,CELL=12;
+
+  // Акцент сайта #b00000 — цвет ТЕКСТА. В нити он выглядит пластиком,
+  // потому что в нём нет земли. Здесь приглушённая марена.
+  const C_DK=[96,16,21], C_MD=[172,28,32], C_LT=[220,106,96];
+  // Тень не серая, а тёплая: это затемнённый белый фон, а не чужой цвет.
+  const SH='74,60,50';
+  const rgb=(c,a)=>'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+(a===undefined?1:a)+')';
+  const rnd=(i,s)=>{const v=Math.sin(i*12.9898+(s||1)*78.233)*43758.5453; return v-Math.floor(v);};
+
+  // ——— рисунок: россыпь между двумя засечками —————————————————
+  // ⛔ Выбран основателем 12.29.2026. Я предлагала заменить его на мотив
+  //    с более внятной структурой — её слово: «верни ту россыпь, которую
+  //    ты сделал изначально, она меня устроила». Не менять.
+  const COLS=40, ROWS=7;
+  const PAT=(()=>{
+    const g=Array.from({length:ROWS},()=>new Array(COLS).fill('.'));
+    for (let r=0;r<ROWS;r++){ g[r][0]='#'; g[r][COLS-1]='#'; }
+    for (let c=2;c<COLS-2;c++)
+      for (let r=0;r<ROWS;r++)
+        if (rnd(c*ROWS+r,7)>0.70) g[r][c]='#';
+    return g.map(a=>a.join(''));
+  })();
+
+  // ——— стежки ————————————————————————————————————————————————
+  let ARMS=[], TOTAL=0, HOLES=[], MX=0, MY=0, NCOLS=COLS, EFF=PAT;
+  function buildStitches(){
+    ARMS=[]; HOLES=[]; TOTAL=0;
+    // ⚠️ На узком экране мотив НЕ сжимается, а укорачивается. Если просто
+    // ужать клетку под все сорок колонок, на телефоне крестик выходит
+    // шестипиксельным и рисунок перестаёт читаться. Поэтому клетка держит
+    // минимум, а колонок берём столько, сколько влезло. Крайняя колонка
+    // приставляется всегда: это вторая засечка, без неё мотив без края.
+    NCOLS=Math.min(COLS, Math.max(14, Math.floor(Math.min(W*0.62,560)/CELL)));
+    EFF = NCOLS>=COLS ? PAT : PAT.map(row=>row.slice(0,NCOLS-1)+row[COLS-1]);
+    MX=Math.round((W-NCOLS*CELL)/2);
+    MY=Math.round(CELL*1.0);
+    const inset=CELL*0.06;
+    let prev=null, i=0;
+    // ⚠️ КОЛОНКАМИ слева направо: порядок роспуска должен читаться глазом.
+    for (let c=0;c<NCOLS;c++){
+      for (let r=0;r<ROWS;r++){
+        if (EFF[r][c] !== '#') continue;
+        const x=MX+c*CELL, y=MY+r*CELL;
+        const a={x:x+inset,      y:y+inset},      b={x:x+CELL-inset, y:y+CELL-inset};
+        const d={x:x+CELL-inset, y:y+inset},      e={x:x+inset,      y:y+CELL-inset};
+        for (const pq of [[e,d],[a,b]]){          // «/» потом «\»
+          const p=pq[0], q=pq[1];
+          const len=Math.hypot(q.x-p.x,q.y-p.y);
+          if (prev) TOTAL+=Math.hypot(p.x-prev.x,p.y-prev.y);   // переход под тканью
+          ARMS.push({x1:p.x,y1:p.y,x2:q.x,y2:q.y,len,k:0.92+0.16*rnd(i,3)});
+          HOLES.push({x:p.x,y:p.y},{x:q.x,y:q.y});
+          TOTAL+=len; prev=q; i++;
+        }
+      }
+    }
+  }
+
+  // ——— спрайт одного штриха ————————————————————————————————
+  // Шерсть узнаётся по мягкому краю, ворсу и кручению, а НЕ по блику:
+  // сильный блик немедленно делает нить пластиковой.
+  // Объём держат ДВЕ тени: тугая контактная под нитью и широкая мягкая
+  // вокруг. Одна широкая даёт ореол, одна тугая — наклейку.
+  const sprites=new Map();
+  function armSprite(len, th, k, v){
+    const key=Math.round(len)+'|'+Math.round(th*4)+'|'+Math.round(k*10)+'|'+v;
+    if (sprites.has(key)) return sprites.get(key);
+    const pad=Math.ceil(th*3.0);
+    const w=Math.ceil(len)+pad*2, h=Math.ceil(th*3.4)+pad*2;
+    const c=document.createElement('canvas');
+    c.width=w*DPR; c.height=h*DPR;
+    const g=c.getContext('2d'); g.scale(DPR,DPR);
+    const cy=h/2, x0=pad, x1=pad+len;
+    const C=col=>[Math.min(255,col[0]*k), Math.min(255,col[1]*k), Math.min(255,col[2]*k)];
+
+    g.save();                                    // 1. широкая мягкая тень
+    g.shadowColor='rgba('+SH+',.22)'; g.shadowBlur=th*2.4;
+    g.shadowOffsetX=th*0.55; g.shadowOffsetY=th*0.75;
+    g.lineCap='round'; g.lineWidth=th*0.9; g.strokeStyle='rgba(0,0,0,1)';
+    g.beginPath(); g.moveTo(x0,cy); g.lineTo(x1,cy); g.stroke();
+    g.restore();
+
+    g.save();                                    // 2. контактная тень
+    g.shadowColor='rgba('+SH+',.42)'; g.shadowBlur=th*0.62;
+    g.shadowOffsetX=th*0.16; g.shadowOffsetY=th*0.26;
+    g.lineCap='round'; g.lineWidth=th*0.9; g.strokeStyle='rgba(0,0,0,1)';
+    g.beginPath(); g.moveTo(x0,cy); g.lineTo(x1,cy); g.stroke();
+    g.restore();
+
+    g.lineCap='round';                           // 3. тело
+    for (let x=x0;x<x1;x+=1.5){
+      const t=(x-x0)/len;
+      const tw=th*(0.94+0.08*Math.sin(t*9+v)+0.05*Math.sin(t*23));
+      const grd=g.createLinearGradient(0,cy-tw/2,0,cy+tw/2);
+      grd.addColorStop(0,   rgb(C(C_LT)));
+      grd.addColorStop(.30, rgb(C(C_MD)));
+      grd.addColorStop(.78, rgb(C(C_DK)));
+      grd.addColorStop(1,   rgb([74,13,17]));
+      g.fillStyle=grd; g.fillRect(x,cy-tw/2,1.8,tw);
+    }
+    g.lineWidth=th*0.92; g.strokeStyle=rgb(C(C_MD));
+    g.beginPath(); g.moveTo(x0+th*0.18,cy); g.lineTo(x0+th*0.22,cy); g.stroke();
+    g.beginPath(); g.moveTo(x1-th*0.22,cy); g.lineTo(x1-th*0.18,cy); g.stroke();
+
+    g.save();                                    // 4. кручение
+    g.beginPath(); g.rect(x0-th*0.5,cy-th*0.52,len+th,th*1.04); g.clip();
+    const pitch=th*1.1;
+    for (let x=x0-th;x<x1+th;x+=pitch){
+      g.lineCap='round';
+      g.lineWidth=th*0.27; g.strokeStyle=rgb(C_DK,.25);
+      g.beginPath(); g.moveTo(x,cy-th*0.7); g.lineTo(x+th*0.66,cy+th*0.7); g.stroke();
+      g.lineWidth=th*0.16; g.strokeStyle='rgba(255,212,204,.20)';
+      g.beginPath(); g.moveTo(x+pitch*0.46,cy-th*0.7); g.lineTo(x+pitch*0.46+th*0.66,cy+th*0.7); g.stroke();
+    }
+    g.restore();
+
+    const hl=g.createLinearGradient(0,cy-th*0.48,0,cy+th*0.04);  // 5. слабый блик
+    hl.addColorStop(0,'rgba(255,224,216,.16)');
+    hl.addColorStop(1,'rgba(255,224,216,0)');
+    g.fillStyle=hl; g.fillRect(x0,cy-th*0.48,len,th*0.52);
+
+    g.lineCap='round';                           // 6. ворс
+    for (let i=0;i<Math.round(len*0.6);i++){
+      const px=x0+rnd(i,11+v)*len;
+      const up=rnd(i,13+v)>.5?-1:1;
+      g.lineWidth=Math.max(.45, th*0.07);
+      g.strokeStyle=rgb(C_MD, 0.08+0.17*rnd(i,17+v));
+      g.beginPath();
+      g.moveTo(px, cy+up*th*0.32);
+      g.lineTo(px+(rnd(i,19+v)-0.5)*th*0.8, cy+up*(th*0.44+th*0.32*rnd(i,23+v)));
+      g.stroke();
+    }
+
+    for (const ed of [[x0,1],[x1,-1]]){          // 7. концы ныряют в ткань
+      const ex=ed[0], dir=ed[1];
+      const dg=g.createRadialGradient(ex+dir*th*0.10,cy,0, ex+dir*th*0.10,cy, th*0.62);
+      dg.addColorStop(0,'rgba(40,7,10,.30)');
+      dg.addColorStop(.75,'rgba(40,7,10,.09)');
+      dg.addColorStop(1,'rgba(40,7,10,0)');
+      g.fillStyle=dg;
+      g.beginPath(); g.arc(ex+dir*th*0.10,cy,th*0.62,0,6.284); g.fill();
+    }
+
+    const sp={c,w,h,pad};
+    sprites.set(key,sp);
+    return sp;
+  }
+
+  function drawArm(arm, th){
+    const sp=armSprite(arm.len, th, arm.k, (arm.k*10|0)%3);
+    ctx.save();
+    ctx.translate(arm.x1,arm.y1);
+    ctx.rotate(Math.atan2(arm.y2-arm.y1, arm.x2-arm.x1));
+    ctx.drawImage(sp.c, -sp.pad, -sp.h/2, sp.w, sp.h);
+    ctx.restore();
+  }
+
+  // Фон белый, поэтому поверхность держится на ямках и тенях нити.
+  // Там, где нить уже вытянута, ямка остаётся — ткань помнит иглу.
+  function drawHoles(){
+    const r=Math.max(1.1, CELL*0.07);
+    for (const h of HOLES){
+      const g=ctx.createRadialGradient(h.x,h.y,0,h.x,h.y,r*2.1);
+      g.addColorStop(0,'rgba('+SH+',.20)');
+      g.addColorStop(.55,'rgba('+SH+',.07)');
+      g.addColorStop(1,'rgba('+SH+',0)');
+      ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(h.x,h.y,r*2.1,0,6.284); ctx.fill();
+    }
+  }
+
+  // ——— вытягивание ————————————————————————————————————————
+  let pulled=0, target=0, px=-1, py=-1, active=false, chain=[], running=false;
+
+  function anchorPoint(n){
+    if (n<=0) return {x:ARMS[0].x1, y:ARMS[0].y1};
+    const a=ARMS[n-1];
+    return {x:a.x2, y:a.y2};
+  }
+
+  function updateChain(anchor, looseLen){
+    const seg=CELL*0.62;
+    const want=Math.max(0, Math.min(260, Math.round(looseLen/seg)));
+    while (chain.length<want){
+      const last=chain[chain.length-1]||anchor;
+      chain.push({x:last.x+seg,y:last.y,ox:last.x+seg,oy:last.y});
+    }
+    while (chain.length>want) chain.pop();
+    if (!chain.length) return;
+    for (const p of chain){
+      const vx=(p.x-p.ox)*0.90, vy=(p.y-p.oy)*0.90;
+      p.ox=p.x; p.oy=p.y;
+      p.x+=vx; p.y+=vy + CELL*0.026;             // нить провисает
+    }
+    if (active && px>=0){
+      const t=chain[chain.length-1];             // конец нити держит курсор
+      t.x+=(px-t.x)*0.30; t.y+=(py-t.y)*0.30;
+    }
+    for (let k=0;k<6;k++){
+      chain[0].x=anchor.x; chain[0].y=anchor.y;
+      for (let i=0;i<chain.length-1;i++){
+        const a=chain[i], b=chain[i+1];
+        let dx=b.x-a.x, dy=b.y-a.y;
+        const d=Math.hypot(dx,dy)||1e-4, f=(d-seg)/d*0.5;
+        dx*=f; dy*=f;
+        if(i>0){a.x+=dx; a.y+=dy;}
+        b.x-=dx; b.y-=dy;
+      }
+    }
+  }
+
+  function drawChain(th){
+    if (chain.length<2) return;
+    // Изломы: нить помнит крестики, из которых её вытащили. Без них это
+    // читается не как «распустилось», а как «линия уехала».
+    const pts=[];
+    for (let i=0;i<chain.length;i++){
+      const a=chain[Math.max(0,i-1)], b=chain[Math.min(chain.length-1,i+1)];
+      const dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy)||1;
+      const w=Math.sin(i*1.65)*th*0.55 + Math.sin(i*0.74)*th*0.20;
+      pts.push({x:chain[i].x-dy/d*w, y:chain[i].y+dx/d*w});
+    }
+    // ⚠️ Вытянутая нить — ИЗ ТОГО ЖЕ материала, что и стежки. Обычная
+    // обводка выглядит проволокой: в ней нет ни ворса, ни кручения.
+    const slen=CELL*1.05;
+    for (let i=1;i<pts.length;i++){
+      const a=pts[i-1], b=pts[i];
+      if (Math.hypot(b.x-a.x,b.y-a.y)<0.3) continue;
+      const t=i/pts.length;
+      const sp=armSprite(slen, th*(1-0.08*t), 0.96+0.10*((i*0.37)%1), i%3);
+      ctx.save();
+      ctx.translate(a.x,a.y); ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x));
+      ctx.drawImage(sp.c, -sp.pad, -sp.h/2, sp.w, sp.h);
+      ctx.restore();
+    }
+  }
+
+  function paintStill(){
+    const th=CELL*0.36;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.clearRect(0,0,W,H);
+    drawHoles();
+    for (const a of ARMS) drawArm(a, th);
+  }
+
+  function frame(){
+    // ⚠️ 0.055, не 0.16. Её слово: «быстровато распускается».
+    pulled += (target-pulled)*0.055;
+    const th=CELL*0.36;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.clearRect(0,0,W,H);
+    drawHoles();
+    const n=Math.max(0, Math.min(ARMS.length, Math.round(ARMS.length*(1-pulled))));
+    for (let i=0;i<n;i++) drawArm(ARMS[i], th);
+    const looseLen=TOTAL*pulled*1.02;
+    if (looseLen>CELL){
+      updateChain(anchorPoint(n), looseLen);
+      drawChain(th*0.92);
+    } else chain.length=0;
+
+    // Кадры крутим только пока есть что двигать: на статичном знаке
+    // незачем держать процессор занятым.
+    if (active || pulled>0.0015 || Math.abs(target-pulled)>0.0015){
+      requestAnimationFrame(frame);
+    } else {
+      running=false; pulled=0; chain.length=0; paintStill();
+    }
+  }
+  function kick(){ if (!running && !reduced){ running=true; requestAnimationFrame(frame); } }
+
+  function setFromClient(cx,cy){
+    const b=mark.getBoundingClientRect();
+    px=cx-b.left; py=cy-b.top;
+    const end=ARMS.length?ARMS[ARMS.length-1]:{x2:W/2,y2:MY};
+    const d=Math.hypot(px-end.x2, py-end.y2);
+    // ⚠️ Длинный ход: полный роспуск требует настоящего движения рукой.
+    const reach=Math.min(W*0.78, 720);
+    target=Math.max(0, Math.min(1, (d-CELL*1.5)/reach));
+    active=true; mark.classList.add('touched'); kick();
+  }
+  mark.addEventListener('pointermove', e=>setFromClient(e.clientX,e.clientY));
+  mark.addEventListener('pointerdown', e=>setFromClient(e.clientX,e.clientY));
+  mark.addEventListener('pointerleave', ()=>{active=false; px=-1; target=0; kick();});
+  mark.addEventListener('pointercancel',()=>{active=false; px=-1; target=0; kick();});
+
+  function resize(){
+    const b=mark.getBoundingClientRect();
+    DPR=Math.min(2, window.devicePixelRatio||1);
+    W=Math.round(b.width); H=Math.round(b.height);
+    if (!W || !H) return;
+    cv.width=W*DPR; cv.height=H*DPR;
+    // Мотив занимает чуть больше половины ширины и никогда не всю:
+    // её слово — «не надо мне по всей длине».
+    // Нижняя граница 9 px — предел, ниже которого крестик перестаёт
+    // читаться как крестик; дальше укорачивается сам мотив, не клетка.
+    CELL=Math.max(9, Math.min(14, Math.floor(Math.min(W*0.60,560)/COLS)));
+    sprites.clear(); chain.length=0; pulled=0; target=0;
+    buildStitches();
+    const hint=mark.querySelector('.hint');
+    if (hint) hint.style.top = Math.round(MY + ROWS*CELL + CELL*1.6) + 'px';
+    paintStill();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+})();
+</script>
+
+<!-- ⛔ ЗНАК С МОРГАЮЩИМ ГЛАЗОМ УДАЛЁН 12.30.2026 по слову основателя.
+     Её слова по ходу работы: «не глаз, а что-то устрашающее из фильма ужасов»,
+     «чунгачанга, ниндзя-черепашка», и затем прямо: «с глазом я поняла, что
+     у тебя она никак». ⛔ К этой идее не возвращаться.
+     Женская фигура в хвосте Q тоже снята: «смотрится как в стриптиз-баре».
+     История обеих попыток — в v2/body-prototype.html. -->
+
 
 </body>
 </html>
