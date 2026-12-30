@@ -165,6 +165,24 @@
     gtag('config', 'G-J06XENM876');
   </script>
 
+  <!-- Microsoft Clarity: записи сессий и карты скролла. Поставлен 12.30.2026,
+       проект Avenquell Studio, id 101brk7i9k9.
+       Грузится СРАЗУ, а не после баннера. Причина замерена: среднее вовлечение
+       на главной 7 секунд, а баннер согласия поднимается только после прокрутки
+       на 100 px или через 15 секунд — те самые секунды, ради которых Clarity и
+       ставился, записаться бы не успели.
+       До сигнала согласия Clarity работает без cookies (уникальный id на каждый
+       просмотр страницы), а в EEA, Великобритании и Швейцарии cookies не ставит
+       вовсе. Выбор человека в баннере передаётся из cookie-banner/consent-init.js
+       вызовом clarity('consentv2', ...). -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "101brk7i9k9");
+  </script>
+
   <script src="/cookie-banner/consent-init.js" defer></script>
   <script type="application/ld+json">
 {

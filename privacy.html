@@ -23,6 +23,24 @@
     gtag('config', 'G-J06XENM876');
   </script>
 
+  <!-- Microsoft Clarity: записи сессий и карты скролла. Поставлен 12.30.2026,
+       проект Avenquell Studio, id 101brk7i9k9.
+       Грузится СРАЗУ, а не после баннера. Причина замерена: среднее вовлечение
+       на главной 7 секунд, а баннер согласия поднимается только после прокрутки
+       на 100 px или через 15 секунд — те самые секунды, ради которых Clarity и
+       ставился, записаться бы не успели.
+       До сигнала согласия Clarity работает без cookies (уникальный id на каждый
+       просмотр страницы), а в EEA, Великобритании и Швейцарии cookies не ставит
+       вовсе. Выбор человека в баннере передаётся из cookie-banner/consent-init.js
+       вызовом clarity('consentv2', ...). -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "101brk7i9k9");
+  </script>
+
   <script src="/cookie-banner/consent-init.js" defer></script>
   <meta name="description" content="How Avenquell Studio collects, uses, and protects personal information submitted through our website and contact forms." />
   <link rel="canonical" href="https://avenquell.com/privacy.html" />
@@ -114,6 +132,31 @@ Contact form submissions are received and processed on our own server, and
 delivered to our team by email. Form data is not passed to third-party form
 services. We rely on trusted providers for email delivery and website hosting,
 and only for the purpose of delivering our services and managing communications.
+</p>
+
+<h3>Analytics and Cookies</h3>
+
+<p>
+We use two analytics services to understand how this site is used. Google
+Analytics counts visits, pages, and where people arrive from. Microsoft Clarity
+records anonymized session playbacks and builds scroll and click heatmaps, so we
+can see which pages are working and which are not. Both follow the choice you
+make in the cookie banner. Until you accept analytics cookies, Google Analytics
+stores nothing on your device, and Microsoft Clarity runs without cookies.
+</p>
+
+<p>
+Clarity recordings are masked. Page text and images are replaced with
+placeholders, so a recording shows layout and interaction rather than content,
+and anything you type into a form field is never sent. Recordings are processed
+by Microsoft under the
+<a href="https://privacy.microsoft.com/privacystatement" rel="noopener">Microsoft
+Privacy Statement</a> and are kept for up to 30 days.
+</p>
+
+<p>
+You can change or withdraw your choice at any time through the cookie settings
+on this site.
 </p>
 
 <h3>Photographs You Upload</h3>

@@ -72,10 +72,27 @@
             if (typeof gtag === 'function') {
               gtag('consent', 'update', { analytics_storage: 'granted' });
             }
+            // Clarity узнаёт о том же выборе. Рекламного типа в баннере нет,
+            // поэтому ad_Storage остаётся denied всегда — мы рекламных cookie
+            // не ставим и согласия на них не спрашивали.
+            if (typeof window.clarity === 'function') {
+              window.clarity('consentv2', {
+                ad_Storage: 'denied',
+                analytics_Storage: 'granted'
+              });
+            }
           },
           onReject: function () {
             if (typeof gtag === 'function') {
               gtag('consent', 'update', { analytics_storage: 'denied' });
+            }
+            // При отказе Clarity стирает свои cookie, закрывает текущую сессию
+            // и продолжает в режиме без cookies — записи остаются, слежки нет.
+            if (typeof window.clarity === 'function') {
+              window.clarity('consentv2', {
+                ad_Storage: 'denied',
+                analytics_Storage: 'denied'
+              });
             }
           }
         }
