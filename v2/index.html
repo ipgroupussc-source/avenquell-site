@@ -277,7 +277,7 @@
        показываем составом работы, а не плашками. Россыпь тегов ничего не
        обещает и не продаёт — строка «ниша → что в ней делалось» обещает. */
     .exp-grid{display:grid; grid-template-columns:.72fr 1.28fr; gap:clamp(28px,5vw,64px); align-items:start}
-    .exp-fact{border-left:3px solid var(--accent); padding-left:22px}
+    .exp-fact{border-left:3px solid var(--accent); padding-left:22px; align-self:stretch}
     .exp-fact .big{display:block; font-size:clamp(40px,5.4vw,68px); line-height:1; font-weight:700; letter-spacing:-.01em}
     .exp-fact .cap{display:block; margin-top:10px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
     .exp-fact p{margin:20px 0 0; color:var(--muted); font-size:15px}
@@ -456,7 +456,13 @@
       </div>
       <textarea name="message" placeholder="Tell us a bit about what you&#x2019;re working on." required></textarea>
       <button class="btn" type="submit">Send Inquiry</button>
-      <p class="form-note">We will help you identify the clearest creative starting point.</p>
+      <!-- ⚠️ СТРОКА СНЯТА КАК ВОДА 12.30.2026. Было: «We will help you
+     identify the clearest creative starting point» — ничего не сообщает
+     и ни к чему не обязывает.
+     ⚠️ НА ЕЁ МЕСТО НУЖНО ЕЁ СЛОВО: у Евгении на лендинге есть
+     отдельный ответ «что будет после заявки», у нас такого ответа
+     нет ни на одной странице. ⛔ Срок ответа не выдумывать:
+     в каноне его нет вовсе, есть только сроки самих диагностик. -->
     </form>
   </div>
 </section>
@@ -534,7 +540,7 @@
     </details>
     <details>
       <summary>Do you need access to my ad accounts?</summary>
-      <p>No. Diagnostics work from exports and screenshots you send us. The report states plainly which findings cannot be verified without live access, so you know exactly what we read and what we didn&#x27;t.</p>
+      <p>No. The numbers come from your own campaign exports &mdash; CSV or XLSX, sixty to ninety days. Screenshots are only used for settings screens that cannot be exported at all: conversion setup, events, bidding, audiences. The report states plainly which findings cannot be verified without live access, and those are excluded from the guarantee.</p>
     </details>
     <!-- ⚠️ Два вопроса ниже ВЕРНУЛИСЬ с живой главной avenquell.com
          (разметка FAQPage) — её одобренный текст, не сочинённый здесь.
@@ -599,24 +605,56 @@
 <section class="alt">
   <div class="wrap">
     <div class="block-head">
-      <h2>Industries our team<span class="hl">has worked in</span></h2>
-      <span class="tag">Experience</span>
+      <h2>Six situations,<span class="hl">and what was actually wrong</span></h2>
+      <span class="tag">Case notes</span>
     </div>
     <div class="exp-grid">
       <div class="exp-fact">
         <span class="big">Since 2012</span>
         <span class="cap">Marketing practice on the team</span>
-        <p>Seven industries, from single rooms to dealer networks.</p>
+        <!-- ⚠️ СЧЁТ ОТРАСЛЕЙ УБРАН. Было «Seven industries» при шести
+     перечисленных — поймала Евгения 12.30.2026. Из шести кейсов три
+     лежат в одной отрасли (автодома: модель, дилеры, бренд),
+     поэтому ЛЮБОЕ число отраслей здесь будет неверным. Счёт снят, а не
+     исправлен. -->
+        <p>From a single room to a dealer network.</p>
+        <!-- ⚠️ НОВАЯ СТРОКА, ЖДЁТ ОДОБРЕНИЯ. Держит блок на нашем
+     позиционировании: шесть строк выше все до единой начинаются с
+     причины, а не с кампании — именно это мы и продаём. -->
+        <p>Every one of them began with a cause, not a campaign.</p>
         <p style="margin-top:14px"><a href="/v2/work.html">See the concept studies &rarr;</a></p>
       </div>
 
+      <!-- ⚠️⚠️ БЛОК ДОКАЗАТЕЛЬСТВ, ЖДЁТ ОДОБРЕНИЯ ⚠️⚠️ Собран из шести
+     кейсов Евгении, разобранных в marketer_evgeniia_2026-12-29.md.
+
+     Что сделано по её решению 12.29.2026:
+       • названий компаний нет — только ниша;
+       • площадок нет — Яндекс, ВК, 2ГИС, рубли на американский рынок не идут;
+       • каждая строка вместо набора существительных называет ПРИЧИНУ и ХОД.
+         Это и есть правка на «всё равно вода»: «store standards, loyalty
+         programme, reputation management» не доказывает ничего.
+
+     ⛔ ЦИФР РЕЗУЛЬТАТА ЗДЕСЬ НЕТ И НЕ СТАВИТЬ БЕЗ ЕЁ ПИСЬМЕННОГО СЛОВА.
+     Ни в одном из шести кейсов нет ни графика, ни скриншота аналитики,
+     ни отзыва — все числа это утверждения автора. На американском сайте
+     число — это обещание, за которое отвечают по FTC. Что именно снято,
+     если она готова подписаться:
+       • ресторан: средний чек обеда 1 800 → 3 500 ₽, билет 3 500 → 8–10 000 ₽;
+       • модель автодома: 20 оплаченных резервов за 16 дней при затратах 40 000 ₽;
+       • дилеры: 80 % партнёров заключили договоры (знаменатель не назван).
+
+     ⚠️ Самая тонкая строка — третья (имидж работодателя): в исходнике
+     статья без чисел и без подробностей, поэтому сказано ровно то, что
+     следует из самого названия задачи. Если деталей нет и от неё —
+     строку убрать, а не досочинять. -->
       <ul class="niches">
-        <li><b>Retail chains</b><span>Store standards, loyalty programme, reputation management</span></li>
-        <li><b>Restaurants and hospitality</b><span>Customer-path audit, launch events, review system</span></li>
-        <li><b>Manufacturing</b><span>New product launch, demand tested before production</span></li>
-        <li><b>Dealer networks</b><span>Partner tiers, sales scripts, lead intake</span></li>
-        <li><b>Home goods</b><span>Positioning and brand launch</span></li>
-        <li><b>Beauty and fragrance</b><span>Direction-led launch system across every touchpoint</span></li>
+        <li><b>A chain of optical stores</b><span>The owner was blaming the marketing. The gap sat above it: nobody owned retail operations, so standards and stock drifted from store to store. The work began with a role to hire, not a campaign to run.</span></li>
+        <li><b>A premium restaurant in a shopping centre</b><span>The guest path was audited before anything went to advertising: no way to book on the site, a phone number that could not be tapped, two years with nothing measured. The path was repaired first. The menu and the price tier came after.</span></li>
+        <li><b>An employer brand in manufacturing</b><span>Hiring handled as a marketing problem rather than an HR one: who the work is for, what it asks, what it gives back &mdash; stated plainly, then published where candidates actually read.</span></li>
+        <li><b>A new motorhome model</b><span>The product did not exist yet. Demand was measured before the factory committed: a render in place of a finished unit, a published price ladder, and a deposit small enough that paying it meant something.</span></li>
+        <li><b>A dealer network</b><span>The job was getting dealers to sign. The network was rebuilt as tiers &mdash; each with its own terms, its own margin, its own obligations &mdash; so a dealer could see what moving up was worth.</span></li>
+        <li><b>A camper brand entering a held market</b><span>Serial factories on one side, used imports on the other. The brand was built on the one thing neither sells: a unit specified around how a single owner actually uses it.</span></li>
       </ul>
     </div>
   </div>
@@ -644,7 +682,11 @@
         <!-- ⚠️ Сумма снята её решением 12.30.2026. Срок — её же слова
              с первого экрана, слово в слово. -->
         <h3>Three to five business days</h3>
-        <p>What the first diagnostic costs, and how long it takes.</p>
+        <!-- ⚠️ ТЕЛО ПЕРЕПИСАНО 12.30.2026. Было: «What the first diagnostic
+     costs, and how long it takes» — после снятия цен карточка обещала
+     назвать стоимость и не называла её. Сейчас строка несёт то, что
+     уже стоит в каноне и на живой главной слово в слово. -->
+        <p>Three for the visual diagnostic, five for the ads one &mdash; counted from the point we have everything we need from you, not from the day you pay.</p>
       </div>
       <div>
         <span class="n">03</span>
@@ -657,7 +699,12 @@
              12.30.2026 она стала неправдой. На замену — строка,
              уже стоящая на этой странице в блоке «The work itself». -->
         <h3>The price is locked before production</h3>
-        <p>Each service shows its price, or the price it starts from. No quote needed to see it.</p>
+        <!-- ⛔ ТЕЛО ПРОТИВОРЕЧИЛО ЕЁ РЕШЕНИЮ. Было: «Each service shows
+     its price, or the price it starts from» — на странице, где цен больше
+     нет. Заголовок поменяли 12.30, а тело забыли.
+     ⚠️ Новое тело — сжатие «for a fixed fee» с первого экрана, ждёт
+     одобрения. -->
+        <p>A fixed fee, agreed before anything is made.</p>
       </div>
     </div>
   </div>
@@ -679,7 +726,7 @@
                Основатель спросила, что это значит — значит, строка не читается.
                Переписано на человеческий язык. -->
           <li>A person decides what gets made before anything is made, and a person checks every frame against that decision before it leaves us.</li>
-          <li>Diagnostics work from exports and screenshots you send us. No logins, no account access, nothing to hand over.</li>
+          <li>Diagnostics work from your own campaign exports, plus screenshots of the settings screens that cannot be exported. No logins, no account access, nothing to hand over.</li>
           <li>Turnaround is counted from the point we have everything we need from you, not from the day you pay.</li>
           <!-- ⚠️⚠️ НОВОЕ 12.29, ЖДЁТ ОДОБРЕНИЯ ⚠️⚠️ У неё на сайте NDA назван
                прямо, у нас не был назван вовсе. Для покупателя в нашей вилке
