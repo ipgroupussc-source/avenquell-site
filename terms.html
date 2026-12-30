@@ -4,24 +4,33 @@
   <meta charset="UTF-8" />
   <title>Terms & Conditions | Avenquell Studio</title>
   <!-- Аналитика и согласие на cookie.
-       Consent Mode v2: счётчик работает всегда, но до согласия не пишет cookies —
-       так сохраняются и метрики, и требования GDPR. Баннер при согласии поднимает
-       analytics_storage. Раньше вызывался silktideCookieBannerManager.updateCookieBanner,
-       которого в библиотеке нет, — баннер падал с TypeError и согласие не собиралось. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J06XENM876"></script>
+       Consent Mode v2: до согласия счётчик работает без cookies — так сохраняются
+       и метрики, и требования GDPR. Баннер при согласии поднимает analytics_storage.
+       Раньше вызывался silktideCookieBannerManager.updateCookieBanner, которого
+       в библиотеке нет, — баннер падал с TypeError и согласие не собиралось.
+
+       ⚠️ ПОРЯДОК СТРОК НИЖЕ — НЕ УКРАШЕНИЕ. gtag('consent','default', ...) обязан
+       идти ПЕРВЫМ: до gtag('js'), до gtag('config') и до загрузки самого gtag.js.
+       Google применяет состояние согласия только к тому, что вызвано ПОСЛЕ него.
+       Пока default стоял третьей строкой, замер 12.30.2026 на чистом заходе показал,
+       что cookie _ga ставится без всякого согласия — доказано меткой времени внутри
+       самой cookie. wait_for_update даёт баннеру 500 мс, чтобы прислать ответ того,
+       кто отвечал раньше, прежде чем уйдёт первое событие. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     window.gtag = gtag;
-    gtag('js', new Date());
     gtag('consent', 'default', {
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied',
-      analytics_storage: 'denied'
+      analytics_storage: 'denied',
+      wait_for_update: 500
     });
+    gtag('js', new Date());
     gtag('config', 'G-J06XENM876');
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J06XENM876"></script>
 
   <!-- Microsoft Clarity: записи сессий и карты скролла. Поставлен 12.30.2026,
        проект Avenquell Studio, id 101brk7i9k9.
@@ -39,6 +48,10 @@
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "101brk7i9k9");
+    // До ответа в баннере Clarity работает без cookies: уникальный id на просмотр
+    // страницы, ничего не сохраняется между визитами. Ответ человека придёт из
+    // cookie-banner/consent-init.js. Имена полей с заглавной S — так в API Clarity.
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
   </script>
 
   <script src="/cookie-banner/consent-init.js" defer></script>
