@@ -1,899 +1,1891 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- ⚠️ 12.31.2026: страница стала ГЛАВНОЙ и единственной на avenquell.com.
+     Её слово: «новая страница будет на основном домене avenquell.com, нынешний
+     главный сайт пока сними, но оставь у нас».
+     ⛔ Было `noindex, nofollow` — это стояло, пока страница была черновиком.
+     С таким тегом сайт выпал бы из поиска целиком. Снято намеренно.
+     Прежний сайт целиком лежит в ветке site-v1-2026-12-31, вернуть одной
+     командой: git checkout site-v1-2026-12-31 -- . -->
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://avenquell.com/" />
+<title>Avenquell Studio — we find why marketing isn't working</title>
+<meta name="description" content="A marketing studio for brands that sell products or experiences. We find why the marketing is not working, and build what fixes it." />
 
-  <title>Avenquell Studio — Creative &amp; Marketing Diagnostics</title>
+<link rel="icon" type="image/x-icon" href="/assets/favicon-black.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-black-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-black-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-black.png" />
+<meta name="theme-color" content="#e9e9e9" />
 
-  <!-- COOKIE BANNER -->
+<!-- ⚠️ Карточка ссылки берёт ЗАГОЛОВОК И ОПИСАНИЕ САМОЙ СТРАНИЦЫ, слово в слово.
+     ⛔ Прежние og-строки («Diagnosis Before Spend», «every price published»)
+     НЕ перенесены: это снятое позиционирование и снятые цены. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Avenquell Studio" />
+<meta property="og:url" content="https://avenquell.com/" />
+<meta property="og:title" content="Avenquell Studio — we find why marketing isn't working" />
+<meta property="og:description" content="A marketing studio for brands that sell products or experiences. We find why the marketing is not working, and build what fixes it." />
+<meta property="og:image" content="https://avenquell.com/assets/hero/statue-profile.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Avenquell Studio — we find why marketing isn't working" />
+<meta name="twitter:description" content="A marketing studio for brands that sell products or experiences. We find why the marketing is not working, and build what fixes it." />
+<meta name="twitter:image" content="https://avenquell.com/assets/hero/statue-profile.jpg" />
 
-
-  <meta name="description" content="Know what is broken before you pay to produce more. Avenquell Studio names the cause in writing for a fixed fee in three to five business days &mdash; every price published." />
-  <meta name="keywords" content="visual diagnosis, ad diagnostic, visual audit, creative diagnosis, brand visual direction, buyer research, creative production studio Charleston" />
-  <meta name="author" content="Avenquell Studio" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://avenquell.com/" />
-
-  <link rel="icon" type="image/x-icon" href="/assets/favicon-black.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-black-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-black-16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-black.png">
-
-  <meta property="og:title" content="Avenquell Studio — Diagnosis Before Spend" />
-  <meta property="og:description" content="A written diagnosis for a fixed fee, before you spend more on production or ads." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://avenquell.com/" />
-  <meta property="og:image" content="https://avenquell.com/assets/avenquell-hero-v2.png" />
-  <meta property="og:site_name" content="Avenquell Studio" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Avenquell Studio — Direction-First Creative Production" />
-  <meta name="twitter:description" content="Brand-controlled creative production systems for launches, campaigns, and monthly content needs." />
-  <meta name="twitter:image" content="https://avenquell.com/assets/avenquell-hero-v2.png" />
-  <meta name="theme-color" content="#0b0a08" />
-
- <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://avenquell.com/#organization",
-      "name": "Avenquell Studio",
-      "url": "https://avenquell.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://avenquell.com/assets/logo.png"
-      },
-      "image": "https://avenquell.com/assets/avenquell-hero-v2.png",
-      "description": "Avenquell Studio names what is broken in a brand's visuals, ads and measurement before anyone spends more on production, then builds only what survives the finding.",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "customer support",
-        "url": "https://avenquell.com/contact/"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/company/avenquell-studio/",
-        "https://www.instagram.com/avenquell.studio/"
-      ],
-      "knowsAbout": [
-        "Creative direction",
-        "AI-assisted creative production",
-        "Visual storytelling",
-        "Campaign-ready content",
-        "Brand-controlled visual production"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://avenquell.com/#website",
-      "url": "https://avenquell.com/",
-      "name": "Avenquell Studio",
-      "publisher": {
-        "@id": "https://avenquell.com/#organization"
-      },
-      "inLanguage": "en-US"
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://avenquell.com/#professional-service",
-      "name": "Avenquell Studio",
-      "url": "https://avenquell.com/",
-      "image": "https://avenquell.com/assets/avenquell-hero-v2.png",
-      "description": "Avenquell Studio names what is broken in a brand's visuals, ads and measurement before anyone spends more on production, then builds only what survives the finding.",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "customer support",
-        "url": "https://avenquell.com/contact/"
-      },
-      "provider": {
-        "@id": "https://avenquell.com/#organization"
-      },
-      "areaServed": {
-        "@type": "Place",
-        "name": "Worldwide"
-      },
-      "serviceType": [
-        "Creative direction",
-        "AI-assisted creative production",
-        "Campaign visual production",
-        "Brand content systems"
-      ]
-    }
-  ]
-}
+<!-- ⚠️ Разметка для поиска и языковых моделей. ⛔ Ни цен, ни обещаний, ни
+     географии: только имя, адрес, описание страницы и наши же аккаунты.
+     Прежние блоки (Organization с ценами, FAQPage, Person) НЕ перенесены. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Avenquell Studio",
+ "url":"https://avenquell.com/",
+ "description":"A marketing studio for brands that sell products or experiences. We find why the marketing is not working, and build what fixes it.",
+ "sameAs":["https://www.instagram.com/avenquell.studio/",
+           "https://www.linkedin.com/company/avenquell-studio/"]}
 </script>
 
-  <link rel="stylesheet" href="/style.css">
+<!-- ═══════════════════════════════════════════════════════════════════
+     ЭТО ПЕРЕНОС ЛЕНДИНГА ЕВГЕНИИ (project8473373.tilda.ws) НА АНГЛИЙСКИЙ.
+     Задача основателя 12.30.2026 дословно: «скопировать её сайт только на
+     американоговорящего человека. Скопировать дизайн сайта и всё остальное».
 
-  <style>
-    /* Work dropdown navigation */
-    .nav-item-dropdown {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-    }
+     Что скопировано с её страницы: сетка, типографика, палитра, порядок
+     блоков, приёмы (двухстрочный заголовок — вторая строка красная, крошечная
+     красная метка раздела, нумерация 01-04 надстрочной, красная планка слева
+     у абзаца, чёрные кнопки без скруглений, все фотографии чёрно-белые).
+     Цвета сняты пипеткой с её снимка: красный #b00000, текст #282828,
+     полосы #e9e9e9 / #fdfdfb / #cbcbcb / #ffffff, подвал чёрный.
 
-    .nav-dropdown-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0;
-    }
+     Что НЕ скопировано и почему:
+     ⛔ стена из 22 логотипов — чужой логотип на нашем сайте это заявление
+        о сотрудничестве. На её месте шесть кейсов нишами, без названий.
+     ⛔ третий портрет в команде — её слово 12.29: имена и фото остальных
+        пока не даём. Евгения названа по имени, без фамилии и географии.
+     ⛔ телефон с российской маской — у нас почта.
+     ⛔ цены — её решение 12.30: цен на сайте нет.
+     ⛔ «назовём причину или вернём деньги» — снято 12.30 по доводу Евгении.
 
-    .nav-dropdown-toggle::after {
-      content: "";
-    }
+     ⚠️ ВЕСЬ АНГЛИЙСКИЙ ТЕКСТ НИЖЕ ЖДЁТ ОДОБРЕНИЯ. Источники: формула
+     позиционирования — лист 15 тетради §1; состав услуг — config/pricing.json;
+     кейсы — marketer_evgeniia_2026-12-29.md.
+     ═══════════════════════════════════════════════════════════════════ -->
 
-    .nav-dropdown-menu {
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      transform: translateX(-50%);
-      min-width: 230px;
-      padding: 18px 10px 10px;
-      border: 1px solid rgba(184, 135, 93, 0.25);
-      background: rgba(255, 252, 247, 0.98);
-      box-shadow: 0 18px 45px rgba(15, 12, 9, 0.12);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      z-index: 1000;
-    }
+<!-- ═══ ЗАМЕР ═══════════════════════════════════════════════════════
+     ⚠️ ЗАЛОЖЕНО 12.30.2026 ПО ЕЁ СЛОВУ, ДО ВЫКЛАДКИ, А НЕ ПОСЛЕ:
+     «На одной странице путь человека по адресам не прослеживается.
+     Мерить придётся событиями: докуда домотал, нажал ли кнопку, начал ли
+     форму, отправил ли. Это надо заложить при вёрстке. Если не заложить —
+     переделывать придётся не настройки, а сам лендинг.»
 
+     У лендинга один адрес, значит отчёт «страницы» в GA4 покажет ровно одну
+     строку и ничего не объяснит. Поэтому ниже:
+     • счётчик и Clarity — те же, что на живом сайте (G-J06XENM876,
+       101brk7i9k9), с Consent Mode v2;
+     • ⚠️ gtag('consent','default') стоит ПЕРВЫМ — иначе _ga ставится
+       до согласия, это уже ловили замером 12.30 на index.html;
+     • свой слой событий в конце документа: глубина прокрутки, доскроллил ли
+       до каждого блока, клики по кнопкам, начало формы, отправка.
+     ⛔ Разметку блоков (id у секций, data-ev у кнопок) НЕ трогать: на них
+     висят события. Переименуешь — отчёт обнулится. ══════════════════════ -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-J06XENM876');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J06XENM876"></script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "101brk7i9k9");
+  window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+</script>
+<script src="/cookie-banner/consent-init.js" defer></script>
 
-    .nav-dropdown-menu::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: -14px;
-      height: 14px;
-    }
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  section{scroll-margin-top:24px}
+  :root{
+    --red:#b00000;
+    --ink:#282828;
+    --grey:#6e6e6e;
+    --b1:#e9e9e9;   /* светлая полоса */
+    --b2:#fdfdfb;   /* почти белая */
+    --b3:#cbcbcb;   /* средне-серая */
+    --b4:#ffffff;
+    --line:#c9c9c9;
+    --mint:#ccd6d4;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    font-family:Arial,Helvetica,'Helvetica Neue',sans-serif;
+    color:var(--ink); background:var(--b1);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block; max-width:100%}
+  a{color:inherit}
 
-    .nav-item-dropdown:hover .nav-dropdown-menu,
-    .nav-item-dropdown:focus-within .nav-dropdown-menu {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
+  /* ⚠️ ЗАМЕРЕНО ПО ДОНОРУ 12.30.2026, её правка «у нас отступы более
+     увеличенные, чем на самом деле».
+     marketer_landing_2026-12-29.png, 1440 px: у неё 13 смен фона;
+     от верхней границы полосы до первой краски 112–125 px (почти везде
+     ровно 120), от последней краски до нижней границы 51–72 px.
+     То есть её ритм НЕСИММЕТРИЧЕН: воздуха над заголовком вдвое больше,
+     чем под содержимым. У нас стояло 96/96 — сумма почти та же (192
+     против её 180), но низ был на 60 % толще, и именно он читается как
+     пустота в конце блока. Сейчас 120/60, как у неё. */
+  /* ⚠️ 12.30, вторая правка: верх срезан на треть — «граница верхняя
+     в блоке до текста слишком большая, её надо сократить на 1/3».
+     Было 120 (как у донора), стало 80. Низ не трогаем: 60, как у неё. */
+  .band{padding:clamp(48px,5.6vw,80px) 0 clamp(36px,4.2vw,60px)}
+  .band--b1{background:var(--b1)}
+  .band--b2{background:var(--b2)}
+  .band--b3{background:var(--b3)}
+  .band--b4{background:var(--b4)}
+  /* ⚠️ 12.30, её слово: «на Mac страница съехала вправо».
+     Было `88vw`. В единицу vw ВХОДИТ полоса прокрутки: если в системе
+     стоит «показывать полосы всегда» (мышь вместо трекпада), то 88vw
+     считается от ширины ОКНА, а помещается вёрстка в ширину окна минус
+     полоса — лишние ~15 px выезжают вправо, и страница едет.
+     Процент считается от родителя, то есть уже без полосы. */
+  .wrap{width:min(1100px,88%); margin:0 auto}
+  /* ⛔ страховка: ни один элемент не создаёт горизонтальной прокрутки.
+     clip, а не hidden: hidden делает из html контейнер прокрутки и
+     ломает position:sticky у потомков. */
+  html{overflow-x:clip}
+  body{overflow-x:clip; max-width:100%}
 
-    .nav-dropdown-menu a {
-      display: block;
-      padding: 10px 12px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
+  /* ── приём её сайта: крошечная красная метка раздела ───────────────── */
+  .eyebrow{color:var(--red); font-size:12px; margin:0 0 8px}
+  .eyebrow--right{text-align:right}
 
-    .nav-dropdown-menu a:hover {
-      background: rgba(184, 135, 93, 0.08);
-    }
+  /* ── приём её сайта: заголовок в две строки, вторая красная ─────────── */
+  .h{margin:0 0 54px; line-height:1.06; font-weight:400;
+     font-size:clamp(34px,5.6vw,68px); letter-spacing:-.01em}
+  .h b{display:block; font-weight:400}
+  .h .r{color:var(--red); text-transform:uppercase; padding-left:.9em}
+  .h--caps b{text-transform:uppercase}
+  .h--right{text-align:right}
+  .h--right .r{padding-left:0; padding-right:.1em}
 
-    .nav-dropdown-label {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #B8875D;
-      margin-bottom: 2px;
-    }
+  /* ── первый экран ──────────────────────────────────────────────────── */
+  /* --barpad: ⚠️ 12.30, её правка: «верхняя строка, где avenquell и меню,
+     не прям граница в границу с нижней частью, а чуть уже, буквально на
+     5 миллиметров, чтобы они были внутри этой границы».
+     5 мм ≈ 19 px при 96 точках на дюйм. Отступ только на компьютере:
+     на телефоне меню и так стоит внутри белой карточки. */
+  .hero{background:var(--b1); padding:46px 0 0; --cpad:clamp(24px,4vw,56px);
+        --barpad:clamp(12px,1.4vw,19px)}
+  .hero-card{position:relative; background:var(--b2); min-height:430px;
+             padding:64px var(--cpad) 56px}
+  /* 12.30: кадр статуи заполняет карточку ЦЕЛИКОМ, а не стоит плиткой справа.
+     Левые две трети листа пустые — по ним и идёт набор. Лицо справа. */
+  .hero-card img{position:absolute; inset:0; width:100%; height:100%;
+                 object-fit:cover; object-position:right center; z-index:1}
+  /* ── ШАПКА ──────────────────────────────────────────────────────────
+     Её слово 12.30.2026: «этим же шрифтом [что подпись Avenquell в
+     футере] в правом верхнем углу, прямо на, как будто бы оно сидит на
+     главном блоке, сделать его покрупнее. А всё остальное место — меню,
+     но его не надо разворачивать, оно должно быть в строчку, меньше,
+     чем Avenquell, и располагаться чётко посередине относительно
+     нашего названия».
+     Отсюда: марка справа, крупнее; меню слева, занимает ВСЮ оставшуюся
+     ширину (space-between), мельче марки; align-items:center держит
+     строку меню ровно по середине марки. ⛔ Бургера нет — на узком
+     экране меню переносится второй строкой, но остаётся видимым. */
+  /* margin-bottom:0 — марка низом строки ложится ровно на верхний край
+     карточки. align-items:center ставит меню по центру марки, и оттого
+     оно оказывается чуть выше этого края. ⛔ Отступ снизу не добавлять. */
+  /* 12.30, её правка: «About убрать, он и так есть» и «чуть-чуть
+     отодвинуть Contact от названия компании». Отсюда больший зазор
+     между строкой меню и маркой. */
+  .topbar{position:relative; z-index:3; display:flex; align-items:center;
+          gap:clamp(34px,6vw,96px); margin:0}
+  /* ⚠️ 12.30: верхняя строка уже карточки на --barpad с каждой стороны.
+     На телефоне отступ снимается — там меню стоит внутри белой карточки
+     и равняется по её полям. */
+  @media (min-width:901px){
+    .topbar{padding-left:var(--barpad); padding-right:var(--barpad)}
+  }
+  .topmark{order:2; margin-left:auto; line-height:1; white-space:nowrap;
+           display:block; font-size:clamp(21px,2vw,28px); letter-spacing:.04em;
+           color:var(--ink); text-decoration:none}
+  .topmark:hover{color:var(--red)}
+  .topnav{order:1; flex:1 1 auto; display:flex; flex-wrap:wrap;
+          align-items:center; justify-content:space-between;
+          gap:10px clamp(14px,2.2vw,30px)}
+  .topnav a{font-size:12px; letter-spacing:.085em; text-transform:uppercase;
+            color:var(--grey); text-decoration:none; white-space:nowrap;
+            transition:color .15s}
+  .topnav a:hover{color:var(--red)}
 
-    .nav-dropdown-title {
-      display: block;
-    }
+  /* у неё типографика на фото НЕ наезжает: текст держит левую половину */
+  .hero-type{max-width:62%}
+  .hero-type{position:relative; z-index:2;
+             /* 12.30: кегль опущен с 80 до 58 px. У неё самое длинное слово
+                в строке — «МАРКЕТИНГ», девять знаков. У нас в третьей строке
+                восемнадцать — на прежнем кегле она ломалась на две и трёхстрочная
+                фигура её первого экрана рассыпалась. ⛔ Шрифт не сжимается по ширине.
+                ⚠️ 12.30, вечер: кегль опущен с 64 до 55 px. Её замечание —
+                «буквы залазят на лоб картинки». Кадр прижат к ПРАВОМУ краю
+                карточки, поэтому поля слева его не двигают: лицо стоит на
+                своём расстоянии от правого края, сколько бумаги ни добавляй.
+                Двигать можно только набор. На 55 px самая длинная строка
+                кончается примерно за 80 px до края головы. */
+             font-size:clamp(31px,4.6vw,55px); line-height:1.04;
+             font-weight:400; letter-spacing:-.015em; text-transform:uppercase}
+  .hero-type span{display:block}
+  .hero-type .r{color:var(--red)}
+  /* 12.30: колонка расширена с 30ch до 33ch — её правка, «последнее слово
+     легло одно на строчку, это некрасиво». ⚠️ Она просила 2–5 %, но на
+     +5 % одинокое «conversation.» оставалось: слово длинное, подтянуть к
+     нему соседнее получается только с 33ch (+10 %). Замерено по строкам,
+     не на глаз. Шире не уводим: подзаголовок должен остаться заметно уже
+     заголовка. */
+  .hero-sub{position:relative; z-index:2; margin:clamp(40px,7vw,96px) 0 0;
+            max-width:33ch; font-size:13px; line-height:1.75; color:var(--grey)}
 
-    @media (max-width: 860px) {
-      .nav-item-dropdown {
-        display: block;
-      }
+  /* ── «немного о команде» ───────────────────────────────────────────── */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,72px);
+         align-items:start}
+  .split img{}
+  .p{margin:0 0 20px; font-size:14px; line-height:1.8; color:var(--ink)}
+  .p--mut{color:var(--grey)}
+  /* красная планка слева у абзаца — её приём */
+  .barred{border-left:4px solid var(--red); padding-left:20px; margin:28px 0 36px}
+  .barred p{margin:0; font-size:13.5px; line-height:1.85; color:var(--grey)}
 
-      .nav-dropdown-toggle::after {
-        content: "";
-      }
+  /* ── форма в её стиле: только подчёркивание ────────────────────────── */
+  .f input, .f textarea{
+    width:100%; border:0; border-bottom:1px solid #b9b9b9; background:transparent;
+    padding:10px 0; font:inherit; font-size:13.5px; color:var(--ink); margin-bottom:26px}
+  .f textarea{resize:vertical; min-height:68px}
+  .f input::placeholder, .f textarea::placeholder{color:#9a9a9a}
+  .f button{background:#1c1c1c; color:#fff; border:0; padding:15px 34px;
+            font:inherit; font-size:13px; cursor:pointer; letter-spacing:.02em}
+  .f button:hover{background:#000}
+  .f .hp{position:absolute; left:-9999px}
 
-      .nav-dropdown-menu {
-        position: static;
-        transform: none;
-        min-width: 0;
-        padding: 0 0 0 14px;
-        border: 0;
-        background: transparent;
-        box-shadow: none;
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-      }
+  /* ── финальный призыв: по центру, своей полосой, подвал ПОД ним ─────
+     12.30, её правка «она стоит как что-то дополнительное и незаметное». */
+  .eyebrow--mid{text-align:center}
+  .h--mid{text-align:center}
+  .h--mid .r{padding-left:0}   /* по центру отступ сбивает ось */
+  .h--one b{display:inline}
+  /* ⚠️ .f--centre label задаёт блок, 11px, КАПС — поэтому у галочки
+     селектор тяжелее, иначе согласие набирается капсом и строка
+     переносится под сам квадратик. */
+  label.f-check, .f--centre label.f-check{
+           display:flex; gap:11px; align-items:flex-start; margin:4px 0 28px;
+           font-size:12px; line-height:1.6; letter-spacing:0;
+           text-transform:none; color:var(--grey); cursor:pointer;
+           text-align:left}
+  .f-check input, .f--centre .f-check input{
+                 width:15px; height:15px; margin:1px 0 0; flex:0 0 15px;
+                 accent-color:var(--red); cursor:pointer}
+  .f-check a{color:var(--ink)}
+  .cta .h{margin-bottom:20px}
+  .cta-lead{max-width:48ch; margin:0 auto clamp(38px,5vw,56px);
+            text-align:center; font-size:14px; line-height:1.8; color:var(--grey)}
+  .f--centre{max-width:560px; margin:0 auto}
+  .f-done{max-width:560px; margin:0 auto; padding:30px 0 0; text-align:center;
+          font-size:14px; line-height:1.75; color:var(--ink)}
+  .f-done::before{content:''; display:block; width:36px; height:1px;
+                  margin:0 auto 22px; background:var(--red)}
+  .f-fail{max-width:560px; margin:-10px auto 0; text-align:center;
+          font-size:12.5px; line-height:1.7; color:var(--red)}
+  .f--centre label{display:block; font-size:11px; letter-spacing:.09em;
+                   text-transform:uppercase; color:var(--grey); margin:0 0 4px}
+  .f--centre input, .f--centre textarea{margin-bottom:24px}
+  .f--centre textarea{min-height:96px}
+  .f--centre button{width:100%; padding:17px 34px; font-size:13.5px;
+                    letter-spacing:.06em; text-transform:uppercase}
+  .f-opt{text-transform:none; letter-spacing:0; color:#a2a2a2}
+  .f-err{display:block; margin:-18px 0 20px; font-size:11.5px;
+         letter-spacing:0; text-transform:none; color:var(--red)}
+  .f--centre input:focus, .f--centre textarea:focus{outline:none;
+         border-bottom-color:var(--ink)}
+  .f-note{margin:16px 0 0; text-align:center; font-size:11.5px;
+          line-height:1.7; color:#8a8a8a}
+  .f-note a{color:#6e6e6e}
 
+  /* ── нумерованные строки 01-04 ─────────────────────────────────────── */
+  .numlist{position:relative}
+  .numlist .plate{position:absolute; right:-2%; top:-34px; bottom:-34px;
+                  width:46%; background:var(--mint); opacity:.55; z-index:0}
+  .numrow{position:relative; z-index:1; display:grid;
+          grid-template-columns:48px 1fr; align-items:baseline;
+          padding:20px 0; border-bottom:1px solid var(--line)}
+  .numrow:first-child{border-top:1px solid var(--line)}
+  .numrow .n{font-size:11px; color:var(--grey); transform:translateY(-8px)}
+  .numrow .t{font-size:clamp(17px,2vw,23px); font-weight:400}
+  .numrow .d{grid-column:2; margin:8px 0 0; font-size:13px; line-height:1.75;
+             color:var(--grey); max-width:62ch}
 
-      .nav-dropdown-menu::before {
-        display: none;
-      }
+  /* ⚠️ 12.30, её правка: «по поводу сервиса, который мы оказываем — очень
+     скудно написано, слишком общее описание. Надо сделать тоже
+     разворачиваемое меню и там более детально описать тип работ».
+     Четыре строки остались её строками и ничего не потеряли: они стали
+     заголовком, а под каждой — состав работ.
+     ⛔ Состав НЕ СОЧИНЁН: строки 01–03 взяты из config/pricing.json
+     (поля deliverables и _execution), строка 04 — из списка услуг
+     Евгении (marketer_evgeniia_2026-12-29.md). ⛔ Сумм нет. */
+  details.svc{position:relative; z-index:1; border-bottom:1px solid var(--line)}
+  details.svc:first-of-type{border-top:1px solid var(--line)}
+  details.svc>summary{list-style:none; display:grid; cursor:pointer;
+        grid-template-columns:48px 1fr; align-items:baseline;
+        padding:20px 44px 20px 0; -webkit-tap-highlight-color:transparent}
+  details.svc>summary::-webkit-details-marker{display:none}
+  details.svc>summary .n{font-size:11px; color:var(--grey);
+                         transform:translateY(-8px)}
+  details.svc>summary .t{font-size:clamp(17px,2vw,23px); font-weight:400}
+  details.svc>summary:hover .t{color:var(--red)}
+  details.svc>summary .d{grid-column:2; margin:8px 0 0; font-size:13px;
+                         line-height:1.75; color:var(--grey); max-width:62ch}
+  details.svc>summary::after{content:''; position:absolute; right:2px; top:28px;
+        width:13px; height:13px;
+        background:linear-gradient(var(--red),var(--red)) center/13px 1px no-repeat,
+                   linear-gradient(var(--red),var(--red)) center/1px 13px no-repeat;
+        transition:transform .18s}
+  details.svc[open]>summary::after{transform:rotate(45deg)}
+  .svc-body{padding:0 0 26px 48px}
+  /* ⚠️ 12.30, её правка: «мне не нравятся эти полоски… это могут быть
+     перечисления в виде звёздочек с отступом».
+     ⚠️ И следом, в тот же вечер: «мы здесь не расписываем, что конкретно
+     мы делаем или что туда включено. Нам надо написать конкретные
+     услуги, которые мы оказываем, даже если они находятся внутри одного
+     пакета. Мы НЕ называем этот пакет услуг. Мы называем конкретные
+     услуги, точки касаний».
+     Поэтому под каждой компетенцией теперь просто список услуг
+     короткими строками. Имён пакетов (Visual Diagnosis, Ad Diagnostic,
+     Full System) нет ни одного. */
+  .svc-body{padding:0 0 26px 48px}
+  .svc-list{margin:0; padding:0; list-style:none; max-width:540px;
+            columns:2; column-gap:34px}
+  .svc-list li{position:relative; break-inside:avoid; padding-left:20px;
+               margin:0 0 11px; font-size:12.5px; line-height:1.6;
+               color:var(--grey)}
+  .svc-list li::before{content:'\2217'; position:absolute; left:0; top:1px;
+                       color:var(--red); font-size:14px; line-height:1.25}
 
-      .nav-dropdown-menu a {
-        padding: 8px 0;
-      }
-    }
+  /* ⚠️ ВОССТАНОВЛЕНО 12.30.2026. Эти правила я снёс сам, переписывая блок
+     услуг: подменял кусок файла по двум меткам, а между ними лежали ещё
+     и «два формата», «вопросы», «команда» и «привлекаемые специалисты».
+     Значения возвращены НЕ из старой копии, а те, что она уже утвердила
+     в этот вечер: портреты вытянутые 860×1387, блок crew по центру.
+     ⚠️ Замер выдал пропажу так: портрет на 1440 стал 860×1387 (своя
+     величина файла), то есть правило ширины не применялось вовсе. */
 
-    /* Clean Home — intentionally brief. Detailed content lives on inner pages. */
-    .home-intro-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: clamp(36px, 7vw, 96px);
-      align-items: start;
-    }
+  /* ── два формата работы ────────────────────────────────────────────── */
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,64px)}
+  .duo .n{font-size:11px; color:var(--grey)}
+  .duo h3{margin:4px 0 18px; font-size:clamp(19px,2.2vw,26px); font-weight:400}
+  .duo p{margin:0; font-size:13px; line-height:1.8; color:var(--grey)}
+  .duo img{margin-top:30px;}
 
-    .home-intro-copy {
-      max-width: 760px;
-    }
+  /* ── вопросы ───────────────────────────────────────────────────────── */
+  details.q{background:#e4e4e4; margin-bottom:10px}
+  details.q summary{list-style:none; cursor:pointer; padding:17px 56px 17px 22px;
+                    position:relative; font-size:13.5px; line-height:1.6}
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary::after{content:"+"; position:absolute; right:18px; top:50%;
+    transform:translateY(-50%); width:22px; height:22px; border-radius:50%;
+    background:#cfcfcf; color:#fff; text-align:center; line-height:22px; font-size:15px}
+  details.q[open] summary::after{content:"\2212"}
+  details.q .a{padding:0 56px 20px 22px; font-size:13px; line-height:1.85; color:var(--grey)}
+  details.q .a p{margin:0 0 12px}
 
-    .home-intro-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
+  /* ── команда ───────────────────────────────────────────────────────── */
+  .team{display:flex; gap:clamp(24px,4vw,56px); flex-wrap:wrap}
+  .team figure{margin:0; width:210px}
+  .team img{width:210px; height:210px; object-fit:cover;}
+  .team .nm{margin:16px 0 4px; font-size:15px; text-transform:uppercase; letter-spacing:.04em}
+  .team .ro{margin:0; font-size:12px; line-height:1.7; color:var(--grey)}
+  /* ⚠️ 12.30, её правка: «пускай это будет посередине, оно очень близко
+     к блоку о нас, дай больше расстояния между нами». */
+  .team--inline{margin-top:clamp(56px,8vw,104px); justify-content:center;
+                gap:clamp(34px,7vw,96px); text-align:center}
+  .team--inline figure{width:240px}
+  /* ⚠️ 12.30, её правка: «давай фотки не квадратные, а вытянутые, как
+     были до этого». Пропорция РОДНАЯ, 860×1387 — кадрирования нет вовсе,
+     макушка на месте сама. ⛔ Сами файлы не трогаем. */
+  .team--inline img{width:240px; height:auto; aspect-ratio:860/1387;
+                    object-fit:cover; object-position:50% 0%}
+  /* ⚠️ 12.30, её правка: «и прочих людей тоже посередине размести под
+     нашими фотками». */
+  .crew{margin-top:clamp(34px,5vw,56px); padding-top:26px;
+        border-top:1px solid var(--line); max-width:620px;
+        margin-left:auto; margin-right:auto; text-align:center}
+  .crew h3{margin:0 0 8px; font-size:15px; font-weight:400;
+           text-transform:uppercase; letter-spacing:.04em}
+  .crew p{margin:0; font-size:12.5px; line-height:1.8; color:var(--grey)}
 
-    .about-studio-section {
-      border-top: 1px solid rgba(184, 135, 93, 0.16);
-      border-bottom: 1px solid rgba(184, 135, 93, 0.16);
-    }
+  /* ── кейсы (на месте стены логотипов) ──────────────────────────────── */
+  /* 12.30: кейсы развёрнуты. Было две колонки по одному абзацу —
+     основатель: ·сильно обобщил, сократил·. Нужен запрос → что нашли →
+     что сделали → к чему привело. Одна колонка, имя слева. */
+  .cases{display:block}
+  /* ⚠️ 12.30.2026: кейс и правило стали <details>. На компьютере они
+     раскрыты (их открывает крошечный скрипт сразу после разметки, так
+     что мигания нет), на телефоне свёрнуты — её правка: «каждую из
+     ситуаций сделать с возможностью развернуть, чтобы это не было
+     таким полотном». ⛔ Без скрипта они просто свёрнуты и открываются
+     нажатием: содержимое остаётся доступным в любом случае. */
+  /* ⚠️ 12.30.2026, её правка: «на сайте тоже свернём доказательства
+     нашей работы — пускай это будут пункты, которые можно развернуть».
+     Кейсы свёрнуты и на компьютере: в строке название и красный плюс,
+     при раскрытии он поворачивается в крестик, текст встаёт во вторую
+     колонку сетки. ⛔ Своды правил на компьютере остаются раскрытыми —
+     про них речи не было. */
+  details.case{position:relative}
+  details.case>summary{list-style:none; display:block; cursor:pointer;
+                       padding-right:40px; -webkit-tap-highlight-color:transparent}
+  details.case>summary::-webkit-details-marker{display:none}
+  details.case>summary::after{content:''; position:absolute; right:2px; top:38px;
+                              width:13px; height:13px;
+                              background:
+                                linear-gradient(var(--red),var(--red)) center/13px 1px no-repeat,
+                                linear-gradient(var(--red),var(--red)) center/1px 13px no-repeat;
+                              transition:transform .18s}
+  /* свёрнутый кейс — на всю ширину: в колонке .8fr название ломалось
+     на две строки. Раскрытый возвращается в левую колонку сетки. */
+  details.case:not([open])>summary{grid-column:1 / -1}
+  details.case[open]>summary::after{transform:rotate(45deg)}
+  details.case>summary:hover b{color:var(--red)}
+  details.rule>summary{list-style:none; display:block; cursor:pointer;
+                       margin:0 0 20px; font-size:17px; font-weight:400;
+                       line-height:1.45}
+  details.rule>summary::-webkit-details-marker{display:none}
+  details.rule>summary i{font-style:normal; color:var(--red)}
+  .case{display:grid; grid-template-columns:.8fr 2fr; gap:clamp(18px,3vw,48px);
+        padding:30px 0; border-top:1px solid var(--line)}
+  .case b{display:block; font-size:17px; font-weight:400; line-height:1.3}
+  .case .lb{display:block; color:var(--red); font-size:10.5px; letter-spacing:.13em;
+            text-transform:uppercase; margin:0 0 5px}
+  .case .lb+span{margin-bottom:16px}
+  .case span{display:block; font-size:13px; line-height:1.75; color:var(--grey)}
+  .case span:last-child{margin-bottom:0}
+  @media (max-width:900px){ .case{grid-template-columns:1fr} }
 
-    .about-studio-grid {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: clamp(40px, 8vw, 110px);
-      align-items: start;
-    }
+  /* ── три карточки «почему нас выбирают» ────────────────────────────── */
+  .cards3{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(20px,3vw,34px)}
+  .card{background:var(--b2); padding:30px 26px 34px}
+  .card h3{margin:0 0 20px; font-size:16px; font-weight:400; line-height:1.4}
+  .card p{margin:0; font-size:12.5px; line-height:1.85; color:var(--grey)}
 
-    .about-studio-copy {
-      max-width: 760px;
-    }
+  /* ── правила ───────────────────────────────────────────────────────── */
+  .rules{display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,46px)}
+  .rule{background:#e4e4e4; padding:30px 28px 34px}
+  .rule ul{margin:0; padding-left:18px}
+  .rule li{font-size:12.5px; line-height:1.8; color:var(--grey); margin-bottom:13px}
+  .rule li b{color:var(--ink); font-weight:700}
 
-    .founders-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 30px;
-    }
+  /* ── шесть карточек услуг ──────────────────────────────────────────── */
+  .six{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(22px,3vw,40px)}
+  .six .it h3{margin:0 0 12px; font-size:15px; font-weight:400}
+  .six .it p{margin:0; font-size:12.5px; line-height:1.8; color:var(--grey)}
+  .six .it .mark{display:block; width:34px; height:3px; background:var(--red); margin-bottom:16px}
 
-    .founder-card {
-      padding-top: 18px;
-      border-top: 1px solid rgba(184, 135, 93, 0.35);
-    }
+  /* ── кнопка «наверх» ───────────────────────────────────────────────
+     Её вопрос: «когда человек переходит по меню, что обычно используют —
+     стрелка наверх?». Да, это и есть обычное решение для одностраничника:
+     кружок в правом нижнем углу, появляется после первого экрана.
+     ⛔ Шапка намеренно НЕ липкая: марка сидит на границе кадра, липкая
+     полоса сверху сломала бы этот приём. */
+  .totop{position:fixed; right:18px; bottom:18px; z-index:60;
+         width:44px; height:44px; border:0; border-radius:50%;
+         background:var(--ink); color:#fff; font-size:17px; line-height:1;
+         cursor:pointer; opacity:0; visibility:hidden; transform:translateY(8px);
+         transition:opacity .22s, transform .22s, visibility .22s;
+         box-shadow:0 2px 14px rgba(0,0,0,.18)}
+  .totop.on{opacity:.92; visibility:visible; transform:none}
+  .totop:hover{opacity:1; background:var(--red)}
+  @media (prefers-reduced-motion:reduce){ .totop{transition:none} }
 
-    .founder-card h3 {
-      margin: 0 0 5px;
-    }
+  /* ── окно про cookie ───────────────────────────────────────────────
+     Её правка 12.30.2026: «что такое большое окно на чёрном выскакивает
+     про куки? Не в стиле сайта вообще, и огромное на мобильной».
+     Баннер чужой (Silktide), его стили грузятся ПОЗЖЕ наших, поэтому
+     селекторы начинаются с html — так они тяжелее авторских и выигрывают
+     без !important. Сам файл баннера НЕ трогаем: он общий с живым
+     сайтом, правка там изменила бы и его.
+     ⛔ Логотип Silktide оставлен: это их условие бесплатного баннера,
+     только приглушён до серого и уменьшен. */
+  html #silktide-wrapper{
+    --fontFamily:Arial, Helvetica, "Helvetica Neue", sans-serif;
+    --primaryColor:#b00000;
+    --backgroundColor:#fdfdfb;
+    --textColor:#282828;
+    /* обводка фокуса у них белая с чёрным — на светлом баннере читается
+       как вторая рамка; делаем тоньше и в наш красный */
+    --focus:0 0 0 2px #fdfdfb, 0 0 0 3px #b00000;
+  }
+  /* ⚠️ 12.30: баннер САМ ставит фокус на «Accept all», когда открывается,
+     и правило #silktide-wrapper #silktide-banner button:focus возвращало
+     кнопке скруглённый угол 5 px и красную рамку-ореол. У нас и у них
+     одинаковый вес селектора, а их файл грузится позже — значит выигрывал
+     он. Здесь вес выше на один тип (:focus), поэтому выигрываем мы.
+     Обводка остаётся только для клавиатуры (:focus-visible) — мышь её
+     больше не вызывает. */
+  html #silktide-wrapper #silktide-banner button:focus,
+  html #silktide-wrapper #silktide-banner .st-button:focus{
+    border-radius:0; outline:none; box-shadow:none}
+  /* метка фокуса — тонкая линия ВНУТРИ кнопки: клавиатурой видно, а ореола
+     вокруг нет. Снаружи любая рамка читается как вторая обводка. */
+  html #silktide-wrapper #silktide-banner .accept-all:focus{
+    box-shadow:inset 0 0 0 1px #fdfdfb}
+  html #silktide-wrapper #silktide-banner .reject-all:focus{
+    box-shadow:inset 0 0 0 1px var(--ink)}
+  /* ⚠️ 12.30, её правка: «десктопную версию сделаем посередине, не сбоку».
+     Второй довод в пользу этого: стрелка «наверх» стоит ровно в правом
+     нижнем углу, и окно про cookie её закрывало — угол освобождается.
+     ⚠️ Центруем через left:calc(50% - половина ширины), а НЕ через
+     transform:translateX(-50%): у баннера своя анимация выезда, она
+     заканчивается на transform:translateY(0) и затирает наш сдвиг.
+     Замерено: при transform левый край вставал на 720 px вместо 510. */
+  html #silktide-banner{width:420px; padding:20px 24px 18px; border-radius:0;
+                        border:1px solid #e3e3e1; bottom:20px;
+                        left:calc(50% - 210px); right:auto;
+                        box-shadow:0 3px 26px rgba(0,0,0,.13)}
+  html #silktide-banner p{font-size:11.5px; line-height:1.65; margin:0 0 15px;
+                          color:#6e6e6e}
+  html #silktide-wrapper #silktide-banner .st-button{font-size:11px;
+        line-height:1.2; letter-spacing:.07em; text-transform:uppercase;
+        padding:11px 14px; border-radius:0; border-width:1px}
+  html #silktide-banner .accept-all{background:var(--ink); border-color:var(--ink);
+                                    color:#fff}
+  html #silktide-banner .accept-all:hover{background:var(--red);
+                                    border-color:var(--red); color:#fff}
+  html #silktide-banner .reject-all{background:transparent; border-color:#c9c9c9;
+                                    color:var(--ink)}
+  html #silktide-banner .reject-all:hover{background:transparent;
+                                    border-color:var(--ink); color:var(--ink)}
+  html #silktide-banner .actions{flex-direction:column; align-items:stretch;
+                                 gap:9px; margin-top:0}
+  html #silktide-banner .actions-row{gap:10px}
+  html #silktide-banner .preferences{padding:4px 0 0; font-size:11px;
+                                     color:#8a8a8a}
+  html #silktide-banner .preferences span:hover{color:var(--red)}
+  html #silktide-banner a{background:transparent}
+  html #silktide-banner a.silktide-logo{width:22px; height:22px; fill:#c4c4c4}
+  html #silktide-banner a.silktide-logo:hover{fill:#8a8a8a}
+  /* ⚠️ 12.30, её слово: «оно такое огромное на мобильной версии».
+     Было: чёрное окно высотой ~380 px, почти половина экрана.
+     Стало: 148 px, 18 % экрана — замерено на 390×844. */
+  @media (max-width:620px){
+    html #silktide-banner{width:auto; left:10px; right:10px; bottom:10px;
+                          padding:13px 14px 11px; max-width:none}
+    html #silktide-banner p{font-size:10.5px; line-height:1.55;
+                            margin:0 0 10px}
+    html #silktide-wrapper #silktide-banner .st-button{padding:8px 10px;
+          font-size:10px; letter-spacing:.06em}
+    html #silktide-banner .actions{gap:6px}
+    html #silktide-banner .preferences{padding:2px 0 0; font-size:10px}
+    html #silktide-banner a.silktide-logo{width:18px; height:18px}
+  }
 
-    .founder-role {
-      margin: 0;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #B8875D;
-    }
+  /* ── подвал ────────────────────────────────────────────────────────── */
+  footer{background:#000; color:#8d8d8d; padding:clamp(48px,6vw,84px) 0 34px;
+         font-size:12px; line-height:1.9}
+  footer a{color:#cfcfcf; text-decoration:none}
+  footer a:hover{color:#fff}
+  .foot-grid{display:grid; grid-template-columns:1.9fr 1fr 1fr 1fr;
+             gap:clamp(22px,3vw,46px); padding-bottom:clamp(34px,4vw,54px)}
+  .foot-logo{margin:0 0 12px; color:#fff; font-size:19px; letter-spacing:.04em}
+  .foot-line{margin:0; max-width:34ch}
+  .foot-col{display:flex; flex-direction:column; gap:6px}
+  .foot-h{color:#fff; font-size:11px; letter-spacing:.09em;
+          text-transform:uppercase; margin-bottom:6px}
+  .ico-row{display:flex; gap:11px; margin-top:7px}
+  .ico-row a{display:inline-flex; align-items:center; justify-content:center;
+             width:38px; height:38px; color:#cfcfcf; border:1px solid #2e2e2e;
+             transition:border-color .18s, color .18s}
+  .ico-row a:hover{border-color:#fff; color:#fff}
+  .ico-row svg{width:17px; height:17px; display:block}
+  .foot-bottom{display:flex; justify-content:space-between; gap:20px;
+               flex-wrap:wrap; padding-top:26px; border-top:1px solid #272727;
+               font-size:11.5px}
 
-    .founder-photo-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
+  @media (max-width:900px){
+    /* её правка: «очень высоко граница белого, очень много места сверху»,
+       «очень большое расстояние между our approach и 01», «между more и
+       первой полоской». Поля полос и отбивка под заголовком урезаны. */
+    .band{padding:40px 0 30px}
+    .h{margin-bottom:26px}
+    .duo{gap:34px}
+    .six{gap:26px}
+    /* ⛔ «не надо это разделение между первым и заголовком» */
+    .six .it:first-child .mark{display:none}
+    /* ⛔ «под 4-м пунктом не надо линия, она там лишняя»: на телефоне
+       подложки под списком нет, и нижняя черта висит сама по себе */
+    .numrow:last-child{border-bottom:0}
+    details.svc:last-of-type{border-bottom:0}
+    details.svc>summary{padding:16px 34px 16px 0}
+    details.svc>summary::after{right:6px; top:22px; width:11px; height:11px;
+        background:linear-gradient(var(--red),var(--red)) center/11px 1px no-repeat,
+                   linear-gradient(var(--red),var(--red)) center/1px 11px no-repeat}
+    /* на телефоне список в одну колонку: две не помещаются.
+       Выключка та же, что у названий компетенций — 48 px, ширина
+       колонки с номером. Иначе список висит левее заголовков. */
+    .svc-body{padding:0 0 20px 48px}
+    .svc-list{columns:1; max-width:none}
+    .svc-list li{padding-left:18px; margin-bottom:10px; font-size:12.5px}
+    .svc-list li::before{font-size:13px}
+    /* 46 px под врезкой «Our trace» на телефоне — пустая дыра перед
+       первой ситуацией */
+    #work .split{margin-bottom:22px !important}
+    .rules+* , #rules .p--mut{margin-bottom:26px !important}
+    .cta-lead{max-width:none; font-size:12.5px; line-height:1.7}
 
-    .founder-photo-slot {
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      background:
-        linear-gradient(145deg, rgba(184, 135, 93, 0.11), rgba(255, 252, 247, 0.35)),
-        #efe9e1;
-      border: 1px solid rgba(184, 135, 93, 0.18);
-      position: relative;
-    }
+    /* ── свёрнутые ситуации и правила ─────────────────────────────── */
+    details.case{padding:15px 0}
+    details.case>summary{padding-right:34px}
+    details.case>summary::after{right:6px; top:50%; margin-top:-6px;
+                                width:11px; height:11px;
+                                background:
+                                  linear-gradient(var(--red),var(--red)) center/11px 1px no-repeat,
+                                  linear-gradient(var(--red),var(--red)) center/1px 11px no-repeat}
+    /* на телефоне сворачиваются и своды правил */
+    details.rule>summary{cursor:pointer; position:relative; padding-right:34px;
+                         -webkit-tap-highlight-color:transparent}
+    details.rule>summary::after{content:''; position:absolute; right:6px;
+                                top:50%; width:11px; height:11px; margin-top:-6px;
+                                background:
+                                  linear-gradient(var(--red),var(--red)) center/11px 1px no-repeat,
+                                  linear-gradient(var(--red),var(--red)) center/1px 11px no-repeat;
+                                transition:transform .18s}
+    /* ⛔ фон не подменять: одна полоска наискось читается как чёрточка */
+    details.rule[open]>summary::after{transform:rotate(45deg)}
+    .case-body{padding-top:16px}
+    details.rule>summary{margin-bottom:0}
+    details.rule[open]>summary{margin-bottom:18px}
 
-    .founder-photo-slot::after {
-      content: "Add founder portrait";
-      position: absolute;
-      left: 18px;
-      bottom: 16px;
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(35, 29, 24, 0.45);
-    }
+    .foot-grid{grid-template-columns:1fr 1fr; gap:26px}
+    .foot-brand{grid-column:1 / -1}
+    /* ⚠️ 12.30, её правка: «в мобильной версии я бы убрала вообще пункт
+       Elsewhere и просто поставила две иконки в графе Proof — под ними
+       как раз место есть, потому что неровно получается».
+       Было: Studio и Proof в одной строке, Elsewhere третьей колонкой
+       внизу слева — висела сама по себе.
+       Стало: Studio занимает левый столбец на обе строки, иконки встают
+       под Proof. Заголовок «Elsewhere» снят — площадку называет
+       aria-label, скринридер её читает. */
+    .foot-col:nth-of-type(1){grid-column:1; grid-row:2 / span 2;
+                             align-self:start}
+    .foot-col:nth-of-type(2){grid-column:2; grid-row:2}
+    .foot-col--ico{grid-column:2; grid-row:3; align-self:start}
+    .foot-col--ico .foot-h{display:none}
+    .ico-row{margin-top:0}
+    .f--centre{max-width:none}
+    .split,.duo,.rules,.cases{grid-template-columns:1fr}
+    .cards3,.six{grid-template-columns:1fr}
+    .numlist .plate{display:none}
 
-    .founder-photo-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .h--right{text-align:left}
+    /* метка раздела у неё стоит у правого края — на телефоне колонка
+       узкая, и метка, прижатая вправо, отрывается от заголовка.
+       Выравниваем так же, как сам заголовок. */
+    .eyebrow--right{text-align:left}
+    .h .r{padding-left:0}
 
-    .home-work-section .concept-study-feature {
-      margin-top: 34px;
-    }
+    /* ⚠️ 12.30: портреты стали вытянутыми (860×1387). Два по 240 px на
+       телефоне не встают в строку и уходят колонкой в 800 px высотой.
+       Здесь они делят ширину пополам и остаются парой. */
+    .team--inline{flex-wrap:nowrap; gap:16px}
+    .team--inline figure{width:calc(50% - 8px)}
+    .team--inline img{width:100%}
+    .team--inline .nm{margin-top:12px; font-size:13px}
+    .team--inline .ro{font-size:11.5px; line-height:1.6}
+  }
 
-    .home-closing {
-      text-align: center;
-    }
+  /* ⚠️ 901–1260 px: узкий ноутбук. Кадр кроется по ВЫСОТЕ карточки,
+     поэтому чем ýже экран, тем левее стоит лицо: левый край статуи
+     отстоит от левого края карточки ровно на (ширина − 0.943 × высота).
+     На 1024 px заголовок при 4.6vw упирался в нос. Здесь кегль мельче —
+     замерено, не на глаз. ⛔ Её правило: буквы на лицо не заходят. */
+  @media (min-width:901px) and (max-width:1260px){
+    .hero-type{font-size:3.85vw}
+  }
 
-    .home-closing .lead {
-      max-width: 720px;
-      margin-left: auto;
-      margin-right: auto;
-    }
+  /* совсем узкие экраны (iPhone SE и подобные): на 31 px заголовок
+     ломался на пять строк, тут он идёт от ширины экрана */
+  @media (max-width:370px){ .hero-type{font-size:7.9vw} }
 
-    .home-closing .section-actions {
-      justify-content: center;
-    }
+  /* ⚠️ ПЕРВЫЙ ЭКРАН: СВОЯ СБОРКА ДО 900 px ВКЛЮЧИТЕЛЬНО.
+     Сначала поставил границу на 620, думая, что на планшете держится
+     компьютерная раскладка. Замер показал обратное: кадр кроется по
+     ВЫСОТЕ карточки, и чем уже экран, тем левее уезжает лицо — на 700 px
+     голова начинается уже на 20 % ширины, и подзаголовок ложился ей на
+     нос. Поэтому телефонная сборка работает на всём, что ýже 900. */
+  @media (max-width:900px){
+    /* ── ПЕРВЫЙ ЭКРАН НА ТЕЛЕФОНЕ, 12.30.2026 ─────────────────────────
+       Её слово: «на мобильной версии заголовок 6 строк, и оно вынесено
+       вниз, а не стоит на этой картинке — картинка как-то сама по себе»,
+       и следом: «пусть мобильная версия будет другая: заголовок НАД
+       картинкой, а на картинке — основной текст».
 
-    @media (max-width: 860px) {
-      .home-intro-grid,
-      .about-studio-grid {
-        grid-template-columns: 1fr;
-      }
+       Шесть строк давал `.hero-type{max-width:62%}` — на 390 px это
+       колонка в 180 px. Снято.
 
-      .founder-photo-grid {
-        max-width: 620px;
-      }
+       Кадр 21:9: на телефоне он ложится полосой по низу карточки, низ и
+       верх растворены маской — статуя проступает из листа, а не лежит
+       отдельной плиткой. Статуя занимает правые ~45 % полосы, поэтому
+       подзаголовок ставится на её левую, пустую часть. ⛔ Заголовок на
+       кадр не заходит: её правило — типографика на фото не наезжает. */
+    /* её правка: «делай меню на белом фоне под брендом, но уже на этой
+       белой вставке, где заголовок». Марка остаётся на границе кадра,
+       меню уезжает внутрь карточки: top:100% — это как раз верхний край
+       карточки, плюс отступ. Карточке сверху оставлено под него место. */
+    .topbar{flex-wrap:wrap; gap:0}
+    .topnav{position:absolute; top:100%; margin-top:21px;
+            left:var(--cpad); right:var(--cpad);
+            width:auto; justify-content:space-between; gap:8px 10px}
+    .topnav a{font-size:10px; letter-spacing:.045em}
+    /* ⚠️ 12.30: марка тоже чуть внутри границы карточки, не впритык */
+    .topmark{order:2; width:100%; margin-left:0; text-align:right;
+             padding-right:var(--barpad); font-size:24px}
 
-      /* Mobile footer: navigation is already available in the mobile menu. */
-      .footer-site-column {
-        display: none;
-      }
-    }
+    /* min-height даёт полосе кадра (88vw / 2.357) её полную высоту плюс
+       170 px на заголовок — иначе на планшете полоса выше карточки и
+       лезет под заголовок. margin-top:auto у подзаголовка прижимает его
+       к низу, то есть всегда на кадр, на какой ширине ни смотри. */
+    /* --band считается от ширины экрана, поэтому кадр ВСЕГДА кроется по
+       высоте: доля показа постоянна, и статуя стоит на одном и том же
+       месте по ширине на любом телефоне. --head — на сколько верх головы
+       опущен от верха карточки; её правка: «верхняя часть головы уходит
+       в зону заголовка, как раз до красных букв, входит в этот угол». */
+    .hero-card{display:flex; flex-direction:column;
+               --band:68vw; --head:84px;
+               min-height:calc(var(--band) + var(--head));
+               padding:56px var(--cpad) 16px}
+    .hero-type{order:1; max-width:none}
+    /* статуя занимает правые 40 % полосы (замерено по файлу: первый
+       по-настоящему белый столбец — на 60 % ширины кадра), поэтому
+       текст держится левее 56 % */
+    /* полосу кадра не держим на родной пропорции 21:9 — на телефоне
+       статуя выходила мелкой и блёклой. Полоса выше, кадр подрезан по
+       бокам: голова крупнее, а её левый край уезжает к 70 % ширины,
+       так что колонка текста (≤56 %) всё равно свободна. */
+    .hero-card img{position:absolute; left:0; right:0; bottom:0; top:auto;
+                   width:100%; height:var(--band);
+                   object-fit:cover; object-position:45.4% center;
+                   margin:0; z-index:1;
+                   -webkit-mask-image:linear-gradient(180deg,#0000 0,#0003 14%,#0009 30%,#000 44%,#000 96%,#0000 100%);
+                   mask-image:linear-gradient(180deg,#0000 0,#0003 14%,#0009 30%,#000 44%,#000 96%,#0000 100%)}
+    /* ⛔ margin-top:auto снят: её правка «очень много пустого места между
+       заголовком и текстом с картинкой». Отступ теперь постоянный. */
+    /* её правка: «расстояние между not against и текстом чуть сократить,
+       блок сдвинуть наверх, чтобы внизу было чуть больше места».
+       ⛔ Кадр и кегли не трогаем — она это оговорила отдельно. */
+    .hero-sub{order:2; position:relative; z-index:2; max-width:56%;
+              margin-top:0; padding-top:12px;
+              font-size:12px; line-height:1.65}
+  }
 
-    @media (max-width: 560px) {
-      .founders-list,
-      .founder-photo-grid {
-        grid-template-columns: 1fr;
-      }
+  /* ⚠️ ПЕРВЫЙ ЭКРАН НА ПЛАНШЕТЕ: 621–900 px. Добавлено 12.30.2026.
+     ─────────────────────────────────────────────────────────────────
+     Её разбор снимка на 820 px: «первая страница легла некорректно,
+     эти строки должны быть ниже, лицо выше».
 
-      .founder-photo-slot {
-        aspect-ratio: 5 / 6;
-      }
-    }
+     Что было. Телефонная сборка растягивалась на планшет как есть:
+     полоса кадра 68vw, текст прижат к верху. Замер:
 
-    /* Home: Diagnose / Fix / Grow steps */
-    .home-steps-section {
-      border-top: 1px solid rgba(184, 135, 93, 0.16);
-      border-bottom: 1px solid rgba(184, 135, 93, 0.16);
-    }
+       ширина | высота карточки | пусто под текстом
+         620  |      506        |      220
+         700  |      560        |      269
+         768  |      606        |      321
+         820  |      642        |      346
+         900  |      696        |      384
 
-    .home-steps-header {
-      max-width: 760px;
-      margin-bottom: 34px;
-    }
+     То есть на планшете от трети до половины карточки — пустое место
+     под текстом, а статуя стоит в этой пустоте отдельной картинкой.
 
-    .home-steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(24px, 4vw, 54px);
-    }
+     Что стало. Кадр заполняет карточку ЦЕЛИКОМ, как на компьютере, а
+     текст прижат к НИЗУ. Лицо занимает верх справа, строки стоят внизу
+     слева — ровно то, о чём она сказала.
 
-    .home-step-card {
-      display: flex;
-      flex-direction: column;
-      padding-top: 20px;
-      border-top: 1px solid rgba(184, 135, 93, 0.35);
-    }
+     ⚠️ Почему компьютерную сборку сюда просто перенести нельзя: там
+     текст вверху, а левый край статуи стоит на (ширина − 0.943 × высота)
+     — на 700 px это 34 % ширины, и колонка под текст остаётся 183 px.
+     Здесь работает object-position:45.4%: пока высота карточки равна
+     68vw, а ширина 88vw, статуя стоит на 72 % ширины при ЛЮБОМ размере.
+     Проверено расчётом и замером на всех пяти ширинах. */
+  @media (min-width:621px) and (max-width:900px){
+    /* ⚠️ 12.30, её правка: «в версии для iPad очень много места на главной
+       между заголовком и меню, надо поднять».
+       Карточка была 68vw высотой, текст прижат к низу — над заголовком
+       оставалось 276 px пустоты (замер на 820). Высота снижена до 56vw.
 
-    .home-step-num {
-      display: block;
-      font-size: 30px;
-      line-height: 1;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
+       ⚠️ Вместе с высотой ОБЯЗАТЕЛЬНО пересчитывается object-position,
+       иначе статуя уезжает влево и упирается в заголовок. Формула (k —
+       доля высоты от ширины экрана, ширина карточки 0.88): чтобы левый
+       край статуи стоял на 72 % ширины карточки,
+           p = (1.4142k − 0.6336) / (2.357k − 0.88)
+       При k = 0.68 это 45,4 % (прежнее значение), при k = 0.56 — 36 %,
+       при k = 0.52 — 29,5 % (замерено: статуя ровно на 72 %).
+       Без пересчёта зазор от заголовка до лица был бы 6 px вместо 41.
+       Замер на 820: от строки меню до заголовка было 243 px, стало 116
+       (на компьютере это 108 — то есть планшет теперь как десктоп). */
+    .hero-card{justify-content:flex-end;
+               min-height:52vw;
+               padding:48px var(--cpad) 36px}
+    /* кадр во всю карточку; маски нет — как на компьютере */
+    /* ⚠️ height:100%, а НЕ auto: при auto абсолютный <img> с width:100%
+       берёт СВОЮ пропорцию (2.357), bottom:0 при этом не действует —
+       замер показал кадр высотой 306 px вместо 558, и статуя вставала
+       на 60 % ширины вместо 72 %. */
+    .hero-card img{inset:0; width:100%; height:100%;
+                   object-position:29.5% center;
+                   -webkit-mask-image:none; mask-image:none}
+    .hero-type{order:1; max-width:68%}
+    .hero-sub{order:2; max-width:46%; padding-top:16px; font-size:12.5px}
 
-    .home-step-card h3 {
-      margin: 0 0 12px;
-    }
+    /* ⚠️ Список услуг: на телефоне он идёт от левого края (ширина дорога),
+       а на планшете так он съезжает влево от заголовков — замер: список
+       начинался на 48 px, а названия компетенций на 97. Возвращаем
+       выключку под заголовок и две колонки: ширины на них хватает. */
+    .svc-body{padding-left:48px}
+    .svc-list{columns:2; column-gap:30px; max-width:620px}
 
-    /* Описания у карточек разной длины: без этого строка со сроком и ссылка
-       у короткой карточки висят выше, чем у соседних, и ряд выглядит рваным. */
-    .home-step-meta {
-      font-size: 13px;
-      letter-spacing: .04em;
-      color: var(--muted);
-      margin: auto 0 18px !important;
-    }
-
-    .home-step-card p {
-      margin: 0 0 18px;
-    }
-
-    .home-step-link {
-      display: inline-block;
-      text-decoration: none;
-    }
-
-    @media (max-width: 860px) {
-      .home-steps-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-  </style>
-  <!-- Аналитика и согласие на cookie.
-       Consent Mode v2: до согласия счётчик работает без cookies — так сохраняются
-       и метрики, и требования GDPR. Баннер при согласии поднимает analytics_storage.
-       Раньше вызывался silktideCookieBannerManager.updateCookieBanner, которого
-       в библиотеке нет, — баннер падал с TypeError и согласие не собиралось.
-
-       ⚠️ ПОРЯДОК СТРОК НИЖЕ — НЕ УКРАШЕНИЕ. gtag('consent','default', ...) обязан
-       идти ПЕРВЫМ: до gtag('js'), до gtag('config') и до загрузки самого gtag.js.
-       Google применяет состояние согласия только к тому, что вызвано ПОСЛЕ него.
-       Пока default стоял третьей строкой, замер 12.30.2026 на чистом заходе показал,
-       что cookie _ga ставится без всякого согласия — доказано меткой времени внутри
-       самой cookie. wait_for_update даёт баннеру 500 мс, чтобы прислать ответ того,
-       кто отвечал раньше, прежде чем уйдёт первое событие. -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    window.gtag = gtag;
-    gtag('consent', 'default', {
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      analytics_storage: 'denied',
-      wait_for_update: 500
-    });
-    gtag('js', new Date());
-    gtag('config', 'G-J06XENM876');
-  </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J06XENM876"></script>
-
-  <!-- Microsoft Clarity: записи сессий и карты скролла. Поставлен 12.30.2026,
-       проект Avenquell Studio, id 101brk7i9k9.
-       Грузится СРАЗУ, а не после баннера. Причина замерена: среднее вовлечение
-       на главной 7 секунд, а баннер согласия поднимается только после прокрутки
-       на 100 px или через 15 секунд — те самые секунды, ради которых Clarity и
-       ставился, записаться бы не успели.
-       До сигнала согласия Clarity работает без cookies (уникальный id на каждый
-       просмотр страницы), а в EEA, Великобритании и Швейцарии cookies не ставит
-       вовсе. Выбор человека в баннере передаётся из cookie-banner/consent-init.js
-       вызовом clarity('consentv2', ...). -->
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "101brk7i9k9");
-    // До ответа в баннере Clarity работает без cookies: уникальный id на просмотр
-    // страницы, ничего не сохраняется между визитами. Ответ человека придёт из
-    // cookie-banner/consent-init.js. Имена полей с заглавной S — так в API Clarity.
-    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
-  </script>
-
-  <script src="/cookie-banner/consent-init.js" defer></script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Where should I start?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Most engagements start with a diagnostic. If the question is about visuals and direction, that's the Visual Diagnosis. If ad spend is running but results aren't following, that's the Ad Diagnostic. If there's no data history yet, that's Buyer Research."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you need access to my ad accounts?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Diagnostics work from exports and screenshots you send us. The report states plainly which findings cannot be verified without live access, so you know exactly what we read and what we didn't."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How fast is a diagnostic?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Three business days for the Visual Diagnosis and five for the Ad Diagnostic — counted from the point we have everything we need from you, not from the day you pay."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there a long-term contract?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No annual contract and no prepayment for the year. The Monthly Content runs on a two-month minimum; other monthly services run on three months. Either ends with 30 days notice, by email."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What if the diagnostic doesn't find anything?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "On the Ad Diagnostic we name the cause or refund the fee. The things we can't verify without account access are listed before you pay, and they're excluded from that guarantee — so the promise covers what we can actually establish."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you use AI?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, as a production tool. Direction is decided by people before anything is produced, and every asset is reviewed by a person against the approved direction before it ships."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I see your work?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "What's published are concept studies, labelled as speculative. They show how the method works — direction, production logic, asset systems — rather than claiming campaigns we didn't run."
-      }
-    }
-  ]
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://avenquell.com/"
-        }
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://avenquell.com/#webpage",
-      "url": "https://avenquell.com/",
-      "name": "Home",
-      "dateModified": "2026-11-18",
-      "isPartOf": {
-        "@id": "https://avenquell.com/#website"
-      },
-      "publisher": {
-        "@id": "https://avenquell.com/#organization"
-      },
-      "reviewedBy": {
-        "@type": "Person",
-        "name": "Iryna Prakapenia",
-        "jobTitle": "Founder & Creative Director",
-        "worksFor": {
-          "@id": "https://avenquell.com/#organization"
-        }
-      }
-    }
-  ]
-}
-  </script>
+    /* ⚠️ Портреты: на телефоне они делят ширину пополам, и на планшете
+       это давало по 353 px — вдвое больше, чем на компьютере (240).
+       Здесь ставим потолок и держим пару по центру. */
+    .team--inline{gap:clamp(26px,4vw,56px)}
+    .team--inline figure{width:calc(50% - 8px); max-width:240px}
+  }
+</style>
 </head>
-
 <body>
-  <header class="site-header">
-    <div class="container nav">
-      <a href="/" class="brand">
-        <img class="brand-mark" src="/assets/logo.png" alt="Avenquell Studio logo" />
-        <div class="brand-copy">
-          <span class="brand-title">Avenquell Studio</span>
-        </div>
-      </a>
 
-      <nav class="nav-links-desktop">
-        <a href="/services/">Services</a>
-        <a href="/shop/">Shop</a>
-        <div class="nav-item-dropdown">
-          <a href="/work/" class="nav-dropdown-toggle">Work</a>
-          <div class="nav-dropdown-menu">
-            <a href="/work/">
-              <span class="nav-dropdown-label">Overview</span>
-              <span class="nav-dropdown-title">All Work / Concept Studies</span>
-            </a>
-            <a href="/work/cs01/">
-              <span class="nav-dropdown-label">Case Study 01</span>
-              <span class="nav-dropdown-title">Home Fragrance Launch</span>
-            </a>
-          </div>
-        </div>
-        <a href="/method/">Method</a>
-        <a href="/answers/">Answers</a>
-        <a href="/about/">About</a>
-        <a class="nav-cta" href="/contact/">Start Inquiry</a>
+<!-- ══ 01 · ПЕРВЫЙ ЭКРАН ══ её «ЗДЕСЬ / ТВОРИТСЯ / МАРКЕТИНГ», средняя строка
+     красная, подзаголовок мелким серым внизу слева, фото в край справа.
+     ⚠️ Текст заголовка — формула позиционирования с листа 15 §1 и био
+     от 09.21.2026: «находим, почему маркетинг не работает, и строим то,
+     что это чинит; для брендов, которые продают товары или впечатления».
+     Именно это отвечает на её претензию «непонятно, кто и что делают». ══ -->
+<section id="top" class="hero">
+  <div class="wrap">
+    <!-- ⚠️ ШАПКА, 12.30.2026. Её вторая правка: «я просила чётко, чтобы
+         название сидело на границе НАД изображением, чтобы касалось
+         верхней границы. А меню — чуть выше и относительно названия
+         посередине». Поэтому шапка стоит ВНЕ карточки, её низ лежит
+         ровно на верхнем крае картинки, а меню (мельче) центрируется
+         по марке и оттого оказывается чуть выше края.
+         Начертание марки — то же, что у подписи Avenquell в футере.
+         data-ev="nav" — чтобы в GA4 было видно, чем из шапки пользуются. -->
+    <header class="topbar">
+      <nav class="topnav">
+        <a href="#services" data-ev="nav">Services</a>
+        <a href="#approach" data-ev="nav">Approach</a>
+        <a href="#work"     data-ev="nav">Work</a>
+        <a href="#contact"  data-ev="nav">Contact</a>
       </nav>
+      <a class="topmark" href="#top">Avenquell</a>
+    </header>
+    <div class="hero-card">
+      <!-- ✅ КАДР СГЕНЕРИРОВАН 12.30.2026, Higgsfield nano-banana-pro, Unlimited,
+           21:9, 2048×869, партия 1 — денег не стоил.
+           ⚠️ ВТОРАЯ ГЕНЕРАЦИЯ по её правке 12.30: «я просила ПРОФИЛЬ,
+           а не анфас, и я не просила золотое сечение или менять цвет».
+           Снято: анфас, тёплый кремовый тон и диагональная тень.
+           Сейчас — строгий профиль на чистом белом, свет ровный, без
+           диагонали. Левые две трети листа пустые: по ним идёт заголовок.
+           Губы — наш красный. Исходник assets/hero/statue-profile.jpg.
+           Прежний (анфас) лежит рядом: assets/hero/statue-sheet-wide.jpg -->
+      <img src="/assets/hero/statue-profile.jpg?v=6" alt="" />
+      <!-- ⚠️⚠️ ИСТОРИЯ СЛОТА ⚠️⚠️
+           Было moodboard-hospitality.jpeg — снято: тот же кадр стоит ниже
+           в блоке 04, а дубля на странице быть не должно.
+           Её замысел 12.30.2026: гипсовая статуя в профиль, губы того
+           же красного, что и буквы (#b00000). Страница — это лист, и статуя
+           проступает ИЗНУТРИ листа, оттиском сквозь ткань, словно
+           выплывая оттуда. Минимально, без среды.
+           ⛔ Генерация стоит денег — без её отдельного слова не запускать. -->
+      <!-- ⚠️ ПЕРЕПИСАН 12.30.2026 ПО ЕЁ ПРАВКЕ.
+           Было: «We find why marketing isn't working» — формула био с листа 15.
+           Её два возражения, оба верные:
+           1. «возможно, у них вообще нету маркетинга, либо они считают,
+              что это маркетинг, но это не маркетинг» — старый заголовок
+              предполагал, что маркетинг у них ЕСТЬ и он просто плохой;
+           2. «строим то, что это чинит — что мы строим? Мы этого не делаем».
 
-      <div class="mobile-menu-wrap">
-        <button class="menu-button" id="menuButton" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu" type="button">
-          <span>Menu</span>
-          <span class="menu-icon" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </span>
-        </button>
+           Стало: боль плюс решение. Боль — № 4 из шести на листе 6
+           («Не знаю, что из этих денег сработало, и отчётам не верю»,
+           сегменты Б и В). Дословный голос покупателя, QA-22:
+           «I genuinely cannot tell whether the issue is: creative angles /
+           offer positioning / ASC-broad structure / Meta traffic quality /
+           account quality / landing page mismatch / or just creative fatigue».
 
-        <div class="nav-menu" id="navMenu">
-          <nav class="nav-links-mobile">
-            <a href="/services/">Services</a>
-            <a href="/shop/">Shop</a>
-            <div class="nav-item-dropdown">
-          <a href="/work/" class="nav-dropdown-toggle">Work</a>
-          <div class="nav-dropdown-menu">
-            <a href="/work/">
-              <span class="nav-dropdown-label">Overview</span>
-              <span class="nav-dropdown-title">All Work / Concept Studies</span>
-            </a>
-            <a href="/work/cs01/">
-              <span class="nav-dropdown-label">Case Study 01</span>
-              <span class="nav-dropdown-title">Home Fragrance Launch</span>
-            </a>
-          </div>
-        </div>
-            <a href="/method/">Method</a>
-            <a href="/answers/">Answers</a>
-            <a href="/about/">About</a>
-            <a href="/contact/">Contact</a>
-            <a href="/contact/">Start Inquiry</a>
-          </nav>
-        </div>
-      </div>
+           Заголовок ничего не предполагает: он работает и для того, у кого
+           маркетинга нет вовсе. Подзаголовок несёт ровно её формулу:
+           досконально разбираемся → находим → либо отдаём решение, либо делаем сами.
+           ⛔ Результата не обещает ни одна строка. -->
+      <h1 class="hero-type">
+        <!-- ⚠️ ВТОРАЯ ПЕРЕДЕЛКА 12.30.2026. Было «You spend. Nobody knows
+             what for» — основатель отклонила: предполагает, что они УЖЕ
+             тратят. А это может быть маленький бренд, который только
+             открывается и готовится к запуску.
+             ⚠️ ТРЕТЬЯ ПЕРЕДЕЛКА 12.30.2026. Было «Know where the money
+             should go» — отклонено: «это не решение проблемы, не то, ради
+             чего хочется дальше смотреть весь сайт», а подзаголовок
+             «ходит вокруг чего-то непонятного».
+             Сейчас заголовок несёт её НОВУЮ мысль того же дня: «человек,
+             который хочет убрать с себя часть работы, как бы не думать об
+             этом… надо указать, что мы возьмём на себя эту часть работы».
+             ⛔ «Нам можно доверять» НЕ пишем — её же слово: «Нет, это не
+             будем писать».
+             Подзаголовок больше не ходит вокруг: названы четыре конкретных
+             места, где ломается. ⛔ Результата по-прежнему не обещает. -->
+        <span>Make the brand</span>
+        <span class="r">work for you,</span>
+        <span>not against.</span>
+      </h1>
+      <p class="hero-sub">Avenquell is a marketing studio for brands that sell
+        products or experiences. We go through the business, find what is
+        broken, and put it right. The work starts from the first
+        conversation.</p>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main>
+<!-- ══ 02 · НЕМНОГО О КОМАНДЕ ══ её блок: фото слева, текст справа,
+     красная планка у абзаца с отраслями, мини-форма «Позвоните мне».
+     ⛔ Телефон заменён почтой. ⛔ География не упоминается. ══ -->
+<section id="about" class="band band--b1">
+  <div class="wrap">
+    <p class="eyebrow">Our story</p>
+    <h2 class="h h--right"><b>a little about</b><b class="r">the team</b></h2>
+    <div class="split">
+      <img src="/assets/team/shoot-day.jpg?v=4" alt="" />
+      <div>
+        <!-- ⛔ ИСПРАВЛЕНА НЕПРАВДА 12.30.2026. Было: «For more than a decade
+     WE have worked» — это неправда: десять лет работала Евгения, а не
+     «мы». Поймала основатель. Сейчас стаж привязан к практике, а не к «мы».
 
-    <!-- ═══════════════════════════
-         01 · HERO
-    ════════════════════════════ -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">Diagnosis before spend</span>
+     ⛔ ПЕРЕПИСАН ЦЕЛИКОМ 12.30.2026. Три её претензии, все приняты:
+     1. «Не надо говорить, команда маленькая, и это решение, а не этап.
+        Это оправдание какое-то» — фраза снята.
+     2. «очень плохо написано, что маркетинговая практика в ней идёт
+        с 2012 года, как будто бы всё остальное вообще без практики…
+        Эта практика работала — это очень плохо написано. Это всё
+        написано как оправдание» — дата снята с первого абзаца и
+        поставлена фактом об охвате работ, без защиты.
+     3. «Человек, с которым вы говорите, тот же, кто делает работу.
+        Это не так. Чаще всего они будут говорить со мной. Но работу
+        делает вся команда. У нас нету джуниоров. В принципе. У нас
+        каждый специалист в своей области. С опытом работы» — абзац
+        переписан ровно по этим словам.
+     ⚠️ Четвёртый абзац — её мысль 12.30: «убрать с себя часть работы,
+     как бы не думать об этом».
 
-          <h1>Know what is broken before you pay to produce more.</h1>
-
-          <div class="finder-entry finder-entry-hero" id="start">
-            <span class="finder-part">Start here &middot; seven questions, about ninety seconds, no email</span>
-            <h2 class="finder-question">What is actually in front of you right now?</h2>
-
-            <div class="finder-options">
-              <a class="finder-option" href="/start/?start=visual">Our material does not work, or no longer looks like us</a>
-              <a class="finder-option" href="/start/?start=ads">Ads are running. Results are not following</a>
-              <a class="finder-option" href="/start/?start=buyer">We are not sure who the buyer really is</a>
-              <a class="finder-option" href="/start/?start=launch">Something is launching, and it is close</a>
-              <a class="finder-option" href="/start/?start=volume">We publish constantly and it is eating the team</a>
-            </div>
-
-            <p class="finder-entry-foot">
-              Would you rather see all seven questions first? <a href="/start/">Open the whole path</a>.
-              Every price is on the <a href="/services/">price list</a>.
-            </p>
-          </div>
-
-          <p class="lead hero-lead-under">
-            Most brands answer a quiet quarter by changing the agency, making more material, or
-            cutting the price &mdash; and the numbers rarely move, because nobody named the cause
-            first. We name it in writing, for a fixed fee, in three to five business days.
-          </p>
-
-          <div class="trust-strip">
-            <div class="trust-item">
-              <strong>From $1,500 &middot; 3 business days</strong>
-              <span>What the first diagnostic costs, and how long it takes.</span>
-            </div>
-            <div class="trust-item">
-              <strong>Named cause, or refunded</strong>
-              <span>The guarantee on the Ad Diagnostic, when the required upload is complete.</span>
-            </div>
-            <div class="trust-item">
-              <strong>Every price published</strong>
-              <span>Each service shows its price, or the price it starts from. No quote needed to see it.</span>
-            </div>
-          </div>
+     ⚠️ Снимает ГЛАВНОЕ возражение корпуса — боль № 3
+     на листе 6, «Плачу и не вижу, чтобы кто-то реально смотрел в аккаунт».
+     Дословно из корпуса: «The biggest red flag for me is when the person
+     you bought into disappears after onboarding and everything gets handed
+     to juniors without you knowing» и «senior partner does the pitch… then
+     your account gets handed to someone with 18 months of experience».
+     Идеал в его же словах: «One person driving the actions on their end
+     and knows our business and brand to the extreme».
+     ⛔ Состав команды не раздувается: чисел нет, ролей больше, чем
+     есть, не названо. ⛔ География не упоминается. -->
+        <p class="p">Avenquell is a studio of specialists &mdash; marketing and
+          sales, creative direction, production, measurement. Each is a senior
+          practitioner in their own field, with many years of work behind
+          them.</p>
+        <div class="barred">
+          <p>Since 2012 that work has gone through retail chains, restaurants
+            and hospitality, manufacturing, dealer networks, and brands that did
+            not exist yet on the day it started.</p>
         </div>
-
-        <div class="hero-visual-shell">
-          <div class="hero-visual">
-            <img src="/assets/avenquell-hero.png" alt="Campaign-ready visual direction by Avenquell Studio" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="how-we-work" class="section home-steps-section">
-      <div class="container">
-        <div class="home-steps-header">
-          <h2>Three things you can buy, in the order they work</h2>
-        </div>
-
-        <div class="home-steps-grid">
-          <article class="home-step-card">
-            <span class="home-step-num">01</span>
-            <h3>Know what is wrong</h3>
-            <p>A paid answer in writing about your material, your ad spend, or your own customer data &mdash; before you produce anything else.</p>
-            <p class="home-step-meta">One-time &middot; 3&ndash;5 business days</p>
-            <a class="home-step-link" href="/services/#know">See the diagnostics &rarr;</a>
-          </article>
-
-          <article class="home-step-card">
-            <span class="home-step-num">02</span>
-            <h3>Decide what to say</h3>
-            <p>Who the buyer is, what you say to them, and what you stop saying &mdash; written down, so it survives a change of contractor.</p>
-            <p class="home-step-meta">One-time &middot; 2&ndash;4 weeks</p>
-            <a class="home-step-link" href="/services/#decide">See the decisions &rarr;</a>
-          </article>
-
-          <article class="home-step-card">
-            <span class="home-step-num">03</span>
-            <h3>Have it made</h3>
-            <p>The work itself, scoped after the diagnosis, with the price locked before production starts.</p>
-            <p class="home-step-meta">One project, or month to month</p>
-            <a class="home-step-link" href="/services/#make">See production &rarr;</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    
-
-
-        <!-- ═══════════════════════════
-         03 · BUY TODAY
-         Витрина стоит на месте снятого блока «What We Do»: ритм страницы
-         сохранён, но полоса теперь продаёт, а не представляет студию.
-    ════════════════════════════ -->
-    <section id="buy-today" class="section">
-      <div class="container split">
-        <div>
-          <span class="eyebrow">Buy Today</span>
-          <h2>Two of these need no conversation at all.</h2>
-        </div>
-        <div class="panel">
-          <p>Ideas for running a sale, worked through with examples from brands that have already done it &mdash; a PDF that opens the moment you pay, $29 an edition or $49 for both.</p>
-          <p>And One Photo, One Day: send one photograph of your product, get three finished frames back inside one business day, from $240. What you paid for an edition comes off that in full.</p>
-          <p><a class="btn btn-primary" href="/shop/">See what is on the shelf &rarr;</a></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════
-         04 · FAQ
-    ════════════════════════════ -->
-    <section id="faq" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Questions</span>
-          <h2>What people ask before they start.</h2>
-        </div>
-
-        <div class="faq-list">
-          <article class="faq-item">
-            <h3>Where should I start?</h3>
-            <p>Most engagements start with a diagnostic. If the question is about visuals and direction, that&#x27;s the Visual Diagnosis. If ad spend is running but results aren&#x27;t following, that&#x27;s the Ad Diagnostic. If there&#x27;s no data history yet, that&#x27;s Buyer Research.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Do you need access to my ad accounts?</h3>
-            <p>No. Diagnostics work from exports and screenshots you send us. The report states plainly which findings cannot be verified without live access, so you know exactly what we read and what we didn&#x27;t.</p>
-          </article>
-          <article class="faq-item">
-            <h3>How fast is a diagnostic?</h3>
-            <p>Three business days for the Visual Diagnosis and five for the Ad Diagnostic — counted from the point we have everything we need from you, not from the day you pay.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Is there a long-term contract?</h3>
-            <p>No annual contract and no prepayment for the year. The Monthly Content runs on a two-month minimum; other monthly services run on three months. Either ends with 30 days notice, by email.</p>
-          </article>
-          <article class="faq-item">
-            <h3>What if the diagnostic doesn&#x27;t find anything?</h3>
-            <p>On the Ad Diagnostic we name the cause or refund the fee. The things we can&#x27;t verify without account access are listed before you pay, and they&#x27;re excluded from that guarantee — so the promise covers what we can actually establish.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Do you use AI?</h3>
-            <p>Yes, as a production tool. Direction is decided by people before anything is produced, and every asset is reviewed by a person against the approved direction before it ships.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Can I see your work?</h3>
-            <p>What&#x27;s published are concept studies, labelled as speculative. They show how the method works — direction, production logic, asset systems — rather than claiming campaigns we didn&#x27;t run.</p>
-          </article>
-        </div>
-        <p class="faq-more"><a href="/answers/">More questions answered, including the ones that argue against hiring us &rarr;</a></p>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════
-         04 · FINAL CTA
-    ════════════════════════════ -->
-    <section id="contact-preview" class="section contact-preview-section home-closing">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Start the Conversation</span>
-          <h2>Have a launch, campaign, or visual direction in mind?</h2>
-          <p class="lead">
-            Tell us what you are building. We will help you identify the clearest creative starting point.
-          </p>
-        </div>
-
-        <div class="section-actions">
-          <a class="btn btn-primary" href="/contact/">Start an Inquiry</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div class="footer-brand-block">
-        <h2 class="footer-logo-text">AVENQUELL</h2>
-        <p class="footer-positioning">
-          Avenquell Studio names what is broken in a brand&#x27;s visuals, ads and measurement before anyone spends more on production. We work with premium consumer brands &mdash; fashion, beauty, hospitality, wellness, technology and real estate.
-        </p>
-      </div>
-
-      <div class="footer-column footer-site-column">
-        <span class="footer-heading">Site</span>
-        <a href="/start/">Find your starting point</a>
-        <a href="/services/">Services &amp; Pricing</a>
-        <a href="/shop/">Shop</a>
-        <a href="/work/">Work</a>
-        <a href="/method/">Method &amp; Standard</a>
-        <a href="/answers/">Answers</a>
-        <a href="/about/">About</a>
-        <a href="/#faq">FAQ</a>
-        <a href="/contact/">Contact</a>
-      </div>
-
-      <div class="footer-column">
-        <span class="footer-heading">Connect</span>
-        <a href="https://www.instagram.com/avenquell.studio/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-        <a href="https://www.linkedin.com/company/avenquell-studio/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="/contact/">Contact form</a>
+        <!-- ⛔ АБЗАЦ СНЯТ 12.30.2026. Было: «You will usually be talking to
+     Iryna… The work itself is done by the team, each piece by the person
+     whose field it is». Её отбой: «это слишком узко… это не то место, где
+     надо по пунктам называть имена и всё остальное. Это я тебе просто
+     сказала эту информацию по поводу того, кто с кем говорит.»
+     Сведения о том, кто говорит и кто делает, были фоном для меня, а не
+     текстом на сайт. Компетенцию держит первый абзац, уровень людей —
+     словами «each has years behind them», без перечисления и без имён. -->
+        <!-- ⛔ ВЫДУМАННЫЙ ТОВАР СНЯТ 12.30.2026. Было «what reaches you is
+     finished work, with the reasoning behind it written down». Её отбой:
+     «Нету никакого записанного объяснения. Мы даём результат. Ну, или не
+     результат, а ответ, где что сломано в бизнесе и что надо чинить.»
+     Я назвала покупателю вещь, которой у нас НЕТ. Теперь здесь только то,
+     что мы правда делаем. -->
+        <p class="p">And it is no longer yours to carry. We take on the
+          responsibility of working out what is wrong, and we hand you finished
+          solutions &mdash; so that the business you love is also a business
+          that pays.</p>
+        <!-- ⛔ МИНИ-ФОРМА УБРАНА 12.30.2026 (ниже свой комментарий). -->
+        <!-- ⛔ МИНИ-ФОРМА УБРАНА 12.30.2026. У неё в этом блоке стояло
+     «Позвоните мне» с телефоном. Решение основателя: рано. Человек только
+     узнал, кто мы, и ещё не видел ни компетенций, ни кейсов, ни ответов на
+     возражения. Контакт просим после них, в блоках 07 и 12. -->
       </div>
     </div>
 
-    <div class="container footer-bottom">
-      <p>© 2026 Avenquell Studio. All rights reserved.</p>
-      <div class="footer-legal">
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms of Use</a>
+    <!-- ⚠️ ПОРТРЕТЫ ПОДНЯТЫ СЮДА 12.30.2026, её решение.
+         Её требование к кадру съёмочного дня: «надо, чтобы там было
+         понимание, где мы с Женей». Генерировать лица нельзя даром:
+         её лицо по её же правилу делается ТОЛЬКО через Soul 2, а Soul 2.0
+         в анлим Higgsfield не входит; по Евгении soul_id нет вовсе.
+         Она выбрала: кадр остаётся сценой, а узнаваемость дают настоящие
+         фото, поднятые из блока 06 прямо сюда. Блок 06 поэтому снят.
+         ⚠️ Подписи переписаны: её претензия к прежним была
+         «Давайте знакомиться — мне тоже не совсем понятно, что там
+         написано». Было перечисление ролей, стало одно внятное
+         предложение на человека.
+         ⛔ География Евгении не упоминается. ⛔ Остальных по её слову
+         12.29 не показываем ни фото, ни именем. -->
+    <div class="team team--inline">
+      <figure>
+        <img src="/assets/team/iryna_portrait.jpg?v=3" alt="Iryna Prakapenia" />
+        <p class="nm">Iryna Prakapenia</p>
+        <p class="ro">Direction, visual production, quality</p>
+      </figure>
+      <figure>
+        <img src="/assets/team/evgeniia_portrait.jpg?v=3" alt="Evgeniia Strokina" />
+        <p class="nm">Evgeniia Strokina</p>
+        <p class="ro">Marketing, sales, strategy</p>
+      </figure>
+    </div>
+
+    <!-- ⚠️ ВОЗВРАЩЕНО 12.30.2026 ПО ЕЁ СЛОВУ: «надо вернуть то, что мы
+         обсуждали по поводу остальных работников, которых мы привлекаем,
+         именно в той формулировке, в которой я согласовала».
+         Текст взят ДОСЛОВНО из v2/index.html, блок 07 «Also on the team» —
+         ничего не переписано и не сокращено.
+         ⛔ Её слово 12.29.2026: «их фотки отдельно и имена мы пока не будем
+         предоставлять». Портретов и имён здесь нет и без её отдельного
+         слова именно про этих людей не появится. -->
+    <div class="crew">
+      <h3>Also on the team</h3>
+      <p>Photographers &middot; Models &middot; Web developers &middot; Automation and AI engineers &middot; Retouch and post</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 03 · КОМПЕТЕНЦИИ ══ её четыре строки с надстрочной нумерацией и
+     бледной плашкой справа. ⚠️ Четыре наши строки покрывают обе половины
+     команды: до маркетинга (диагностика, исследование) и после него
+     (процессы, внедрение) — так в marketer_evgeniia_2026-12-29.md. ══ -->
+<section id="services" class="band band--b2">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--right">Competencies</p>
+    <h2 class="h"><b>Our</b><b class="r">competencies</b></h2>
+    <p class="p p--mut" style="max-width:48ch;margin-bottom:46px">The experience
+      behind us lets us work across a number of directions, and it is not
+      limited to these:</p>
+    <!-- ⚠️ ПЕРЕСОБРАНО 12.30.2026 ПО ЕЁ ПРАВКЕ: «очень скудно написано,
+         слишком общее описание… надо сделать разворачиваемое меню и там
+         более детально описать тип работ».
+         Её четыре строки не тронуты — они стали заголовками. Под каждой
+         теперь состав работ.
+         ⚠️ ПЕРЕДЕЛАНО ВТОРОЙ РАЗ В ТОТ ЖЕ ВЕЧЕР. Первая версия была
+         составом ПАКЕТОВ (Visual Diagnosis, Ad Diagnostic, Full System)
+         с абзацем под каждым. Отклонено дословно: «ты сейчас просто
+         добавил название пакетов, которые у нас есть, и что-то в них
+         расписал непонятным языком, а я просила написать список
+         конкретных услуг… мы НЕ называем этот пакет услуг, мы называем
+         конкретные услуги, точки касаний». И: «возьми то, что на сайте
+         донора есть, чтобы было понятно, что услуг на самом деле очень
+         много внутри как бы одной услуги».
+         Теперь это список услуг-точек касания. Имён пакетов нет ни
+         одного. Абзацев-описаний нет.
+
+         ИСТОЧНИКИ строк, ни одна не выдумана:
+         • лендинг Евгении project8473373.tilda.ws, снят текстом
+           12.30.2026 — блоки «Наши компетенции», «Наш подход»,
+           «И ещё немного», «Компании, в которых мы оставили свой след»;
+         • `config/pricing.json` — поля deliverables и _execution;
+         • `clients/avenquell/data/marketer_evgeniia_2026-12-29.md`.
+
+         ⚠️ ЖДУТ ПОДТВЕРЖДЕНИЯ (ни одной строки в config/pricing.json):
+         Naming and identity · Platform set-up · Account design and
+         templates · Catalogues and sales materials · и все семнадцать
+         строк пункта 04. Это услуги с лендинга Евгении. До первой
+         продажи подтвердить у неё слово в слово.
+         ⚠️ КОНФЛИКТ С КАНОНОМ, вынесен основателю: у Евгении в услугах
+         стоит «модерирование» соцсетей, а в `config/pricing.json` у
+         Content Plan записано «публикация и ведение площадок не входят».
+         Пока ведения в списке НЕТ — только создание и оформление.
+         ⛔ Сумм нет ни в одной строке. ⛔ География не упоминается.
+         ⛔ Имя пункта 01 сменено: было «Diagnosis before spend» —
+         отклонено («это как вообще понимать? мы не делаем никакую
+         диагностику бесплатно»). Стало «Audits and analysis»,
+         и в строке под ним прямо стоит «for a fixed fee». -->
+    <div class="numlist">
+      <div class="plate" aria-hidden="true"></div>
+
+      <details class="svc">
+        <summary><span class="n">01</span><span class="t">Audits and analysis</span>
+          <p class="d">What is actually wrong &mdash; found, written down and handed over, for a fixed fee and a fixed deadline.</p></summary>
+        <div class="svc-body">
+          <ul class="svc-list">
+            <li>Visual audit: site, social, ad creative</li>
+            <li>Ad account audit</li>
+            <li>Measurement audit &mdash; what your numbers can and cannot see</li>
+            <li>Customer base analysis and segmentation</li>
+            <li>Customer journey audit: site, forms, phone, reviews</li>
+            <li>Competitor review</li>
+            <li>Monthly reporting on your numbers</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="svc">
+        <summary><span class="n">02</span><span class="t">Research, positioning and planning</span>
+          <p class="d">Who the buyer actually is, in their own words; what to say and what not to say; the plan that follows from it.</p></summary>
+        <div class="svc-body">
+          <ul class="svc-list">
+            <li>Buyer research and audience segments</li>
+            <li>Language bank: their words, and the words to avoid</li>
+            <li>Competitor positioning map</li>
+            <li>Brand positioning and offer</li>
+            <li>Naming and identity</li>
+            <li>Marketing strategy and tactical plan</li>
+            <li>Content plan</li>
+            <li>Campaign and launch planning</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="svc">
+        <summary><span class="n">03</span><span class="t">Content and production</span>
+          <p class="d">Scripts, images and short video, carousels and ad variations &mdash; made, not briefed out.</p></summary>
+        <div class="svc-body">
+          <ul class="svc-list">
+            <li>Scripts for short video</li>
+            <li>Product and brand images</li>
+            <li>Short video</li>
+            <li>Carousels</li>
+            <li>Ad variations</li>
+            <li>Platform set-up: site, channels, social accounts</li>
+            <li>Account design and templates</li>
+            <li>Catalogues and sales materials</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="svc">
+        <summary><span class="n">04</span><span class="t">Processes, teams and systems</span>
+          <p class="d">Sales and service processes, the documents a team runs on, dealer networks, CRM and loyalty &mdash; the part that starts after the marketing.</p></summary>
+        <div class="svc-body">
+          <ul class="svc-list">
+            <li>Sales department processes</li>
+            <li>Sales scripts for managers</li>
+            <li>Complaint handling</li>
+            <li>Customer support processes</li>
+            <li>Loyalty programmes</li>
+            <li>Regulations, checklists and job descriptions</li>
+            <li>Contracts with creators and partners</li>
+            <li>Franchise packaging</li>
+            <li>Dealer networks and representative offices</li>
+            <li>CRM rollout</li>
+            <li>Telephony</li>
+            <li>Reporting and accounting systems</li>
+            <li>Owner consulting</li>
+            <li>Team training sessions</li>
+            <li>Hiring a specialist for your team</li>
+            <li>Events, openings and launches</li>
+            <li>Websites</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ 04 · НАШ ПОДХОД ══ её два формата: проектный и абонентский. ══ -->
+<section id="approach" class="band band--b3">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--right">How the work is shaped</p>
+    <h2 class="h"><b>Our</b><b class="r">approach</b></h2>
+    <div class="duo">
+      <div>
+        <span class="n">01</span>
+        <h3>One project</h3>
+        <p>Work bounded by scope, deadline and goal &mdash; usually something
+          done once. A diagnosis. A positioning. A launch. A set of documents
+          a team can run on. A site.</p>
+        <img src="/assets/moodboard-hospitality.jpeg" alt="" />
+      </div>
+      <div>
+        <span class="n">02</span>
+        <h3>Month to month</h3>
+        <p>Work that has to happen every week or every month: the content plan
+          and the scripts, the production itself, reading the numbers and
+          writing what they mean.</p>
+        <img src="/assets/moodboard-skincare.jpeg" alt="" />
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <script>
-    const menuButton = document.getElementById('menuButton');
-    const navMenu = document.getElementById('navMenu');
-    const mobileLinks = navMenu.querySelectorAll('a');
+<!-- ══ 05 · ВОПРОСЫ ══ её «Возможно у вас ВОЗНИКЛИ ВОПРОСЫ?» — три возражения
+     на доверие. ⚠️ Первый вопрос — её же: «что будет после заявки».
+     У нас ответа на него не было ни на одной странице; ответ ниже написан
+     по канону (сроки диагностик), срок ОТВЕТА не выдуман. ══ -->
+<section id="questions" class="band band--b2">
+  <div class="wrap">
+    <!-- ⚠️ НАЗВАНИЕ ВЗЯТО У КОНКУРЕНТА по её слову 12.30.2026.
+         Darkroom: «Frequent questions we receive» (снято с darkroomagency.com).
+         Было «Perhaps you have questions» — прямой перевод её русского. -->
+    <p class="eyebrow eyebrow--right">Questions</p>
+    <h2 class="h"><b>Frequent questions</b><b class="r">we receive</b></h2>
 
-    function closeMenu() {
-      navMenu.classList.remove('open');
-      menuButton.classList.remove('active');
-      menuButton.setAttribute('aria-expanded', 'false');
+    <!-- ⛔ ПЕРЕПИСАН 12.30.2026, две причины от основателя:
+         1. «её читает человек, а не робот-формы» — мы как будто
+            оправдываемся, за что непонятно;
+         2. «мы возвращаемся с точкой входа и ценой» — ЭТО НЕ ТАК:
+            по заявке мы ещё не знаем, чего человек хочет.
+         Здесь теперь её настоящий порядок, пять шагов, её словами:
+         короткий бриф → поверхностное исследование бренда → встреча, где
+         сводим увиденное и его задачу → план работ и смета → работа.
+         ⛔ Срок ответа не выдуман: в каноне его нет. -->
+    <details class="q"><summary>What happens after I get in touch?</summary>
+      <div class="a">
+        <p>You get a short brief to fill in &mdash; enough for us to see what
+          you are actually trying to solve, in your words rather than ours.</p>
+        <p>Then we spend our own time on your brand before we speak: the site,
+          what is running, what the market around you looks like.</p>
+        <p>Then we take a call. We say what we found; you say what you want
+          solved. Out of those two things comes a plan of work and an estimate
+          &mdash; aimed first at the real cause, at where it is actually
+          breaking, rather than at the symptom you came in with. You accept it,
+          and we start.</p></div></details>
+
+    <details class="q"><summary>I value my methods and my business secrets. How can I trust you with them?</summary>
+      <div class="a"><p>An NDA is signed before anything is shared, and it is
+        normal practice for us rather than a concession. What you send stays
+        with the people doing the work.</p></div></details>
+
+    <details class="q"><summary>I am wary of outside specialists, but I need the help. What then?</summary>
+      <div class="a"><p>Start with something small and finite: one paid written
+        diagnosis, fixed fee, fixed deadline. You see how we think, what we
+        notice and how we write, before anyone is committed to anything
+        larger.</p></div></details>
+
+    <!-- ⚠️ ПЕРЕПИСАН 12.30.2026 по её словам: «можно из выгрузок,
+         но это не гарантирует полной исчерпывающей информации и
+         достоверности выводов», и ответственность за этот выбор на клиенте.
+         ⚠️ Самый важный ответ на странице: он одновременно снимает
+         возражение «не отдам доступы» и закрывает наш риск. -->
+    <details class="q"><summary>Do you need access to my ad accounts?</summary>
+      <div class="a">
+        <p>No, and we do not require it. The numbers can come from your own
+          exports &mdash; CSV or XLSX, sixty to ninety days &mdash; plus
+          screenshots of the settings screens that cannot be exported at all.</p>
+        <p>Know what that costs, though. Working this way we see only what you
+          send us, and that can be a fraction of what the account actually
+          holds. The report is then only as complete as the material behind it,
+          and we cannot vouch for what we were never shown. With live access we
+          can. Either way, what we could not check is listed in the report and
+          named before you pay.</p></div></details>
+  </div>
+</section>
+
+<!-- ⛔ БЛОК 06 «MEET THE TEAM» СНЯТ ЦЕЛИКОМ 12.30.2026.
+     Оба портрета переехали наверх, в блок 02 «a little about the team»:
+     её решение в ответ на требование «понимание, где мы с Женей».
+     Держать их двумя блоками значило бы знакомить дважды. -->
+
+<!-- ⛔ БЛОК 07 «ОСТАВЬТЕ ЗАЯВКУ СЕЙЧАС» СНЯТ ЦЕЛИКОМ 12.30.2026.
+     Её правило: контакт просим после того, как человек прочитал
+     и поборол возражения. Здесь он стоял ДО кейсов, правил и
+     «почему нас выбирают». У Евгении форма там же, но это её сайт.
+     На странице теперь ОДНА форма — в самом низу, блок 12. -->
+
+<!-- ══ 08 · НА МЕСТЕ СТЕНЫ ЛОГОТИПОВ ══ её «КОМПАНИИ, В КОТОРЫХ МЫ ОСТАВИЛИ
+     СВОЙ СЛЕД» — 22 логотипа. ⛔ Логотипы поставить нельзя: чужой логотип
+     это заявление о сотрудничестве. На их месте шесть кейсов нишами.
+     ⛔ Цифр результата нет: ни в одном кейсе нет графика, скриншота или
+     отзыва, а на американском сайте число отвечает по FTC. ══ -->
+<section id="work" class="band band--b4">
+  <div class="wrap">
+    <div class="split" style="align-items:start;margin-bottom:46px">
+      <h2 class="h" style="margin:0"><b>Six situations,</b><b class="r">and what was wrong</b></h2>
+      <div>
+        <p class="eyebrow">Our trace</p>
+        <p class="p p--mut">These are jobs the marketing practice on the team has
+          already done. The names of the companies are not ours to publish, so
+          what is named here is the industry, the cause we found, and the move
+          that followed.</p>
+      </div>
+    </div>
+    <div class="cases">
+      <!-- ⚠️⚠️ РЕЗУЛЬТАТ ЕСТЬ ТОЛЬКО У ТРЁХ ИЗ ШЕСТИ ⚠️⚠️
+       У кейсов 1, 3 и 6 чисел нет В ИСТОЧНИКЕ вовсе, поэтому строки
+       «Where it landed» у них НЕТ. ⛔ Цифру досочинять нельзя.
+       ⚠️ 12.30.2026, её решение: там, где числа нет, ставим четвёртой
+       строкой ПУТЬ РЕШЕНИЯ ВОПРОСА — «How it was solved».
+       ⛔ Её прямой запрет: нигде не писать, что итоговой цифры у нас для
+       вас нет. Строка просто рассказывает, чем вопрос закрылся.
+       У трёх остальных числа есть, но это слова автора — ни графика,
+       ни скриншота, ни отзыва. Рубли не переведены в доллары и не
+       названы: сказано кратностью, что точно и не требует курса.
+       ⚠️ До публикации Евгения подтверждает каждое число письменно.
+       ⚠️ КЕЙС 3 (имидж работодателя) — в источнике одна статья без
+       подробностей. Основатель сказала: «расплывчато и непонятно» — и это
+       не дефект текста, а пустой источник. Либо Евгения даёт детали,
+       либо строку убираем. Пока оставлена самая узкая честная версия. -->
+      <details class="case">
+        <summary><b>A chain of optical stores</b></summary>
+        <div class="case-body">
+          <span class="lb">The ask</span><span>The owner wanted the marketing fixed. He had already replaced the marketer more than once and was about to do it again.</span>
+          <span class="lb">What we found</span><span>The problem sat above marketing. Nobody owned retail operations, so standards, staffing and stock drifted from one store to the next. No campaign holds that together &mdash; it only brings more people into it.</span>
+          <span class="lb">What was done</span><span>We wrote the role to hire instead of the campaign to run. Then store standards, a loyalty programme, and a review system: replies inside a day, codes on the counter, complaints routed straight to the director and praise routed to the public page.</span>
+          <span class="lb">How it was solved</span><span>The question moved off marketing. Once retail operations had one owner and the standards were written down, every store sold the same way &mdash; and there was finally something steady for advertising to carry.</span>
+        </div>
+      </details>
+      <details class="case">
+        <summary><b>A premium restaurant inside a shopping centre</b></summary>
+        <div class="case-body">
+          <span class="lb">The ask</span><span>More guests, and a higher bill per guest.</span>
+          <span class="lb">What we found</span><span>Before any money went to advertising we walked the path a guest actually takes. There was no way to book on the site, the phone number could not be tapped on a phone, and nothing had been measured for two years.</span>
+          <span class="lb">What was done</span><span>The path was repaired first: booking, a working number, measurement in place. Only then the menu and the price tier were rebuilt, and the review system put in behind them.</span>
+          <span class="lb">Where it landed</span><span>The average lunch bill roughly doubled. The ticket for an event at the venue more than doubled.</span>
+        </div>
+      </details>
+      <details class="case">
+        <summary><b>An employer brand in manufacturing</b></summary>
+        <div class="case-body">
+          <span class="lb">The ask</span><span>The company could not fill its roles and was treating that as a recruiting problem.</span>
+          <span class="lb">What we found</span><span>It was a positioning problem. Nothing stated who the work was for, what it asked, or what it gave back &mdash; so the vacancy competed on pay alone.</span>
+          <span class="lb">What was done</span><span>Hiring was handled as a marketing job: the employer offer written down plainly, and published where candidates actually read rather than where job ads go.</span>
+          <span class="lb">How it was solved</span><span>The vacancy stopped competing on pay alone. It said who the work suits, what a shift actually asks of a person and what the plant gives back &mdash; so the people who answered were answering that, not the number.</span>
+        </div>
+      </details>
+      <details class="case">
+        <summary><b>A new motorhome model</b></summary>
+        <div class="case-body">
+          <span class="lb">The ask</span><span>Launch a model that did not exist yet, without betting the factory on it.</span>
+          <span class="lb">What we found</span><span>Nothing in the market told the manufacturer whether this model would sell. The only honest way to find out was to ask people to pay before it was built.</span>
+          <span class="lb">What was done</span><span>A render stood in for the finished unit. The price ladder was published, and the first deposit was set small enough that paying it was a real signal rather than a survey answer.</span>
+          <span class="lb">Where it landed</span><span>Twenty paid reservations in sixteen days, on a small test budget, before a single unit existed.</span>
+        </div>
+      </details>
+      <details class="case">
+        <summary><b>A dealer network</b></summary>
+        <div class="case-body">
+          <span class="lb">The ask</span><span>Get dealers to sign, and give them a reason to stay.</span>
+          <span class="lb">What we found</span><span>The offer was flat. Every dealer had the same terms whatever they sold, so there was nothing to move towards and no cost to doing nothing.</span>
+          <span class="lb">What was done</span><span>The network was rebuilt as tiers. Each tier carries its own terms, its own margin and its own obligations, so a dealer can see exactly what the next level is worth and what it demands.</span>
+          <span class="lb">Where it landed</span><span>Eight in ten of the partners in the programme signed contracts.</span>
+        </div>
+      </details>
+      <details class="case">
+        <summary><b>A camper brand entering a held market</b></summary>
+        <div class="case-body">
+          <span class="lb">The ask</span><span>Launch a new brand into a market held by serial factories on one side and used imports on the other.</span>
+          <span class="lb">What we found</span><span>Neither side could sell a unit built around how one owner actually uses it. Serial production will not, and a used import cannot.</span>
+          <span class="lb">What was done</span><span>The brand was built on exactly that: specification around a single owner&#x27;s use, with the price and the wait stated honestly against the cheaper alternatives.</span>
+          <span class="lb">How it was solved</span><span>The brand took the one position neither side could take. A serial factory will not build around a single owner, and a used import cannot be built around anyone &mdash; so the buyer who wants that has exactly one place to go.</span>
+        </div>
+      </details>
+</div>
+  </div>
+</section>
+
+<!-- ══ 09 · ПОЧЕМУ НАС ВЫБИРАЮТ ══ её три карточки: Подход · Правила · Выгода ══ -->
+<section id="why" class="band band--b1">
+  <div class="wrap">
+    <h2 class="h h--right"><b>Why brands</b><b class="r">choose us</b></h2>
+    <div class="cards3">
+      <div class="card">
+        <h3>Approach</h3>
+        <p>We work in your interest, not in the interest of a bigger invoice. The
+          instruments are the classic, proven ones; what is modern is how fast we
+          can produce once the decision is made.</p>
+      </div>
+      <div class="card">
+        <h3>People decide,<br />tools execute</h3>
+        <p>The strategy, the cause we name and the creative idea are decided by a
+          person. AI is how the work gets made, never what decides it, and a
+          person checks every frame before it leaves us.</p>
+      </div>
+      <div class="card">
+        <h3>One team<br />instead of five</h3>
+        <p>Diagnosis, research, content, production and the processes behind the
+          sale sit with the same people, so nothing is lost in the handover
+          between four contractors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 10 · НАШИ ПРАВИЛА ══ её два пронумерованных блока условий.
+     ⛔ Российские реалии (самозанятость, ИП, рубли) не переносятся. ══ -->
+<section id="rules" class="band band--b4">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--right">Rules</p>
+    <h2 class="h"><b>Our</b><b class="r">rules</b></h2>
+    <p class="p p--mut" style="max-width:56ch;margin-bottom:42px">These will tell
+      you how the work is shaped and what it is like to deal with us.</p>
+    <div class="rules">
+      <!-- ⚠️ ПЕРЕПИСАНО 12.30.2026. Основатель: «как-то всё каша,
+     размазанная по тарелке». Было восемь длинных сложноподчинённых
+     строк. Стало: жирный тезис плюс одно предложение пояснения.
+     Первое правило — как покупают, второе — что скажем до оплаты. -->
+      <details class="rule">
+        <summary><i>1.</i> How the work is bought</summary>
+        <ul>
+          <li><b>One project, or month to month.</b> There is no third thing.</li>
+          <li><b>A fixed fee, agreed before anything is made.</b> Not an hourly rate that grows.</li>
+          <li><b>The clock starts when we have what we need from you.</b> Not on the day you pay.</li>
+          <li><b>Anything outside the agreed scope is quoted separately.</b> Nothing is added quietly.</li>
+        </ul>
+      </details>
+      <details class="rule">
+        <summary><i>2.</i> What we say before you pay</summary>
+        <ul>
+          <li><b>What we cannot check.</b> The limits of working without access to your accounts, named up front rather than found in the report.</li>
+          <li><b>When the job is not for us.</b> We say so, and say who it is for.</li>
+          <li><b>What you are getting, in writing.</b> The plan and the estimate come before the invoice.</li>
+          <li><b>The NDA.</b> Signed before anything of yours is shared.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+<script>/* раскрыть на компьютере СРАЗУ, пока страница ещё строится:
+   иначе блок на миг мелькнёт свёрнутым. ⛔ На телефоне не трогаем. */
+(function(){ if (!window.matchMedia("(max-width:900px)").matches)
+  document.querySelectorAll("details.rule").forEach(function(d){ d.open = true; }); })();
+</script>
+
+<!-- ══ 11 · И ЕЩЁ НЕМНОГО ══ её шесть карточек услуг со значками.
+     ⚠️ Шесть строк Евгении: состава в config/pricing.json у них НЕТ,
+     описание — пересказ её лендинга, до продажи подтвердить у неё. ══ -->
+<section id="more" class="band band--b1">
+  <div class="wrap">
+    <h2 class="h h--right"><b>And a little</b><b class="r">more</b></h2>
+    <div class="six">
+      <div class="it"><span class="mark"></span><h3>Sales and service processes</h3>
+        <p>How a sale is actually made in your company and what happens after it:
+          the sales team, complaint handling, support, loyalty.</p></div>
+      <div class="it"><span class="mark"></span><h3>Team documents</h3>
+        <p>The papers a team runs on: regulations, checklists, job descriptions,
+          and contracts with partners and creators.</p></div>
+      <div class="it"><span class="mark"></span><h3>Franchise and dealer networks</h3>
+        <p>Packaging a franchise, and the terms, tiers and processes that hold a
+          dealer network together.</p></div>
+      <div class="it"><span class="mark"></span><h3>System rollout</h3>
+        <p>CRM, telephony, accounting, loyalty: chosen, set up, and handed over to
+          people who will use them.</p></div>
+      <div class="it"><span class="mark"></span><h3>Events and openings</h3>
+        <p>Openings, events and the first weeks of a new venue.</p></div>
+      <div class="it"><span class="mark"></span><h3>Websites</h3>
+        <p>Structure, copy, and the path a buyer actually takes through the page.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 12 · ФИНАЛЬНЫЙ ПРИЗЫВ ══
+     ⚠️ ПЕРЕСОБРАН 12.30.2026. Её правка: «Let's Talk находится прямо в
+     самом низу… она стоит как что-то дополнительное и незаметное, и на
+     что не хочется нажать. Футер должен находиться ещё под ней, и она
+     должна в центре стоять, более заметно.»
+
+     Что сделано и почему именно так — свёрстано по тому, как это устроено
+     у агентств, которых мы читали 12.30 (darkroomagency.com,
+     hawkemedia.com, askneedle.com, focuslab.agency):
+     • у всех четырёх ПОСЛЕДНИЙ блок перед подвалом — это призыв, а не
+       что-то ещё, и он занимает всю ширину полосы;
+     • набор полей у Focus Lab: имя, фамилия, почта, организация, задача,
+       сроки, бюджет, «откуда о нас узнали». У нас взяты только четыре —
+       длинная анкета на первом касании отсекает;
+     • ⛔ поле бюджета НЕ ставим: вилки сумм на странице читаются как наш
+       прайс, а цен на сайте нет;
+     • мелкий шрифт под кнопкой у Focus Lab и Hawke — согласие с политикой.
+       У нас так же. ⛔ Срока ответа не обещаем: в каноне его нет.
+     • ⛔ Формулировку Darkroom «working session, not a pitch» НЕ берём —
+       это их дословная строка. Здесь наш собственный порядок, тот же, что
+       в ответе на вопрос «What happens after I get in touch?». ══ -->
+<section id="contact" class="band band--b4 cta">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--mid">Start here</p>
+    <!-- ⚠️ 12.30: в ОДНУ строку, её правка «в две строчки друг под другом
+         это некрасиво смотрится». .h--one снимает display:block у b. -->
+    <h2 class="h h--caps h--mid h--one"><b>Let's</b> <b class="r">talk</b></h2>
+    <!-- ⚠️ 12.30: строка укорочена — её правка «третья строка, она вообще
+         ни пришей ни пристебай». Теперь ложится ровно в две. -->
+    <p class="cta-lead">Tell us what you want solved. We look at the brand
+      ourselves first, and come to the call with what we found.</p>
+
+    <form class="f f--centre" action="https://links.avenquell.com/site-inquiry" method="POST">
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" aria-hidden="true" />
+      <!-- ⚠️ 12.30.2026, её слово: «давай укажем всё-таки имя и фамилию,
+           а не просто имя». Поле одно, спрашивает оба. ⛔ Проверку на
+           два слова не ставим: у части людей фамилия в одно слово. -->
+      <label for="f-name">First and last name</label>
+      <input id="f-name" type="text" name="name" required autocomplete="name" />
+      <label for="f-email">Work email</label>
+      <!-- ⚠️ 12.30.2026, её слово: «посмотри, чтобы не пропускала форму,
+           если неправильно указан e-mail». Одного type="email" мало —
+           браузер пропускает «ann@brand» без домена верхнего уровня.
+           pattern требует точку и минимум две буквы после неё. -->
+      <input id="f-email" type="email" name="email" required
+             autocomplete="email" inputmode="email"
+             pattern="[^@\s]+@[^@\s.]+(\.[^@\s.]+)*\.[A-Za-z]{2,}" />
+      <label for="f-site">Your website <span class="f-opt">(optional)</span></label>
+      <input id="f-site" type="text" name="website" placeholder="brand.com" />
+      <label for="f-msg">What would you like to solve, or what are you preparing for?</label>
+      <textarea id="f-msg" name="message" rows="4" required></textarea>
+      <!-- ⚠️ ГАЛОЧКА ДОБАВЛЕНА 12.30.2026 по её слову: «надо поставить
+           галочку, что он согласен с privacy, что мы будем ему писать и
+           звонить». required — без неё форма не уйдёт. -->
+      <label class="f-check">
+        <input type="checkbox" name="consent" value="yes" required />
+        <span>I agree that Avenquell may contact me by email or phone about
+          this enquiry, and I accept the
+          <a href="/privacy.html">Privacy Policy</a>.</span>
+      </label>
+      <button type="submit" data-ev="cta_form_submit">Start the conversation</button>
+    </form>
+    <!-- ⚠️ 12.30.2026: БЕЗ этого блока человек после отправки уезжал на
+         links.avenquell.com/site-inquiry и видел голый JSON — форма шлёт
+         обычным POST, браузер уходит на ответ. На живой /contact/ отправку
+         перехватывает скрипт, здесь перехвата НЕ БЫЛО.
+         ⛔ Срока ответа не обещаем: в каноне его нет.
+         ⚠️ Формулировка МОЯ, её слово не спрошено — показать до выкладки. -->
+    <!-- ⚠️ Формулировка МОЯ, её слово не спрошено — показать до выкладки. -->
+    <p class="f-fail" id="f-fail" role="alert" hidden>
+      That did not go through. Please try once more.
+    </p>
+    <p class="f-done" id="f-done" role="status" hidden>
+      Thank you &mdash; your message is with us. We read every enquiry
+      ourselves, and you will get a reply by email.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <!-- ⚠️ ПЕРЕСОБРАН 12.30.2026, две её правки:
+         1. «у нас нет такой почты, и почту мы скрываем, чтобы боты не
+            писали» — адрес СНЯТ. Связь только через форму выше.
+         2. «там должны быть какие-то типа о нас, минимальная sitemap,
+            куда нажимаешь, оно тебя переводит на ту часть страницы» —
+            ссылки ведут на якоря разделов этой же страницы.
+         ⛔ id секций не переименовывать: на них висят и якоря, и события. -->
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <p class="foot-logo">Avenquell</p>
+        <p class="foot-line">A marketing studio for brands that sell products
+          or experiences.</p>
+      </div>
+      <nav class="foot-col">
+        <span class="foot-h">Studio</span>
+        <a href="#about">About us</a>
+        <a href="#services">Our services</a>
+        <a href="#approach">Our approach</a>
+        <a href="#rules">Our rules</a>
+      </nav>
+      <nav class="foot-col">
+        <span class="foot-h">Proof</span>
+        <a href="#work">Our work</a>
+        <a href="#why">Why brands choose us</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <!-- ⚠️ 12.30.2026, её правка: «убрать слова Instagram, LinkedIn,
+           и let's talk точно не надо — сделать иконки и вписать красиво».
+           Остались две иконки; название площадки читает скринридер через
+           aria-label. ⛔ Ссылку «Let's talk» из подвала сняли по её слову:
+           вместе с ней ушло и событие cta_footer. -->
+      <nav class="foot-col foot-col--ico">
+        <span class="foot-h">Elsewhere</span>
+        <div class="ico-row">
+          <a href="https://www.instagram.com/avenquell.studio/" target="_blank"
+             rel="noopener noreferrer" aria-label="Avenquell Studio on Instagram"
+             data-ev="social_instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                 fill="none" stroke="currentColor" stroke-width="1.3">
+              <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/>
+              <circle cx="12" cy="12" r="4.2"/>
+              <circle cx="17.1" cy="6.9" r="1.05" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/company/avenquell-studio/" target="_blank"
+             rel="noopener noreferrer" aria-label="Avenquell Studio on LinkedIn"
+             data-ev="social_linkedin">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                 fill="none" stroke="currentColor" stroke-width="1.3"
+                 stroke-linecap="round">
+              <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="3"/>
+              <circle cx="7.7" cy="7.6" r="1.05" fill="currentColor" stroke="none"/>
+              <path d="M7.7 10.6V17"/>
+              <path d="M11.5 17v-6.4m0 2.9a2.6 2.6 0 0 1 5.2 0V17"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Avenquell Studio. All rights reserved.</span>
+      <span><a href="/privacy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/terms.html">Terms of Use</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ СЛОЙ СОБЫТИЙ ═══════════════════════════════════════════════
+     Её задача 12.30.2026: «мерить придётся событиями: докуда домотал,
+     нажал ли кнопку, начал ли форму, отправил ли».
+
+     Что уходит в GA4 (все имена в snake_case, как требует GA4):
+     • scroll_depth      — 25 / 50 / 75 / 90 %, каждый порог ОДИН раз;
+     • section_seen      — блок показался на экране не меньше чем наполовину
+                           и провисел секунду; параметр section_id = id секции;
+     • cta_click         — любой клик по кнопке или ссылке с data-ev;
+     • form_start        — первый ввод в любое поле формы (focus мало: его
+                           даёт и случайный таб, поэтому ждём ввода);
+     • form_consent      — поставил галочку согласия;
+     • form_submit       — нажал отправку (поля прошли проверку браузера);
+     • form_sent         — приёмник ответил «принято», человек видит благодарность;
+     • faq_open          — раскрыл вопрос; параметр question = текст вопроса;
+     • case_open         — раскрыл ситуацию из «с чем мы работали»;
+     • rule_open         — раскрыл правило;
+     • service_open      — раскрыл компетенцию и смотрел состав работ;
+                           параметр title = название компетенции;
+     • time_on_page      — 15 / 30 / 60 / 120 секунд, чтобы отделить тех, кто
+                           читал, от тех, кто мотал.
+
+     ⛔ НЕ ТРОГАТЬ при правках вёрстки: id у <section>, data-ev у кнопок,
+     класс .f у формы, .q у вопросов. На них всё и висит.
+     ⚠️ События уходят через gtag, а он до согласия работает без cookies
+     (Consent Mode v2 выставлен в <head>). Значит замер есть всегда, а
+     привязка к человеку появляется только после «Принять». ════════════ -->
+<button class="totop" type="button" aria-label="Back to top" data-ev="to_top">&#8593;</button>
+
+<script>
+(function () {
+  var sent = {};
+  function ev(name, params) {
+    if (typeof gtag !== 'function') return;
+    gtag('event', name, params || {});
+  }
+  function once(key, name, params) {
+    if (sent[key]) return;
+    sent[key] = 1;
+    ev(name, params);
+  }
+
+  /* ── докуда домотал ────────────────────────────────────────────── */
+  var marks = [25, 50, 75, 90];
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    for (var i = 0; i < marks.length; i++) {
+      if (pct >= marks[i]) once('s' + marks[i], 'scroll_depth', { percent: marks[i] });
     }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-    function openMenu() {
-      navMenu.classList.add('open');
-      menuButton.classList.add('active');
-      menuButton.setAttribute('aria-expanded', 'true');
+  /* ── какие блоки реально увидел ────────────────────────────────── */
+  if ('IntersectionObserver' in window) {
+    var timers = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var id = e.target.id;
+        if (!id) return;
+        if (e.isIntersecting) {
+          timers[id] = setTimeout(function () {
+            once('sec_' + id, 'section_seen', { section_id: id });
+          }, 1000);
+        } else {
+          clearTimeout(timers[id]);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('section[id]').forEach(function (el) { io.observe(el); });
+  }
+
+  /* ── сколько пробыл ────────────────────────────────────────────── */
+  [15, 30, 60, 120].forEach(function (sec) {
+    setTimeout(function () { once('t' + sec, 'time_on_page', { seconds: sec }); }, sec * 1000);
+  });
+
+  /* ── нажал ли кнопку ───────────────────────────────────────────── */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-ev]');
+    if (!el) return;
+    ev('cta_click', {
+      cta: el.getAttribute('data-ev'),
+      label: (el.textContent || '').trim().slice(0, 60)
+    });
+  });
+
+  /* ── начал ли форму, согласился ли, отправил ли ────────────────── */
+  var form = document.querySelector('form.f');
+  if (form) {
+    form.addEventListener('input', function (e) {
+      if (e.target.type === 'checkbox') return;
+      once('fstart', 'form_start', { field: e.target.name || '' });
+    });
+    var cb = form.querySelector('input[type=checkbox][name=consent]');
+    if (cb) cb.addEventListener('change', function () {
+      if (cb.checked) once('fconsent', 'form_consent', {});
+    });
+    /* ⚠️ 12.30.2026: ОТПРАВКУ ПЕРЕХВАТЫВАЕМ. Без preventDefault браузер
+       уходит на адрес приёмника и показывает человеку голый JSON
+       {"ok":true,...} вместо благодарности. Проверено живым запросом
+       в тот же адрес: ответ — именно JSON, страницы там нет.
+       Событие form_submit остаётся на попытке (браузерная проверка полей
+       до него не допускает), form_sent — только на успешном ответе. */
+    var done = document.getElementById('f-done');
+    var fail = document.getElementById('f-fail');
+    form.addEventListener('submit', function (e) {
+      ev('form_submit', { form: 'site_inquiry' });
+      if (!done || !window.fetch) return;          /* старый браузер — уйдёт как раньше */
+      e.preventDefault();
+      var btn = form.querySelector('button[type=submit]');
+      var was = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending\u2026'; }
+      if (fail) fail.hidden = true;
+      fetch(form.action, { method: 'POST', body: new FormData(form),
+                           headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('http ' + r.status);
+          ev('form_sent', { form: 'site_inquiry' });
+          form.hidden = true;
+          done.hidden = false;
+          done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        })
+        .catch(function () {
+          /* ⛔ НЕ досылать обычной отправкой. Замерено 12.30.2026: приёмник
+             разрешает читать свой ответ только с avenquell.com, и при запросе
+             с чужого адреса запрос УХОДИТ и письмо отправляется, а браузер
+             отдаёт ошибку. Повтор отправки прислал бы вторую заявку на ту же
+             заявку. Поэтому здесь только возвращаем кнопку и говорим правду. */
+          if (btn) { btn.disabled = false; btn.textContent = was; }
+          if (fail) fail.hidden = false;
+        });
+    });
+
+    /* ── проверка полей ──────────────────────────────────────────────
+       Её слово 12.30.2026: обязательны имя, почта и «что хотят»;
+       форма не должна уходить с кривой почтой. Браузерная проверка
+       блокирует отправку сама (событие submit при ошибке не наступает,
+       значит и form_submit не выстрелит — счёт остаётся честным).
+       Здесь только подменяем казённые тексты браузера на человеческие. */
+    var MSG = {
+      name:    { valueMissing: 'Please tell us your first and last name.' },
+      email:   { valueMissing: 'Please add a work email so we can reply.',
+                 typeMismatch: 'That email does not look right. Example: name@brand.com',
+                 patternMismatch: 'That email does not look right. Example: name@brand.com' },
+      message: { valueMissing: 'Tell us in a line or two what you would like solved.' },
+      consent: { valueMissing: 'Please tick the box so we may get back to you.' }
+    };
+    form.querySelectorAll('[name]').forEach(function (el) {
+      var m = MSG[el.name];
+      if (!m) return;
+      el.addEventListener('invalid', function () {
+        el.setCustomValidity('');
+        for (var k in m) { if (el.validity[k]) { el.setCustomValidity(m[k]); break; } }
+      });
+      el.addEventListener('input',  function () { el.setCustomValidity(''); });
+      el.addEventListener('change', function () { el.setCustomValidity(''); });
+      /* хвостовые пробелы в почте — частая причина «неверного» адреса.
+         Правка значения из кода события input не рождает, поэтому тут же
+         снимаем и прошлую ошибку, иначе она пережила бы исправление. */
+      el.addEventListener('blur', function () {
+        if (typeof el.value === 'string' && el.type !== 'checkbox') {
+          el.value = el.value.trim();
+        }
+        el.setCustomValidity('');
+      });
+    });
+  }
+
+  /* ── какие вопросы раскрывал ───────────────────────────────────── */
+  document.querySelectorAll('details.q').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      var q = d.querySelector('summary');
+      ev('faq_open', { question: q ? q.textContent.trim().slice(0, 100) : '' });
+    });
+  });
+
+  /* ── какие ситуации и правила раскрывал на телефоне ─────────────── */
+  document.querySelectorAll('details.case, details.rule, details.svc').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      var sm = d.querySelector('summary');
+      var name = d.classList.contains('case') ? 'case_open'
+               : d.classList.contains('svc')  ? 'service_open'
+               : 'rule_open';
+      var t = sm ? (sm.querySelector('.t') || sm) : null;
+      ev(name, { title: t ? t.textContent.trim().slice(0, 100) : '' });
+    });
+  });
+
+  /* ── смена ширины: на компьютере развернуть, на телефоне свернуть ─ */
+  var mqMob = window.matchMedia('(max-width:900px)');
+  var onMq = function (e) {
+    document.querySelectorAll('details.rule')
+      .forEach(function (d) { d.open = !e.matches; });
+  };
+  if (mqMob.addEventListener) mqMob.addEventListener('change', onMq);
+
+  /* ── кнопка «наверх» ────────────────────────────────────────────── */
+  var top = document.querySelector('.totop');
+  if (top) {
+    var tick = false;
+    var upd = function () {
+      /* ⚠️ 12.31.2026, её слово: «я не вижу стрелки, которая возвращает
+         наверх». Стрелка была, но вставала только после 0.9 экрана —
+         на телефоне это 760 px прокрутки, то есть почти никогда при
+         беглом просмотре. Порог снижен до 0.6 экрана. */
+      top.classList.toggle('on', window.scrollY > window.innerHeight * 0.6);
+      tick = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (!tick) { tick = true; requestAnimationFrame(upd); }
+    }, { passive: true });
+    upd();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ⚠️ 12.30: на телефоне окно про cookie растянуто во всю ширину и
+       накрывает стрелку — замерено, прямоугольники пересекаются. Пока
+       окно на экране, стрелка поднимается ровно на его высоту. На
+       компьютере окно теперь посередине и угол свободен, там ничего не
+       двигаем. Высота берётся замером, а не числом: текст окна может
+       лечь в другое число строк. */
+    var liftBy = function () {
+      if (!window.matchMedia('(max-width:620px)').matches) { top.style.bottom = ''; return; }
+      /* ⚠️ offsetParent у position:fixed ВСЕГДА null — по нему видимость
+         не проверить. Считаем прямоугольники. */
+      var b = document.getElementById('silktide-banner');
+      var shown = b && b.getClientRects().length > 0;
+      top.style.bottom = shown
+        ? (Math.round(b.getBoundingClientRect().height) + 20) + 'px'
+        : '';
+    };
+    liftBy();
+    if (window.MutationObserver) {
+      new MutationObserver(liftBy).observe(document.body, { childList: true, subtree: true });
     }
+    window.addEventListener('resize', liftBy, { passive: true });
+  }
+})();
+</script>
 
-    menuButton.addEventListener('click', function () {
-      navMenu.classList.contains('open') ? closeMenu() : openMenu();
-    });
-
-    mobileLinks.forEach(function (link) {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('click', function (event) {
-      if (!navMenu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeMenu();
-    });
-
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 860) closeMenu();
-    });
-  </script>
 </body>
 </html>

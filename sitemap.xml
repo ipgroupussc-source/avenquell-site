@@ -1,81 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- 12.31.2026: сайт стал одностраничным. Прежняя карта перечисляла about,
+     services, pricing, work, method, standard, answers, start, next, shop,
+     contact и concept-study-01 — этих страниц больше нет.
+     Прежний сайт целиком: ветка site-v1-2026-12-31. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://avenquell.com/</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://avenquell.com/start/</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://avenquell.com/privacy.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://avenquell.com/about/</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://avenquell.com/method/</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://avenquell.com/services/</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://avenquell.com/work/</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://avenquell.com/work/cs01/</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://avenquell.com/contact/</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://avenquell.com/shop/</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://avenquell.com/answers/</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://avenquell.com/answers/why-pay-when-other-studios-audit-free/</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://avenquell.com/answers/how-do-i-know-it-wont-look-ai-generated/</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://avenquell.com/answers/ads-running-but-no-sales-where-to-look/</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://avenquell.com/terms.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>
