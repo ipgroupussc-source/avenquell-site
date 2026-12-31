@@ -556,6 +556,15 @@
      transform:translateX(-50%): у баннера своя анимация выезда, она
      заканчивается на transform:translateY(0) и затирает наш сдвиг.
      Замерено: при transform левый край вставал на 720 px вместо 510. */
+  /* ⚠️ 12.31.2026, её слово: «зачем у нас эта чёрная иконка с белым слева
+     висит после того, как мы приняли куки — лучше вообще её убрать».
+     ⛔ Настройка `cookieIcon:{show:false}` в consent-init.js НЕ РАБОТАЕТ:
+     в этой сборке вендора createCookieIcon() читает только position и
+     colorScheme, а про show не спрашивает вовсе — проверено по его коду.
+     Поэтому прячем стилем. Саму кнопку из разметки НЕ убираем: на ней
+     висит обработчик вендора, и ссылка в подвале нажимает именно её. */
+  html #silktide-cookie-icon{display:none !important}
+
   html #silktide-banner{width:420px; padding:20px 24px 18px; border-radius:0;
                         border:1px solid #e3e3e1; bottom:20px;
                         left:calc(50% - 210px); right:auto;
@@ -1640,7 +1649,12 @@
     </div>
     <div class="foot-bottom">
       <span>&copy; 2026 Avenquell Studio. All rights reserved.</span>
-      <span><a href="/privacy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/terms.html">Terms of Use</a></span>
+      <!-- ⚠️ Плавающая иконка вендора снята по её слову, но способ передумать
+           остаться ОБЯЗАН: человек согласился на аналитику и вправе отозвать
+           согласие. Ссылка нажимает скрытую кнопку вендора — так работает его
+           собственный обработчик, без залезания в чужой код. -->
+      <span><a href="/privacy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/terms.html">Terms of Use</a>
+        &nbsp;&middot;&nbsp; <a href="#" id="cookie-prefs">Cookie settings</a></span>
     </div>
   </div>
 </footer>
@@ -1815,6 +1829,19 @@
       });
     });
   }
+
+  /* ── передумать насчёт cookies ─────────────────────────────────── */
+  var prefs = document.getElementById('cookie-prefs');
+  if (prefs) prefs.addEventListener('click', function (e) {
+    e.preventDefault();
+    /* ⚠️ Окно вендора грузится не сразу: consent-init.js откладывает его до
+       первой прокрутки, чтобы оно не накрыло первый экран на телефоне.
+       К подвалу человек доходит прокруткой, но если кнопки всё же нет —
+       честно уводим на страницу политики, а не молчим. */
+    var icon = document.getElementById('silktide-cookie-icon');
+    if (icon) { ev('cookie_prefs_open', {}); icon.click(); }
+    else { location.href = '/privacy.html'; }
+  });
 
   /* ── какие вопросы раскрывал ───────────────────────────────────── */
   document.querySelectorAll('details.q').forEach(function (d) {
