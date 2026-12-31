@@ -1,0 +1,297 @@
+# Avenquell Studio — full text of the site
+
+> Source: https://avenquell.com/ — a single page. This file carries every section
+> of it as plain text, including the parts that are collapsed behind a click in
+> the browser. Last updated 2026-12-31.
+
+## Make the brand work for you, not against.
+
+Avenquell is a marketing studio for brands that sell products or experiences. We
+go through the business, find what is broken, and put it right. The work starts
+from the first conversation.
+
+## A little about the team
+
+Avenquell is a studio of specialists — marketing and sales, creative direction,
+production, measurement. Each is a senior practitioner in their own field, with
+many years of work behind them.
+
+Since 2012 that work has gone through retail chains, restaurants and hospitality,
+manufacturing, dealer networks, and brands that did not exist yet on the day it
+started.
+
+And it is no longer yours to carry. We take on the responsibility of working out
+what is wrong, and we hand you finished solutions — so that the business you love
+is also a business that pays.
+
+- Iryna Prakapenia — direction, visual production, quality
+- Evgeniia Strokina — marketing, sales, strategy
+
+Also on the team: photographers, models, web developers, automation and AI
+engineers, retouch and post.
+
+## Our competencies
+
+The experience behind us lets us work across a number of directions, and it is
+not limited to these:
+
+### 01. Audits and analysis
+
+What is actually wrong — found, written down and handed over, for a fixed fee and
+a fixed deadline.
+
+- Visual audit: site, social, ad creative
+- Ad account audit
+- Measurement audit — what your numbers can and cannot see
+- Customer base analysis and segmentation
+- Customer journey audit: site, forms, phone, reviews
+- Competitor review
+- Monthly reporting on your numbers
+
+### 02. Research, positioning and planning
+
+Who the buyer actually is, in their own words; what to say and what not to say;
+the plan that follows from it.
+
+- Buyer research and audience segments
+- Language bank: their words, and the words to avoid
+- Competitor positioning map
+- Brand positioning and offer
+- Naming and identity
+- Marketing strategy and tactical plan
+- Content plan
+- Campaign and launch planning
+
+### 03. Content and production
+
+Scripts, images and short video, carousels and ad variations — made, not briefed
+out.
+
+- Scripts for short video
+- Product and brand images
+- Short video
+- Carousels
+- Ad variations
+- Platform set-up: site, channels, social accounts
+- Account design and templates
+- Catalogues and sales materials
+
+### 04. Processes, teams and systems
+
+Sales and service processes, the documents a team runs on, dealer networks, CRM
+and loyalty — the part that starts after the marketing.
+
+- Sales department processes
+- Sales scripts for managers
+- Complaint handling
+- Customer support processes
+- Loyalty programmes
+- Regulations, checklists and job descriptions
+- Contracts with creators and partners
+- Franchise packaging
+- Dealer networks and representative offices
+- CRM rollout
+- Telephony
+- Reporting and accounting systems
+- Owner consulting
+- Team training sessions
+- Hiring a specialist for your team
+- Events, openings and launches
+- Websites
+
+## Our approach
+
+### 01. One project
+
+Work bounded by scope, deadline and goal — usually something done once. A
+diagnosis. A positioning. A launch. A set of documents a team can run on. A site.
+
+### 02. Month to month
+
+Work that has to happen every week or every month: the content plan and the
+scripts, the production itself, reading the numbers and writing what they mean.
+
+## Frequent questions we receive
+
+### What happens after I get in touch?
+
+You get a short brief to fill in — enough for us to see what you are actually
+trying to solve, in your words rather than ours.
+
+Then we spend our own time on your brand before we speak: the site, what is
+running, what the market around you looks like.
+
+Then we take a call. We say what we found; you say what you want solved. Out of
+those two things comes a plan of work and an estimate — aimed first at the real
+cause, at where it is actually breaking, rather than at the symptom you came in
+with. You accept it, and we start.
+
+### I value my methods and my business secrets. How can I trust you with them?
+
+An NDA is signed before anything is shared, and it is normal practice for us
+rather than a concession. What you send stays with the people doing the work.
+
+### I am wary of outside specialists, but I need the help. What then?
+
+Start with something small and finite: one paid written diagnosis, fixed fee,
+fixed deadline. You see how we think, what we notice and how we write, before
+anyone is committed to anything larger.
+
+### Do you need access to my ad accounts?
+
+No, and we do not require it. The numbers can come from your own exports — CSV or
+XLSX, sixty to ninety days — plus screenshots of the settings screens that cannot
+be exported at all.
+
+Know what that costs, though. Working this way we see only what you send us, and
+that can be a fraction of what the account actually holds. The report is then only
+as complete as the material behind it, and we cannot vouch for what we were never
+shown. With live access we can. Either way, what we could not check is listed in
+the report and named before you pay.
+
+## Six situations, and what was wrong
+
+These are jobs the marketing practice on the team has already done. The names of
+the companies are not ours to publish, so what is named here is the industry, the
+cause we found, and the move that followed.
+
+### A chain of optical stores
+
+- **The ask.** The owner wanted the marketing fixed. He had already replaced the
+  marketer more than once and was about to do it again.
+- **What we found.** The problem sat above marketing. Nobody owned retail
+  operations, so standards, staffing and stock drifted from one store to the next.
+  No campaign holds that together — it only brings more people into it.
+- **What was done.** We wrote the role to hire instead of the campaign to run.
+  Then store standards, a loyalty programme, and a review system: replies inside a
+  day, codes on the counter, complaints routed straight to the director and praise
+  routed to the public page.
+- **How it was solved.** The question moved off marketing. Once retail operations
+  had one owner and the standards were written down, every store sold the same way
+  — and there was finally something steady for advertising to carry.
+
+### A premium restaurant inside a shopping centre
+
+- **The ask.** More guests, and a higher bill per guest.
+- **What we found.** Before any money went to advertising we walked the path a
+  guest actually takes. There was no way to book on the site, the phone number
+  could not be tapped on a phone, and nothing had been measured for two years.
+- **What was done.** The path was repaired first: booking, a working number,
+  measurement in place. Only then the menu and the price tier were rebuilt, and
+  the review system put in behind them.
+- **Where it landed.** The average lunch bill roughly doubled. The ticket for an
+  event at the venue more than doubled.
+
+### An employer brand in manufacturing
+
+- **The ask.** The company could not fill its roles and was treating that as a
+  recruiting problem.
+- **What we found.** It was a positioning problem. Nothing stated who the work was
+  for, what it asked, or what it gave back — so the vacancy competed on pay alone.
+- **What was done.** Hiring was handled as a marketing job: the employer offer
+  written down plainly, and published where candidates actually read rather than
+  where job ads go.
+- **How it was solved.** The vacancy stopped competing on pay alone. It said who
+  the work suits, what a shift actually asks of a person and what the plant gives
+  back — so the people who answered were answering that, not the number.
+
+### A new motorhome model
+
+- **The ask.** Launch a model that did not exist yet, without betting the factory
+  on it.
+- **What we found.** Nothing in the market told the manufacturer whether this
+  model would sell. The only honest way to find out was to ask people to pay
+  before it was built.
+- **What was done.** A render stood in for the finished unit. The price ladder was
+  published, and the first deposit was set small enough that paying it was a real
+  signal rather than a survey answer.
+- **Where it landed.** Twenty paid reservations in sixteen days, on a small test
+  budget, before a single unit existed.
+
+### A dealer network
+
+- **The ask.** Get dealers to sign, and give them a reason to stay.
+- **What we found.** The offer was flat. Every dealer had the same terms whatever
+  they sold, so there was nothing to move towards and no cost to doing nothing.
+- **What was done.** The network was rebuilt as tiers. Each tier carries its own
+  terms, its own margin and its own obligations, so a dealer can see exactly what
+  the next level is worth and what it demands.
+- **Where it landed.** Eight in ten of the partners in the programme signed
+  contracts.
+
+### A camper brand entering a held market
+
+- **The ask.** Launch a new brand into a market held by serial factories on one
+  side and used imports on the other.
+- **What we found.** Neither side could sell a unit built around how one owner
+  actually uses it. Serial production will not, and a used import cannot.
+- **What was done.** The brand was built on exactly that: specification around a
+  single owner's use, with the price and the wait stated honestly against the
+  cheaper alternatives.
+- **How it was solved.** The brand took the one position neither side could take.
+  A serial factory will not build around a single owner, and a used import cannot
+  be built around anyone — so the buyer who wants that has exactly one place to go.
+
+## Why brands choose us
+
+- **Approach.** We work in your interest, not in the interest of a bigger invoice.
+  The instruments are the classic, proven ones; what is modern is how fast we can
+  produce once the decision is made.
+- **People decide, tools execute.** The strategy, the cause we name and the
+  creative idea are decided by a person. AI is how the work gets made, never what
+  decides it, and a person checks every frame before it leaves us.
+- **One team instead of five.** Diagnosis, research, content, production and the
+  processes behind the sale sit with the same people, so nothing is lost in the
+  handover between four contractors.
+
+## Our rules
+
+These will tell you how the work is shaped and what it is like to deal with us.
+
+### 1. How the work is bought
+
+- One project, or month to month. There is no third thing.
+- A fixed fee, agreed before anything is made. Not an hourly rate that grows.
+- The clock starts when we have what we need from you. Not on the day you pay.
+- Anything outside the agreed scope is quoted separately. Nothing is added quietly.
+
+### 2. What we say before you pay
+
+- What we cannot check. The limits of working without access to your accounts,
+  named up front rather than found in the report.
+- When the job is not for us. We say so, and say who it is for.
+- What you are getting, in writing. The plan and the estimate come before the
+  invoice.
+- The NDA. Signed before anything of yours is shared.
+
+## And a little more
+
+- **Sales and service processes.** How a sale is actually made in your company and
+  what happens after it: the sales team, complaint handling, support, loyalty.
+- **Team documents.** The papers a team runs on: regulations, checklists, job
+  descriptions, and contracts with partners and creators.
+- **Franchise and dealer networks.** Packaging a franchise, and the terms, tiers
+  and processes that hold a dealer network together.
+- **System rollout.** CRM, telephony, accounting, loyalty: chosen, set up, and
+  handed over to people who will use them.
+- **Events and openings.** Openings, events and the first weeks of a new venue.
+- **Websites.** Structure, copy, and the path a buyer actually takes through the
+  page.
+
+## Let's talk
+
+Tell us what you want solved. We look at the brand ourselves first, and come to
+the call with what we found.
+
+The form at https://avenquell.com/#contact asks for a first and last name, a work
+email, the website (optional), and what you would like solved or what you are
+preparing for. There is no published email address or phone number.
+
+## Elsewhere
+
+- Instagram: https://www.instagram.com/avenquell.studio/
+- LinkedIn: https://www.linkedin.com/company/avenquell-studio/
+- Privacy Policy: https://avenquell.com/privacy.html
+- Terms of Use: https://avenquell.com/terms.html
+
+© 2026 Avenquell Studio. All rights reserved.

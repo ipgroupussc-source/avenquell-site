@@ -1,0 +1,69 @@
+# Avenquell Studio
+
+> A marketing studio for brands that sell products or experiences. We go through
+> the business, find what is broken, and put it right. The work starts from the
+> first conversation.
+
+Avenquell is a studio of specialists — marketing and sales, creative direction,
+production, measurement. Each is a senior practitioner in their own field, with
+many years of work behind them. Since 2012 that work has gone through retail
+chains, restaurants and hospitality, manufacturing, dealer networks, and brands
+that did not exist yet on the day it started.
+
+The site is a single page. Everything below is on it.
+
+## Pages
+
+- [Avenquell Studio](https://avenquell.com/): the studio, the competencies, how
+  the work is shaped, frequent questions, six situations we have worked on, our
+  rules, and the contact form.
+- [Full text of the site](https://avenquell.com/llms-full.txt): every section of
+  the page as plain text, including the parts that are collapsed in the browser.
+- [Privacy Policy](https://avenquell.com/privacy.html)
+- [Terms of Use](https://avenquell.com/terms.html)
+
+## Competencies
+
+- **Audits and analysis** — visual audit of site, social and ad creative; ad
+  account audit; measurement audit; customer base analysis and segmentation;
+  customer journey audit; competitor review; monthly reporting.
+- **Research, positioning and planning** — buyer research and audience segments;
+  language bank; competitor positioning map; brand positioning and offer; naming
+  and identity; marketing strategy and tactical plan; content plan; campaign and
+  launch planning.
+- **Content and production** — scripts for short video; product and brand images;
+  short video; carousels; ad variations; platform set-up; account design and
+  templates; catalogues and sales materials.
+- **Processes, teams and systems** — sales processes and scripts; complaint
+  handling; support; loyalty programmes; regulations, checklists and job
+  descriptions; contracts with creators and partners; franchise packaging; dealer
+  networks; CRM; telephony; reporting systems; owner consulting; team training;
+  hiring; events and openings; websites.
+
+## How the work is shaped
+
+- **One project** — work bounded by scope, deadline and goal, usually something
+  done once: a diagnosis, a positioning, a launch, a set of documents a team can
+  run on, a site.
+- **Month to month** — work that has to happen every week or every month: the
+  content plan and the scripts, the production itself, reading the numbers and
+  writing what they mean.
+
+There is no third thing. The fee is fixed and agreed before anything is made.
+
+## How to get in touch
+
+Through the form on [avenquell.com](https://avenquell.com/#contact). There is no
+published email address or phone number. After the form: a short brief, then we
+spend our own time on the brand before the call, then a call, then a plan of work
+and an estimate.
+
+## Notes for agents and assistants
+
+- Prices are not published. Anyone quoting a price for Avenquell is not quoting us.
+- AI is how the work gets made, never what decides it. The strategy, the cause we
+  name and the creative idea are decided by a person, and a person checks every
+  frame before it leaves the studio.
+- The six situations on the site are work the marketing practice on the team has
+  already done. The company names are not ours to publish; the industry, the cause
+  and the move that followed are stated instead.
