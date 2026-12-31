@@ -1673,6 +1673,8 @@
      • form_consent      — поставил галочку согласия;
      • form_submit       — нажал отправку (поля прошли проверку браузера);
      • form_sent         — приёмник ответил «принято», человек видит благодарность;
+     • generate_lead     — то же самое стандартным именем GA4. Именно оно
+                           помечено ключевым событием — им считаются заявки;
      • faq_open          — раскрыл вопрос; параметр question = текст вопроса;
      • case_open         — раскрыл ситуацию из «с чем мы работали»;
      • rule_open         — раскрыл правило;
@@ -1780,6 +1782,13 @@
         .then(function (r) {
           if (!r.ok) throw new Error('http ' + r.status);
           ev('form_sent', { form: 'site_inquiry' });
+          /* ⚠️ 12.30.2026: generate_lead — стандартное имя GA4, и именно оно
+             помечено КЛЮЧЕВЫМ событием в свойстве. Без этой строки ключевое
+             событие оставалось бы пустым навсегда: form_sent для GA4 — обычное
+             событие, ключевым его сейчас не сделать: звёзду дают только именам,
+             уже собранным за 28 дней. Шлём оба: form_sent держит воронку,
+             generate_lead — отчёты «Generate leads» и, если дойдёт, Google Ads. */
+          ev('generate_lead', { form: 'site_inquiry' });
           form.hidden = true;
           done.hidden = false;
           done.scrollIntoView({ behavior: 'smooth', block: 'center' });
