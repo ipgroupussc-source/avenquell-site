@@ -1862,15 +1862,26 @@
   });
 
   /* ── какие ситуации и правила раскрывал на телефоне ─────────────── */
+  /* ⚠️ 12.30.2026: слушаем КЛИК по заголовку, а НЕ toggle. Причина:
+     правила раскрываются программно — на компьютере при загрузке и при смене
+     ширины окна. Браузер шлёт toggle асинхронно, и замерено живьём
+     30.12.2026: на avenquell.com каждый заход давал ДВА rule_open без единого
+     клика — цифра равнялась числу десктопных сессий, а не интересу.
+     Помечать программные открытия флагом нельзя: на быстрой загрузке
+     автоматический toggle до обработчика не доходит, флаг остаётся и
+     съедает первый НАСТОЯЩИЙ клик (тоже проверено). Клик бывает
+     только от человека — и с клавиатуры тоже: Enter на summary даёт click. */
   document.querySelectorAll('details.case, details.rule, details.svc').forEach(function (d) {
-    d.addEventListener('toggle', function () {
-      if (!d.open) return;
-      var sm = d.querySelector('summary');
+    var sm = d.querySelector('summary');
+    if (!sm) return;
+    sm.addEventListener('click', function () {
+      /* клик идёт ДО переключения: сейчас закрыто — значит человек открывает */
+      if (d.open) return;
       var name = d.classList.contains('case') ? 'case_open'
                : d.classList.contains('svc')  ? 'service_open'
                : 'rule_open';
-      var t = sm ? (sm.querySelector('.t') || sm) : null;
-      ev(name, { title: t ? t.textContent.trim().slice(0, 100) : '' });
+      var t = sm.querySelector('.t') || sm;
+      ev(name, { title: t.textContent.trim().slice(0, 100) });
     });
   });
 
